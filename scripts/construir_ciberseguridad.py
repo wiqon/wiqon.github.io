@@ -37,7 +37,7 @@ ES = f"""<h1>WIQON Ciberseguridad</h1>
 <li>Te avisamos en el momento si alguien intenta entrar por fuerza bruta, si cambian archivos críticos del sistema o si aparecen señales de compromiso.</li>
 <li>Detectamos programas con fallas conocidas (CVE) y configuraciones débiles de Windows y Linux, y te decimos cómo corregirlas.</li>
 <li>Incluye todo lo de la vigilancia del sitio web.</li>
-<li>Informe mensual en lenguaje simple.</li>
+<li>Informe mensual en lenguaje simple: <a href="../descargas/informe-muestra-vigilancia-wiqon.pdf" target="_blank" rel="noopener">ver un informe de muestra (PDF)</a>.</li>
 <li>Instalación de 2 minutos por equipo con un enlace propio. No lee documentos, correos ni contraseñas, y se desinstala cuando quieras.</li>
 </ul>{flujo('es')}</div>
 <div class="tit plan rev" id="plan-rev"><p><strong>Revisión externa · US$ 120 de lanzamiento</strong> (precio normal US$ 180)<br>Sin intrusión: miramos lo que cualquiera ve desde afuera. Entrega en 3 días hábiles.</p>
@@ -97,7 +97,7 @@ PT = f"""<h1>WIQON Cibersegurança</h1>
 <li>Avisamos na hora se alguém tentar entrar por força bruta, se arquivos críticos do sistema mudarem ou se aparecerem sinais de comprometimento.</li>
 <li>Detectamos programas com falhas conhecidas (CVE) e configurações fracas do Windows e do Linux, e dizemos como corrigir.</li>
 <li>Inclui tudo do monitoramento do site.</li>
-<li>Relatório mensal em linguagem simples.</li>
+<li>Relatório mensal em linguagem simples: <a href="../../descargas/informe-muestra-vigilancia-wiqon.pdf" target="_blank" rel="noopener">ver um relatório de exemplo (PDF, em espanhol)</a>.</li>
 <li>Instalação de 2 minutos por computador com um link próprio. Não lê documentos, e-mails nem senhas, e pode ser desinstalado quando quiser.</li>
 </ul>{flujo('pt')}</div>
 <div class="tit plan rev" id="plan-rev"><p><strong>Revisão externa · US$ 120 de lançamento</strong> (preço normal US$ 180)<br>Sem intrusão: olhamos o que qualquer pessoa vê de fora. Entrega em 3 dias úteis.</p>
