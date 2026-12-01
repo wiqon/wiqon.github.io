@@ -147,8 +147,121 @@
 <div class="tit"><p><strong>Probá gratis el escaneo básico.</strong> Escribí tu dominio y en segundos ves un semáforo con HTTPS, certificado, cabeceras, correo y listas de phishing. <a href="../escaneo/">Escanear mi sitio gratis</a>.</p></div>
 
 <h2>Planes</h2>
-<div class="tit plan vig"><p><strong>Vigilancia mensual · US$ 30 por mes</strong><br>Te avisamos si tu sitio se cae, si el certificado está por vencer, si cambia la portada (desfiguración), si aparece en una lista de phishing, si alguien registra un dominio parecido o si sale una vulnerabilidad nueva en lo que usás.</p></div>
-<div class="tit plan rev"><p><strong>Revisión externa · US$ 120 de lanzamiento</strong> (precio normal US$ 180)<br>Sin intrusión: miramos lo que cualquiera ve desde afuera. Entrega en 3 días hábiles.</p>
+<style>
+.legal-p .tit.plan{transition:border-color .25s,box-shadow .25s}
+.legal-p .tit.plan.elegido{border-color:var(--cian);box-shadow:0 0 0 1px var(--cian),0 8px 30px rgba(42,212,255,.12)}
+.cv{border:1px solid var(--borde);border-radius:16px;padding:20px 22px;margin:14px 0 22px;
+  background:linear-gradient(160deg,rgba(42,212,255,.07),transparent 60%)}
+.cv h3{margin:0 0 4px;font-size:1.1rem}
+.cv-fila{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:center;margin-top:14px}
+.cv label{font-weight:600;font-size:.95rem;color:var(--texto)}
+.cv input[type=range]{width:100%;accent-color:var(--cian);height:28px;cursor:pointer}
+.cv-n{font:800 1.6rem/1 var(--sans);min-width:2.2ch;text-align:right;color:var(--cian)}
+.cv-sw{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cv-sw button{font:inherit;font-size:.92rem;padding:8px 14px;border-radius:10px;border:1px solid var(--borde2);
+  background:transparent;color:inherit;cursor:pointer;transition:border-color .2s,color .2s}
+.cv-sw button[aria-pressed=true]{border-color:var(--cian);color:var(--cian);font-weight:600}
+.cv-sw button:focus-visible,.cv input:focus-visible,.cv-pedir:focus-visible{outline:2px solid var(--cian);outline-offset:2px}
+.cv-res{margin-top:16px;padding-top:14px;border-top:1px solid var(--borde);display:grid;grid-template-columns:1fr auto;gap:6px 18px;align-items:end}
+.cv-plan{font-weight:700;color:var(--texto);font-size:1.05rem}
+.cv-precio{font:800 2rem/1 var(--sans);color:var(--texto);text-align:right;white-space:nowrap}
+.cv-precio small{font-size:.9rem;font-weight:600;color:var(--suave)}
+.cv-det{grid-column:1/-1;margin:0 !important;font-size:.9rem}
+.cv-pedir{margin-top:12px}
+@media (max-width:560px){.cv-res{grid-template-columns:1fr}.cv-precio{text-align:left}}
+.cv-flujo{display:grid;grid-template-columns:1fr 46px 1fr 46px 1fr;align-items:center;margin:16px 0 6px}
+.cv-nodo{border:1px solid var(--borde);border-radius:12px;padding:12px 10px;text-align:center;background:var(--fondo2)}
+.cv-nodo svg{width:30px;height:30px;color:var(--cian);display:block;margin:0 auto 6px}
+.cv-nodo b{display:block;font-size:.88rem;color:var(--texto);line-height:1.3}
+.cv-nodo span{display:block;font-size:.78rem;color:var(--suave);line-height:1.35;margin-top:2px}
+.cv-nodo.c{border-color:var(--cian)}
+.cv-linea{height:2px;background:var(--borde);position:relative;overflow:hidden}
+.cv-linea i{position:absolute;top:-2px;left:0;width:6px;height:6px;border-radius:50%;background:var(--cian);
+  box-shadow:0 0 8px var(--cian);animation:cv-x 1.6s linear infinite}
+.cv-linea.b i{animation-delay:.8s}
+@keyframes cv-x{from{transform:translateX(-8px)}to{transform:translateX(52px)}}
+@keyframes cv-y{from{transform:translateY(-8px)}to{transform:translateY(30px)}}
+@media (max-width:560px){
+  .cv-flujo{grid-template-columns:1fr;justify-items:stretch}
+  .cv-flujo>.cv-nodo{width:100%;box-sizing:border-box}
+  .cv-linea{width:2px;height:24px;margin:0 auto}
+  .cv-linea i{top:0;left:-2px;animation-name:cv-y}
+}
+@media (max-width:560px){.legal-p .tit.plan{background-size:46px}.legal-p .tit.plan>p:first-child{padding-right:54px}.legal-p .tit.plan strong{padding-right:0}}
+@media (prefers-reduced-motion:reduce){.cv-linea i{animation:none;display:none}.legal-p .tit.plan{transition:none}}
+</style>
+<div class="cv" id="cv">
+<h3>¿Qué plan te conviene?</h3>
+<p style="margin:0">Mové el control y te decimos el plan y el precio. Sin compromiso.</p>
+<div class="cv-fila"><label for="cv-n">Computadoras de tu empresa</label><output class="cv-n" id="cv-salida" for="cv-n">5</output></div>
+<input type="range" id="cv-n" min="0" max="30" step="1" value="5">
+<p style="margin:12px 0 0;font-weight:600;color:var(--texto)" id="cv-web-l">¿Tenés sitio web?</p>
+<div class="cv-sw" role="group" aria-labelledby="cv-web-l">
+  <button type="button" id="cv-si" aria-pressed="true">Sí</button>
+  <button type="button" id="cv-no" aria-pressed="false">No</button>
+</div>
+<div class="cv-res" aria-live="polite">
+  <div class="cv-plan" id="cv-plan"></div>
+  <div class="cv-precio" id="cv-precio"></div>
+  <p class="cv-det" id="cv-det"></p>
+</div>
+<button class="btn p cv-pedir" type="button" id="cv-pedir">Pedir este plan</button>
+</div>
+<script>
+(function () {
+  var T = {"si": "Sí", "no": "No", "p_sitio": "Vigilancia del sitio web", "p_pyme": "Vigilancia pyme", "p_nada": "Contanos qué querés proteger", "d_sitio": "Vigilamos tu sitio desde afuera: caídas, certificado, cambios en la portada, phishing y fallas nuevas.", "d_pyme_in": "Incluye hasta 5 computadoras{w}. Te alcanza con el paquete base.", "d_pyme_ex": "US$ 45 por las primeras 5 computadoras + {x} × US$ 7{w}. Sale ≈ US$ {u} por computadora.", "d_web": " y la vigilancia de tu sitio web", "d_nada": "Escribinos y vemos juntos qué conviene vigilar.", "consejo": " ¿Tu sitio nunca fue revisado? Conviene empezar con la Revisión externa (US$ 120 de lanzamiento).", "msg": "Me interesa: {p}, {n} computadora(s){w} — US$ {t} por mes.", "msg_w": ", con sitio web"}, SITIO = 30, PYME = 45, INC = 5, EXTRA = 7, MES = '/ mes';
+  var r = document.getElementById('cv-n'), sal = document.getElementById('cv-salida'),
+      bSi = document.getElementById('cv-si'), bNo = document.getElementById('cv-no'), web = true, actual = null;
+  function dec(x) { return (Math.round(x * 100) / 100).toFixed(2).replace('.', ','); }
+  function marcar(id) {
+    document.querySelectorAll('.tit.plan').forEach(function (p) { p.classList.toggle('elegido', p.id === id); });
+  }
+  function calc() {
+    var n = +r.value, plan, precio = null, det, id = null;
+    sal.textContent = n; r.setAttribute('aria-valuetext', n);
+    var w = web ? T.d_web : '';
+    if (n === 0 && web) { plan = T.p_sitio; precio = SITIO; det = T.d_sitio + T.consejo; id = 'plan-sitio'; }
+    else if (n === 0) { plan = T.p_nada; det = T.d_nada; }
+    else {
+      plan = T.p_pyme; id = 'plan-pyme';
+      precio = PYME + EXTRA * Math.max(0, n - INC);
+      det = n <= INC ? T.d_pyme_in.replace('{w}', w)
+                     : T.d_pyme_ex.replace('{x}', n - INC).replace('{w}', w).replace('{u}', dec(precio / n));
+      if (web) det += T.consejo;
+    }
+    document.getElementById('cv-plan').textContent = plan;
+    var pr = document.getElementById('cv-precio'); pr.textContent = '';
+    if (precio !== null) { pr.appendChild(document.createTextNode('US$ ' + precio + ' ')); var s = document.createElement('small'); s.textContent = MES; pr.appendChild(s); }
+    document.getElementById('cv-det').textContent = det;
+    marcar(id);
+    actual = { plan: plan, n: n, precio: precio };
+  }
+  function poner(v) { web = v; bSi.setAttribute('aria-pressed', v); bNo.setAttribute('aria-pressed', !v); calc(); }
+  r.addEventListener('input', calc);
+  bSi.addEventListener('click', function () { poner(true); });
+  bNo.addEventListener('click', function () { poner(false); });
+  document.getElementById('cv-pedir').addEventListener('click', function () {
+    var m = document.getElementById('fc-mensaje'), f = document.getElementById('form-c');
+    if (m && actual) {
+      m.value = actual.precio === null ? actual.plan
+        : T.msg.replace('{p}', actual.plan).replace('{n}', actual.n).replace('{w}', web ? T.msg_w : '').replace('{t}', actual.precio);
+    }
+    if (f) f.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    var nom = document.getElementById('fc-nombre'); if (nom) setTimeout(function () { nom.focus({ preventScroll: true }); }, 400);
+  });
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', calc); else calc();
+})();
+</script>
+<div class="tit plan vig" id="plan-sitio"><p><strong>Vigilancia del sitio web · US$ 30 por mes</strong><br>Te avisamos si tu sitio se cae, si el certificado está por vencer, si cambia la portada (desfiguración), si aparece en una lista de phishing, si alguien registra un dominio parecido o si sale una vulnerabilidad nueva en lo que usás.</p></div>
+<div class="tit plan vig" id="plan-pyme"><p><strong>Vigilancia pyme · US$ 45 por mes</strong> (hasta 5 computadoras; cada una extra, US$ 7)<br>Instalamos un agente de seguridad en las computadoras de tu empresa y las vigilamos desde nuestro centro de monitoreo, junto con tu sitio web.</p>
+<ul>
+<li>Te avisamos en el momento si alguien intenta entrar por fuerza bruta, si cambian archivos críticos del sistema o si aparecen señales de compromiso.</li>
+<li>Detectamos programas con fallas conocidas (CVE) y configuraciones débiles de Windows y Linux, y te decimos cómo corregirlas.</li>
+<li>Incluye todo lo de la vigilancia del sitio web.</li>
+<li>Informe mensual en lenguaje simple.</li>
+<li>Instalación de 2 minutos por equipo con un enlace propio. No lee documentos, correos ni contraseñas, y se desinstala cuando quieras.</li>
+</ul><p style="margin:14px 0 0;font-weight:600">Cómo funciona</p><div class="cv-flujo" role="img" aria-label="Tus computadoras → Centro de monitoreo WIQON → Te avisamos"><div class="cv-nodo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><b>Tus computadoras</b><span>con el agente de seguridad</span></div><div class="cv-linea" aria-hidden="true"><i></i></div><div class="cv-nodo c"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><b>Centro de monitoreo WIQON</b><span>analiza los eventos día y noche</span></div><div class="cv-linea b" aria-hidden="true"><i></i></div><div class="cv-nodo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/><circle cx="16.5" cy="6" r="2.6" fill="currentColor" stroke="none"/></svg><b>Te avisamos</b><span>por WhatsApp o correo si pasa algo grave</span></div></div></div>
+<div class="tit plan rev" id="plan-rev"><p><strong>Revisión externa · US$ 120 de lanzamiento</strong> (precio normal US$ 180)<br>Sin intrusión: miramos lo que cualquiera ve desde afuera. Entrega en 3 días hábiles.</p>
 <ul>
 <li>Certificado, cabeceras de seguridad, archivos y paneles expuestos.</li>
 <li>Versión de WordPress, plugins o framework, y vulnerabilidades conocidas (CVE).</li>
@@ -157,7 +270,7 @@
 <li>Puertos abiertos del servidor.</li>
 <li>Informe con semáforo (🔴 urgente, 🟡 importante, 🟢 bien) y cómo corregir cada punto.</li>
 </ul></div>
-<div class="tit plan aud"><p><strong>Auditoría con autorización · US$ 550</strong><br>Todo lo de la revisión externa y además pruebas activas, con autorización firmada. Entrega en 7 a 10 días hábiles.</p>
+<div class="tit plan aud" id="plan-aud"><p><strong>Auditoría con autorización · US$ 550</strong><br>Todo lo de la revisión externa y además pruebas activas, con autorización firmada. Entrega en 7 a 10 días hábiles.</p>
 <ul>
 <li>Escaneo activo de vulnerabilidades del sitio y del servidor.</li>
 <li>Revisión de formularios, inicio de sesión y permisos, sin explotar fallos ni tocar datos.</li>

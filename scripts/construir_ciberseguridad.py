@@ -9,6 +9,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from construir_legales import BASE, EMAIL, RAIZ, formulario, pie, FORM_ES
 from radar_sucesos import CSS as RADAR_CSS, radar
+from vigilancia_interactiva import CSS as VI_CSS, calculadora, flujo
 
 FORM_SEG_ES = dict(FORM_ES, nombre="Nombre y empresa", mensaje="Sitio o plataforma a revisar y plan que te interesa",
                    enviar="Pedir revisión", ok="¡Pedido enviado! Te respondemos por correo en hasta 2 días hábiles.")
@@ -28,8 +29,18 @@ ES = f"""<h1>WIQON Ciberseguridad</h1>
 <div class="tit"><p><strong>Probá gratis el escaneo básico.</strong> Escribí tu dominio y en segundos ves un semáforo con HTTPS, certificado, cabeceras, correo y listas de phishing. <a href="../escaneo/">Escanear mi sitio gratis</a>.</p></div>
 
 <h2>Planes</h2>
-<div class="tit plan vig"><p><strong>Vigilancia mensual · US$ 30 por mes</strong><br>Te avisamos si tu sitio se cae, si el certificado está por vencer, si cambia la portada (desfiguración), si aparece en una lista de phishing, si alguien registra un dominio parecido o si sale una vulnerabilidad nueva en lo que usás.</p></div>
-<div class="tit plan rev"><p><strong>Revisión externa · US$ 120 de lanzamiento</strong> (precio normal US$ 180)<br>Sin intrusión: miramos lo que cualquiera ve desde afuera. Entrega en 3 días hábiles.</p>
+{VI_CSS}
+{calculadora('es')}
+<div class="tit plan vig" id="plan-sitio"><p><strong>Vigilancia del sitio web · US$ 30 por mes</strong><br>Te avisamos si tu sitio se cae, si el certificado está por vencer, si cambia la portada (desfiguración), si aparece en una lista de phishing, si alguien registra un dominio parecido o si sale una vulnerabilidad nueva en lo que usás.</p></div>
+<div class="tit plan vig" id="plan-pyme"><p><strong>Vigilancia pyme · US$ 45 por mes</strong> (hasta 5 computadoras; cada una extra, US$ 7)<br>Instalamos un agente de seguridad en las computadoras de tu empresa y las vigilamos desde nuestro centro de monitoreo, junto con tu sitio web.</p>
+<ul>
+<li>Te avisamos en el momento si alguien intenta entrar por fuerza bruta, si cambian archivos críticos del sistema o si aparecen señales de compromiso.</li>
+<li>Detectamos programas con fallas conocidas (CVE) y configuraciones débiles de Windows y Linux, y te decimos cómo corregirlas.</li>
+<li>Incluye todo lo de la vigilancia del sitio web.</li>
+<li>Informe mensual en lenguaje simple.</li>
+<li>Instalación de 2 minutos por equipo con un enlace propio. No lee documentos, correos ni contraseñas, y se desinstala cuando quieras.</li>
+</ul>{flujo('es')}</div>
+<div class="tit plan rev" id="plan-rev"><p><strong>Revisión externa · US$ 120 de lanzamiento</strong> (precio normal US$ 180)<br>Sin intrusión: miramos lo que cualquiera ve desde afuera. Entrega en 3 días hábiles.</p>
 <ul>
 <li>Certificado, cabeceras de seguridad, archivos y paneles expuestos.</li>
 <li>Versión de WordPress, plugins o framework, y vulnerabilidades conocidas (CVE).</li>
@@ -38,7 +49,7 @@ ES = f"""<h1>WIQON Ciberseguridad</h1>
 <li>Puertos abiertos del servidor.</li>
 <li>Informe con semáforo (🔴 urgente, 🟡 importante, 🟢 bien) y cómo corregir cada punto.</li>
 </ul></div>
-<div class="tit plan aud"><p><strong>Auditoría con autorización · US$ 550</strong><br>Todo lo de la revisión externa y además pruebas activas, con autorización firmada. Entrega en 7 a 10 días hábiles.</p>
+<div class="tit plan aud" id="plan-aud"><p><strong>Auditoría con autorización · US$ 550</strong><br>Todo lo de la revisión externa y además pruebas activas, con autorización firmada. Entrega en 7 a 10 días hábiles.</p>
 <ul>
 <li>Escaneo activo de vulnerabilidades del sitio y del servidor.</li>
 <li>Revisión de formularios, inicio de sesión y permisos, sin explotar fallos ni tocar datos.</li>
@@ -78,8 +89,18 @@ PT = f"""<h1>WIQON Cibersegurança</h1>
 <div class="tit"><p><strong>Teste grátis o escaneamento básico.</strong> Digite seu domínio e em segundos veja um semáforo com HTTPS, certificado, cabeçalhos, e-mail e listas de phishing. <a href="../escaneo/">Escanear meu site grátis</a>.</p></div>
 
 <h2>Planos</h2>
-<div class="tit plan vig"><p><strong>Monitoramento mensal · US$ 30 por mês</strong><br>Avisamos se o site cair, se o certificado estiver para vencer, se a página inicial mudar (desfiguração), se aparecer numa lista de phishing, se alguém registrar um domínio parecido ou se sair uma vulnerabilidade nova no que você usa.</p></div>
-<div class="tit plan rev"><p><strong>Revisão externa · US$ 120 de lançamento</strong> (preço normal US$ 180)<br>Sem intrusão: olhamos o que qualquer pessoa vê de fora. Entrega em 3 dias úteis.</p>
+{VI_CSS}
+{calculadora('pt')}
+<div class="tit plan vig" id="plan-sitio"><p><strong>Monitoramento do site · US$ 30 por mês</strong><br>Avisamos se o site cair, se o certificado estiver para vencer, se a página inicial mudar (desfiguração), se aparecer numa lista de phishing, se alguém registrar um domínio parecido ou se sair uma vulnerabilidade nova no que você usa.</p></div>
+<div class="tit plan vig" id="plan-pyme"><p><strong>Monitoramento PME · US$ 45 por mês</strong> (até 5 computadores; cada adicional, US$ 7)<br>Instalamos um agente de segurança nos computadores da sua empresa e os monitoramos a partir da nossa central de monitoramento, junto com o seu site.</p>
+<ul>
+<li>Avisamos na hora se alguém tentar entrar por força bruta, se arquivos críticos do sistema mudarem ou se aparecerem sinais de comprometimento.</li>
+<li>Detectamos programas com falhas conhecidas (CVE) e configurações fracas do Windows e do Linux, e dizemos como corrigir.</li>
+<li>Inclui tudo do monitoramento do site.</li>
+<li>Relatório mensal em linguagem simples.</li>
+<li>Instalação de 2 minutos por computador com um link próprio. Não lê documentos, e-mails nem senhas, e pode ser desinstalado quando quiser.</li>
+</ul>{flujo('pt')}</div>
+<div class="tit plan rev" id="plan-rev"><p><strong>Revisão externa · US$ 120 de lançamento</strong> (preço normal US$ 180)<br>Sem intrusão: olhamos o que qualquer pessoa vê de fora. Entrega em 3 dias úteis.</p>
 <ul>
 <li>Certificado, cabeçalhos de segurança, arquivos e painéis expostos.</li>
 <li>Versão do WordPress, plugins ou framework, e vulnerabilidades conhecidas (CVE).</li>
@@ -88,7 +109,7 @@ PT = f"""<h1>WIQON Cibersegurança</h1>
 <li>Portas abertas do servidor.</li>
 <li>Relatório com semáforo (🔴 urgente, 🟡 importante, 🟢 ok) e como corrigir cada ponto.</li>
 </ul></div>
-<div class="tit plan aud"><p><strong>Auditoria autorizada · US$ 550</strong><br>Tudo da revisão externa e mais testes ativos, com autorização assinada. Entrega em 7 a 10 dias úteis.</p>
+<div class="tit plan aud" id="plan-aud"><p><strong>Auditoria autorizada · US$ 550</strong><br>Tudo da revisão externa e mais testes ativos, com autorização assinada. Entrega em 7 a 10 dias úteis.</p>
 <ul>
 <li>Varredura ativa de vulnerabilidades do site e do servidor.</li>
 <li>Revisão de formulários, login e permissões, sem explorar falhas nem tocar dados.</li>
