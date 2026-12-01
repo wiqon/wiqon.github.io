@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- seguridad:inicio -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://data-api.binance.vision https://api.binance.com wss://data-stream.binance.vision https://ffswzcjcrxokoefhykvv.supabase.co wss://ffswzcjcrxokoefhykvv.supabase.co https://n8n.wiqonlab.com https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://*.tradingview.com https://*.tradingview-widget.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- seguridad:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activar Vigilancia WIQON — WIQON</title>
+<meta name="description" content="Instalación de la Vigilancia WIQON en las computadoras de tu empresa.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://wiqonlab.com/vigilancia/instalar/">
+<link rel="icon" href="../../assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/v4.css">
+<script>try{var t=localStorage.getItem("wiqon-tema");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
+<style>
+  .legal-p { max-width: 780px; margin: 0 auto; padding: 48px 20px 80px; }
+  .legal-p h1 { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; }
+  .legal-p h2 { font-size: 1.15rem; margin: 30px 0 8px; }
+  .legal-p p, .legal-p li, .legal-p td, .legal-p th { color: var(--suave); font-size: .95rem; line-height: 1.7; }
+  .legal-p ul, .legal-p ol { padding-left: 20px; }
+  .legal-p a { color: var(--cian); }
+  .legal-p .meta { margin-top: 6px; }
+  .legal-p table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  .legal-p th, .legal-p td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  .legal-p th, .legal-p td { overflow-wrap: anywhere; }
+  @media (max-width: 480px) { .legal-p th, .legal-p td { padding: 8px 6px; font-size: .88rem; } }
+  .legal-p .tit { border: 1px solid var(--borde); border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
+  .legal-p .redes-l a { margin-right: 14px; display: inline-block; }
+  .form-c { display: grid; gap: 12px; margin-top: 14px; }
+  .form-c label { font-weight: 600; font-size: .9rem; }
+  .form-c input, .form-c textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--borde2); background: var(--fondo2); color: var(--texto); font: 1rem var(--sans); }
+  .form-c input:focus, .form-c textarea:focus { outline: 2px solid var(--cian); outline-offset: 1px; }
+  .form-c textarea { min-height: 150px; resize: vertical; }
+  .form-c .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-c .estado { min-height: 1.4em; font-weight: 600; }
+  .form-c .estado.ok { color: var(--sube); }
+  .form-c .estado.error { color: #e5484d; }
+  .pie-l { max-width: 780px; margin: 0 auto; padding: 0 20px 50px; font-size: .85rem; color: var(--gris); }
+  .pie-l a { color: var(--gris); margin-right: 14px; }
+</style>
+</head>
+<body>
+<header class="nav"><div class="c"><a class="marca" href="../../"><span class="corona s"><img src="../../assets/logo.png" alt="" width="34" height="34"></span><span>WIQON</span></a>
+<div class="nav-d"><a class="btn ch" href="../../">Volver a WIQON</a></div></div></header>
+<main class="legal-p">
+<style>
+.vg-caja{border:1px solid var(--borde);border-radius:16px;padding:18px 20px;margin:18px 0}
+.vg-caja h2{margin-top:0 !important}
+.vg-estado b{color:var(--texto)}
+.vg-ok{color:var(--sube) !important;font-weight:600}
+.vg-mal{color:#e5484d !important;font-weight:600}
+.vg-barra{height:10px;border-radius:6px;background:var(--borde);overflow:hidden;margin:10px 0 4px}
+.vg-barra i{display:block;height:100%;width:0;background:var(--cian);transition:width .6s}
+.vg-pasos{counter-reset:p;list-style:none;padding:0 !important}
+.vg-pasos li{counter-increment:p;position:relative;padding-left:40px !important;margin:12px 0}
+.vg-pasos li::before{content:counter(p);position:absolute;left:0;top:0;width:28px;height:28px;border-radius:50%;
+  display:grid;place-items:center;font-weight:800;background:var(--cian);color:#00131c;font-size:.9rem}
+.vg-cmd{display:flex;gap:8px;align-items:stretch;margin:8px 0}
+.vg-cmd code{flex:1;min-width:0;overflow-x:auto;white-space:nowrap;padding:10px 12px;border-radius:10px;
+  background:var(--fondo2);border:1px solid var(--borde);font-size:.85rem}
+.vg-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 10px}
+.vg-tabs button{font:inherit;padding:8px 14px;border-radius:10px;border:1px solid var(--borde2);background:transparent;color:inherit;cursor:pointer}
+.vg-tabs button[aria-selected=true]{border-color:var(--cian);color:var(--cian);font-weight:600}
+.vg-panel[hidden]{display:none}
+.vg-eq{list-style:none;padding:0 !important;margin:8px 0 0 !important}
+.vg-eq li{margin:4px 0}
+#vg-desc{display:inline-block;margin-top:6px}
+</style><h1>Activar Vigilancia WIQON</h1>
+<p>Con este enlace activás la vigilancia de seguridad en cada computadora de tu empresa. Son unos 2 minutos por equipo.</p>
+
+<div class="vg-caja vg-estado" id="vg-estado" role="status" aria-live="polite"><p>Verificando el enlace…</p></div>
+
+<div id="vg-pasos-caja" hidden>
+<div class="vg-tabs" role="tablist" aria-label="Sistema operativo">
+  <button role="tab" id="tab-win" aria-controls="p-win" aria-selected="true">Windows</button>
+  <button role="tab" id="tab-lin" aria-controls="p-lin" aria-selected="false">Linux</button>
+  <button role="tab" id="tab-mac" aria-controls="p-mac" aria-selected="false">Mac</button>
+</div>
+
+<section class="vg-panel vg-caja" id="p-win" role="tabpanel" aria-labelledby="tab-win">
+<h2>Windows 10 y 11</h2>
+<ol class="vg-pasos">
+<li><a class="btn p" id="vg-desc" href="#">Descargar instalador</a><br>Si el navegador pregunta, elegí <b>Conservar</b>.</li>
+<li>Abrí la carpeta <b>Descargas</b>, hacé <b>clic derecho</b> sobre <code>instalar-vigilancia-wiqon.bat</code> y elegí <b>Ejecutar como administrador</b>.
+Si aparece «Windows protegió su PC», tocá <b>Más información</b> y luego <b>Ejecutar de todas formas</b>.</li>
+<li>Esperá el mensaje verde <b>«Listo: … ya está protegido por Vigilancia WIQON»</b>. Esta página se actualiza sola y vas a ver el equipo conectado.</li>
+<li>Repetí en cada computadora, con este mismo enlace.</li>
+</ol>
+</section>
+
+<section class="vg-panel vg-caja" id="p-lin" role="tabpanel" aria-labelledby="tab-lin" hidden>
+<h2>Linux (Debian, Ubuntu, Fedora, RHEL)</h2>
+<p>Abrí una terminal y pegá este comando (pide la contraseña de administrador):</p>
+<div class="vg-cmd"><code id="vg-sh">…</code><button class="btn ch" id="vg-copiar" type="button">Copiar</button></div>
+<p>Al terminar dice <b>«Listo: … ya está protegido por Vigilancia WIQON»</b>.</p>
+</section>
+
+<section class="vg-panel vg-caja" id="p-mac" role="tabpanel" aria-labelledby="tab-mac" hidden>
+<h2>Mac</h2>
+<p>Para Mac hacemos la instalación con vos. Escribinos a <a href="mailto:contacto@wiqonlab.com">contacto@wiqonlab.com</a> o por WhatsApp y lo coordinamos.</p>
+</section>
+</div>
+
+<h2>Qué se instala</h2>
+<ul>
+<li>El agente oficial de <strong>Wazuh</strong>, un sistema de seguridad de código abierto usado por miles de empresas. El instalador verifica la firma digital de Wazuh antes de instalar y cancela si no coincide.</li>
+<li>Cada computadora recibe <strong>su propia llave</strong> de conexión, cifrada, hacia el centro de monitoreo de WIQON.</li>
+<li>Vigila <strong>eventos de seguridad</strong>: intentos de acceso, cambios en archivos del sistema, programas con fallas conocidas y configuraciones débiles.</li>
+<li><strong>No</strong> lee tus documentos, correos ni contraseñas, y no permite controlar la computadora a distancia.</li>
+<li>Se puede desinstalar cuando quieras desde <em>Configuración → Aplicaciones</em> («Wazuh Agent»).</li>
+</ul>
+<p>¿Dudas? Escribinos a <a href="mailto:contacto@wiqonlab.com">contacto@wiqonlab.com</a>. Más sobre el servicio en <a href="../../ciberseguridad/">WIQON Ciberseguridad</a>.</p>
+
+<script>
+(function () {
+  var API = 'https://n8n.wiqonlab.com/webhook/vigilancia';
+  var t = new URLSearchParams(location.search).get('t') || '';
+  var caja = document.getElementById('vg-estado'), pasos = document.getElementById('vg-pasos-caja');
+  function el(tag, cls, txt) { var x = document.createElement(tag); if (cls) x.className = cls; if (txt != null) x.textContent = txt; return x; }
+  function fecha(v) { return v ? v.slice(8, 10) + '/' + v.slice(5, 7) : ''; }
+  var tabs = ['win', 'lin', 'mac'];
+  function elegir(k) {
+    tabs.forEach(function (x) {
+      document.getElementById('tab-' + x).setAttribute('aria-selected', x === k ? 'true' : 'false');
+      document.getElementById('p-' + x).hidden = x !== k;
+    });
+  }
+  tabs.forEach(function (x) { document.getElementById('tab-' + x).addEventListener('click', function () { elegir(x); }); });
+  var ua = navigator.userAgent;
+  elegir(/Windows/i.test(ua) ? 'win' : /Mac OS X/i.test(ua) && !/iPhone|iPad/i.test(ua) ? 'mac' : /Linux|X11/i.test(ua) && !/Android/i.test(ua) ? 'lin' : 'win');
+  document.getElementById('vg-desc').href = API + '?accion=bat&t=' + encodeURIComponent(t);
+  var cmd = "curl -fsSL '" + API + '?accion=sh&t=' + encodeURIComponent(t) + "' | sudo sh";
+  document.getElementById('vg-sh').textContent = cmd;
+  document.getElementById('vg-copiar').addEventListener('click', function (ev) {
+    navigator.clipboard && navigator.clipboard.writeText(cmd).then(function () { ev.target.textContent = 'Copiado'; });
+  });
+  function pintar(d) {
+    caja.textContent = '';
+    if (!d || !d.ok) {
+      caja.appendChild(el('p', 'vg-mal', (d && d.mensaje) || 'No pudimos verificar el enlace. Probá de nuevo en unos minutos.'));
+      pasos.hidden = true; return false;
+    }
+    caja.appendChild(el('h2', '', d.cliente));
+    var p = el('p'); p.appendChild(document.createTextNode('Equipos conectados: '));
+    p.appendChild(el('b', '', d.activos + ' de ' + d.equipos)); p.appendChild(document.createTextNode(' · el enlace vence el ' + fecha(d.vence)));
+    caja.appendChild(p);
+    var b = el('div', 'vg-barra'), i = el('i'); i.style.width = Math.min(100, 100 * d.activos / Math.max(1, d.equipos)) + '%'; b.appendChild(i); caja.appendChild(b);
+    if (d.conectados && d.conectados.length) {
+      var ul = el('ul', 'vg-eq'); d.conectados.forEach(function (n) { ul.appendChild(el('li', 'vg-ok', '✓ ' + n)); }); caja.appendChild(ul);
+    }
+    if (d.usados >= d.equipos) caja.appendChild(el('p', '', 'Ya se usaron todos los equipos de este enlace. Para sumar más, escribinos.'));
+    pasos.hidden = false; return true;
+  }
+  function consultar() {
+    if (!/^[A-Za-z0-9_-]{16,40}$/.test(t)) { pintar({ ok: false, mensaje: 'Falta el código del enlace. Abrí el enlace completo que te mandó WIQON.' }); return; }
+    fetch(API + '?accion=estado&t=' + encodeURIComponent(t), { cache: 'no-store' })
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (pintar(d)) setTimeout(consultar, 15000); })
+      .catch(function () { pintar(null); });
+  }
+  consultar();
+})();
+</script>
+
+</main>
+<footer class="pie-l"><a href="../terminos/">Términos y condiciones</a><a href="../devoluciones/">Entregas y devoluciones</a><a href="../privacidad/">Privacidad</a><a href="../contacto/">Contacto</a><a href="../colaboraciones/">Colaboraciones</a><br>© 2026 WIQON · Avelino González Melgarejo · Paraguay</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c394b4ca4e5144b19a861d3203511d84"}'></script>
+</body>
+</html>
