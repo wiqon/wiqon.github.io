@@ -26,7 +26,7 @@ ES = f"""<h1>WIQON Ciberseguridad</h1>
 {radar('es')}
 <p>¿Por qué ahora? En noviembre de 2026 relevamos <strong>63 sitios de empresas paraguayas (.com.py)</strong> que aparecen en listas públicas de phishing: les entraron por un WordPress o un plugin desactualizado y los usaron para alojar estafas. Casi siempre, el dueño no se había enterado.</p>
 
-<div class="tit"><p><strong>Probá gratis el escaneo básico.</strong> Escribí tu dominio y en segundos ves un semáforo con HTTPS, certificado, cabeceras, correo y listas de phishing. <a href="../escaneo/">Escanear mi sitio gratis</a>.</p></div>
+<div class="tit"><p><strong>Probá gratis el escaneo básico.</strong> Escribí tu dominio y en segundos ves un semáforo con HTTPS, certificado, cifrado postcuántico, cabeceras, correo y listas de phishing. <a href="../escaneo/">Escanear mi sitio gratis</a>.</p></div>
 
 <h2>Planes</h2>
 {VI_CSS}
@@ -43,6 +43,7 @@ ES = f"""<h1>WIQON Ciberseguridad</h1>
 <div class="tit plan rev" id="plan-rev"><p><strong>Revisión externa · US$ 120 de lanzamiento</strong> (precio normal US$ 180)<br>Sin intrusión: miramos lo que cualquiera ve desde afuera. Entrega en 3 días hábiles.</p>
 <ul>
 <li>Certificado, cabeceras de seguridad, archivos y paneles expuestos.</li>
+<li>Cifrado postcuántico: si tu sitio ya usa el estándar NIST (ML-KEM) que piden Google, Microsoft, Apple y otros, y cómo activarlo.</li>
 <li>Versión de WordPress, plugins o framework, y vulnerabilidades conocidas (CVE).</li>
 <li>Correo: SPF, DKIM y DMARC, para saber si alguien puede mandar correos en tu nombre.</li>
 <li>Reputación: listas de phishing, Navegación segura de Google y dominios que imitan al tuyo.</li>
@@ -86,7 +87,7 @@ PT = f"""<h1>WIQON Cibersegurança</h1>
 {radar('pt')}
 <p>Por que agora? Em novembro de 2026 levantamos <strong>63 sites de empresas paraguaias (.com.py)</strong> que aparecem em listas públicas de phishing: foram invadidos por um WordPress ou plugin desatualizado e usados para hospedar golpes. Quase sempre o dono nem sabia.</p>
 
-<div class="tit"><p><strong>Teste grátis o escaneamento básico.</strong> Digite seu domínio e em segundos veja um semáforo com HTTPS, certificado, cabeçalhos, e-mail e listas de phishing. <a href="../escaneo/">Escanear meu site grátis</a>.</p></div>
+<div class="tit"><p><strong>Teste grátis o escaneamento básico.</strong> Digite seu domínio e em segundos veja um semáforo com HTTPS, certificado, criptografia pós-quântica, cabeçalhos, e-mail e listas de phishing. <a href="../escaneo/">Escanear meu site grátis</a>.</p></div>
 
 <h2>Planos</h2>
 {VI_CSS}
@@ -103,6 +104,7 @@ PT = f"""<h1>WIQON Cibersegurança</h1>
 <div class="tit plan rev" id="plan-rev"><p><strong>Revisão externa · US$ 120 de lançamento</strong> (preço normal US$ 180)<br>Sem intrusão: olhamos o que qualquer pessoa vê de fora. Entrega em 3 dias úteis.</p>
 <ul>
 <li>Certificado, cabeçalhos de segurança, arquivos e painéis expostos.</li>
+<li>Criptografia pós-quântica: se o seu site já usa o padrão NIST (ML-KEM) que Google, Microsoft, Apple e outras pedem, e como ativar.</li>
 <li>Versão do WordPress, plugins ou framework, e vulnerabilidades conhecidas (CVE).</li>
 <li>E-mail: SPF, DKIM e DMARC, para saber se alguém pode enviar e-mails em seu nome.</li>
 <li>Reputação: listas de phishing, Navegação segura do Google e domínios que imitam o seu.</li>
