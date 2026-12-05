@@ -83,8 +83,8 @@ PLANTILLA = """<!doctype html>
   <div class="c">
     <a class="marca" href="{{inicio}}"><span class="corona s"><img src="{{r}}assets/logo.png" alt="" width="34" height="34"></span><span>WIQON</span></a>
     <nav class="nav-l" aria-label="{{nav_aria}}">
-      <a href="#productos">{{n_prod}}</a><a href="#laboratorio">{{n_lab}}</a><a href="#mercado">{{n_datos}}</a>
-      <a href="#servicios">{{n_serv}}</a><a href="#radar">{{n_noticias}}</a>
+      <a href="#servicios">{{n_serv}}</a><a href="#productos">{{n_prod}}</a><a href="#laboratorio">{{n_lab}}</a>
+      <a href="#mercado">{{n_datos}}</a><a href="#radar">{{n_noticias}}</a>
     </nav>
     <div class="nav-d">
       <div class="idioma" aria-label="{{idioma_aria}}"><a {{es_on}} href="{{r}}" lang="es">ES</a><a {{br_on}} href="{{r}}br/" lang="pt-BR">PT-BR</a><a {{en_on}} href="{{r}}en/" lang="en">EN</a></div>
@@ -104,9 +104,8 @@ PLANTILLA = """<!doctype html>
       <h1 id="h1">{{h1a}}</h1>
       <p class="sub">{{sub}}</p>
       <div class="acc">
-        <button class="btn p solo-visitante" type="button" data-acceso>{{crear_cuenta}}</button>
-        <a class="btn p solo-usuario" href="#mercado">{{ver_mercados}}</a>
-        <a class="btn" href="#productos">{{cta1}}</a>
+        <a class="btn p" href="{{escaneo_href}}">{{cta_escaneo}}</a>
+        <a class="btn" href="#servicios">{{cta_serv}}</a>
       </div>
       <div class="rio-lectura" aria-live="polite">
         <div class="rio-dato"><b id="rio-precio">—</b><span>{{rio_precio}}</span></div>
@@ -122,6 +121,8 @@ PLANTILLA = """<!doctype html>
     </div>
   </div>
 </section>
+
+{{servicios_sec}}
 
 <section class="s" id="mercado" aria-labelledby="mv-t" style="padding-top:44px">
   <div class="c">
@@ -224,7 +225,6 @@ PLANTILLA = """<!doctype html>
 <section class="s" id="productos" aria-labelledby="prod-t">
   <div class="c">
     <div class="cab"><div><span class="vol">{{prod_vol}}</span><h2 class="t" id="prod-t">{{prod_h2}}</h2></div><p class="der">{{prod_p}}</p></div>
-    {{sellos}}
     <div class="pilares">
       <article class="pilar ap">
         <figure class="p-img"><a href="{{r}}assets/productos/laboratorio_{{img_idi}}.webp" target="_blank" rel="noopener"><img src="{{r}}assets/productos/laboratorio_{{img_idi}}.webp" width="1200" height="675" alt="{{img_a_alt}}" loading="lazy" decoding="async"></a><figcaption>{{img_a}}</figcaption></figure>
@@ -242,7 +242,7 @@ PLANTILLA = """<!doctype html>
         <div class="evid mt5">{{b_evid}}</div>
         <div class="pie-p"><a class="btn p ch" href="{{b_href}}">{{b_cta}}</a><span class="limite">{{b_lim}}</span></div>
       </article>
-      <article class="pilar ap" id="servicios">
+      <article class="pilar ap" id="automatizacion">
         <figure class="p-img"><a href="{{r}}assets/productos/datos_{{img_idi}}.webp" target="_blank" rel="noopener"><img src="{{r}}assets/productos/datos_{{img_idi}}.webp" width="1200" height="675" alt="{{img_c_alt}}" loading="lazy" decoding="async"></a><figcaption>{{img_c}}</figcaption></figure>
         <div class="p-cab"><span class="p-ic">{{ic_datos}}</span><h3>{{c_t}}</h3><span class="chip-e ok">{{c_chip}}</span></div>
         <p class="que">{{c_que}}</p>
@@ -393,7 +393,7 @@ PLANTILLA = """<!doctype html>
       <p><b>{{pie_met_t}}</b> {{pie_met}}</p>
       <p><b>{{pie_priv_t}}</b> {{pie_priv}}</p>
       <p><b>{{pie_riesgo_t}}</b> {{pie_riesgo}}</p>
-      <div class="pie-fund"><img src="{{r}}assets/fotos/fundador.jpg" alt="" width="30" height="30" loading="lazy"><span><b style="color:var(--suave)">Ing. Avelino González</b> · {{fundador_rol}}</span></div>
+      <div class="pie-fund"><span><b style="color:var(--suave)">Ing. Avelino González</b> · {{fundador_rol}}</span></div>
       <p class="redes-pie"><b>{{pie_redes_t}}</b> {{pie_redes}}</p>
       <p><b>{{pie_tit_t}}</b> Avelino González Melgarejo · {{pie_tit}}</p>
       <p>© <span id="anio">2026</span> WIQON · Asunción · Ciudad del Este · Foz do Iguaçu</p>
@@ -414,7 +414,7 @@ PLANTILLA = """<!doctype html>
     <p class="pie-d">{{acc_pie}}</p>
   </form>
 </dialog>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+<script src="{{r}}assets/vendor/supabase-2.119.0.js"></script>
 <script src="{{r}}assets/cuenta.js"></script>
 <script src="{{r}}assets/vivo.js"></script>
 <script src="{{r}}assets/v4.js"></script>
@@ -507,6 +507,73 @@ def sellos(lang, r=""):
         f'<img src="{r}assets/distintivos/{k}{suf}.svg" width="112" height="112" alt="" loading="lazy" decoding="async">'
         f'<b>{nombre}</b><small>{desc}</small></a>' for k, nombre, desc, href, nv in items)
     return f'{SELLOS_CSS}<nav class="sellos" aria-label="{titulo}">{tarjetas}</nav>'
+
+
+# «Qué hacemos» (dic-2026): los servicios en primer plano, justo después del río. Precios = los publicados en cada página;
+# donde no hay precio publicado se dice «presupuesto sin costo» (nunca inventar uno).
+WA_SERV = {"es": f"{WA}?text=Hola%20WIQON%2C%20quiero%20automatizar%20algo%20en%20mi%20negocio.",
+           "pt": f"{WA}?text=Ol%C3%A1%20WIQON%2C%20quero%20automatizar%20algo%20no%20meu%20neg%C3%B3cio.",
+           "en": f"{WA}?text=Hi%20WIQON%2C%20I%27d%20like%20to%20automate%20something%20in%20my%20business."}
+QUE_HACEMOS = {
+    "es": ("Qué hacemos", "Seguridad, automatización y finanzas medidas. Cada servicio con su precio a la vista: documentamos, no prometemos.", "Ver más", [
+        ("ciberseguridad", "Ciberseguridad", "Vemos tu sitio como lo ve un atacante, antes que él.", "Escaneo gratis · revisión US$ 120 · vigilancia US$ 30/mes", "escaneo/", ""),
+        ("postcuantico", "Cifrado postcuántico", "Lo que hoy cifrás sigue secreto cuando lleguen las computadoras cuánticas (ML-KEM, NIST).", "US$ 190 por servidor o sitio", "ciberseguridad/#plan-pqc", "Nuevo"),
+        ("automatizacion", "Automatización y datos", "Bots, paneles y flujos que trabajan solos y se pueden medir.", "Presupuesto sin costo por WhatsApp", "wa", ""),
+        ("auditoria", "Auditoría de bots", "Antes de pagarle a un bot, medimos si de verdad gana.", "Desde USD 80", "auditoria-bots/", ""),
+        ("tokenizacion", "Tokenización", "Vales, garantías y puntos de tu comercio en blockchain (Ley 7572).", "Presupuesto sin costo", "laboratorio/vale-agm/", ""),
+        ("shield", "WIQON Shield", "Corta el riesgo de forma automática en MetaTrader 5.", "Demo gratis · licencia desde USD 59/año", "shield/", ""),
+        ("laboratorio", "Laboratorio", "Más de 20 estrategias probadas con costos reales y resultados abiertos.", "Gratis con tu cuenta", "#laboratorio", ""),
+        ("libro", "Libro", "«¿Ventaja o suerte?»: cómo distinguir una estrategia real de una racha.", "USD 9,99", "libro/", "")]),
+    "pt": ("O que fazemos", "Segurança, automação e finanças medidas. Cada serviço com o preço à vista: documentamos, não prometemos.", "Ver mais", [
+        ("ciberseguridad", "Cibersegurança", "Vemos o seu site como um atacante vê, antes dele.", "Escaneamento grátis · revisão US$ 120 · vigilância US$ 30/mês", "escaneo/", ""),
+        ("postcuantico", "Criptografia pós-quântica", "O que você cifra hoje continua secreto quando chegarem os computadores quânticos (ML-KEM, NIST).", "US$ 190 por servidor ou site", "ciberseguranca/#plan-pqc", "Novo"),
+        ("automatizacion", "Automação e dados", "Robôs, painéis e fluxos que trabalham sozinhos e podem ser medidos.", "Orçamento sem custo pelo WhatsApp", "wa", ""),
+        ("auditoria", "Auditoria de robôs", "Antes de pagar um robô, medimos se ele ganha de verdade.", "A partir de USD 80", "auditoria-robos/", ""),
+        ("tokenizacion", "Tokenização", "Vales, garantias e pontos do seu comércio em blockchain.", "Orçamento sem custo", "../laboratorio/vale-agm/", ""),
+        ("shield", "WIQON Shield", "Corta o risco automaticamente no MetaTrader 5.", "Demo grátis · licença a partir de USD 59/ano", "#shield", ""),
+        ("laboratorio", "Laboratório", "Mais de 20 estratégias testadas com custos reais e resultados abertos.", "Grátis com a sua conta", "#laboratorio", ""),
+        ("libro", "Livro", "«Vantagem ou sorte?»: como distinguir uma estratégia real de uma sequência de sorte.", "USD 9,99", "livro/", "")]),
+    "en": ("What we do", "Security, automation and measured finance. Every service with its price in plain sight: we document, we don't promise.", "Learn more", [
+        ("ciberseguridad", "Cybersecurity", "We look at your website the way an attacker does, before they do.", "Free scan · review US$ 120 · monitoring US$ 30/month", "../escaneo/", ""),
+        ("postcuantico", "Post-quantum encryption", "What you encrypt today stays secret when quantum computers arrive (ML-KEM, NIST).", "US$ 190 per server or site", "../ciberseguridad/#plan-pqc", "New"),
+        ("automatizacion", "Automation and data", "Bots, dashboards and workflows that run on their own and can be measured.", "Free quote on WhatsApp", "wa", ""),
+        ("auditoria", "Bot audit", "Before you pay for a bot, we measure whether it really wins.", "From USD 80", "bot-audit/", ""),
+        ("tokenizacion", "Tokenization", "Vouchers, warranties and loyalty points for your business on blockchain.", "Free quote", "../laboratorio/vale-agm/", ""),
+        ("shield", "WIQON Shield", "Cuts risk automatically in MetaTrader 5.", "Free demo · license from USD 59/year", "shield/", ""),
+        ("laboratorio", "Laboratory", "20+ strategies tested with real costs and open results.", "Free with your account", "#laboratorio", ""),
+        ("libro", "Book", "“Edge or luck?”: how to tell a real strategy from a lucky streak.", "USD 9.99", "book/", "")]),
+}
+ACENTOS.update({"postcuantico": "#5eead4", "automatizacion": "#f472b6"})
+QH_CSS = ("<style>.qh{padding:56px 0 40px}.qh .cab p{max-width:620px}"
+          ".qh-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:22px;list-style:none;padding:0}"
+          ".qh-t{position:relative;display:flex;flex-direction:column;height:100%;padding:18px 18px 16px;border-radius:16px;border:1px solid var(--borde2);"
+          "background:var(--sup);color:inherit;text-decoration:none;transition:transform .2s ease,border-color .2s ease}"
+          ".qh-t:hover,.qh-t:focus-visible{transform:translateY(-3px);border-color:var(--ac)}"
+          ".qh-c{display:flex;align-items:center;gap:12px;margin-bottom:10px}.qh-c img{width:60px;height:60px;flex:none}"
+          ".qh-c h3{font-size:1.02rem;line-height:1.25;margin:0}.qh-t:has(.nv) .qh-c{padding-right:46px}"
+          ".qh-t p{font-size:.92rem;color:var(--suave);line-height:1.45;margin:0 0 14px;flex:1}"
+          ".qh-pr{font-weight:700;font-size:.9rem;line-height:1.35;padding-top:12px;border-top:1px solid var(--borde)}"
+          ".qh-v{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:.86rem;color:var(--texto);font-weight:600}.qh-v i{font-style:normal;color:var(--ac)}"
+          ".qh-t .nv{position:absolute;top:12px;right:12px;font-size:.7rem;font-weight:800;padding:3px 8px;border-radius:99px;background:var(--ac);color:#06142e}"
+          "@media (max-width:560px){.qh{padding:40px 0 28px}.qh-g{grid-template-columns:1fr}.qh-c img{width:52px;height:52px}}"
+          "@media (prefers-reduced-motion:reduce){.qh-t{transition:none}}</style>")
+
+
+def que_hacemos(lang, r=""):
+    titulo, bajada, ver, items = QUE_HACEMOS[lang]
+    suf = "" if lang == "es" else f"_{lang}"
+    tarjetas = []
+    for k, nombre, resuelve, precio, href, nv in items:
+        afuera = ""
+        if href == "wa":
+            href, afuera = WA_SERV[lang], ' target="_blank" rel="noopener"'
+        tarjetas.append(
+            f'<li><a class="qh-t" href="{href}"{afuera} style="--ac:{ACENTOS[k]}">{f"<span class=nv>{nv}</span>" if nv else ""}'
+            f'<span class="qh-c"><img src="{r}assets/distintivos/{k}{suf}.svg" width="60" height="60" alt="" loading="lazy" decoding="async"><h3>{nombre}</h3></span>'
+            f'<p>{resuelve}</p><span class="qh-pr">{precio}</span><span class="qh-v">{ver} <i aria-hidden="true">→</i></span></a></li>')
+    return (f'{QH_CSS}<section class="s qh" id="servicios" aria-labelledby="qh-t"><div class="c">'
+            f'<div class="cab"><div><h2 class="t" id="qh-t">{titulo}</h2></div><p class="der">{bajada}</p></div>'
+            f'<ul class="qh-g">{"".join(tarjetas)}</ul></div></section>')
 
 
 def serv(icono, texto, chip, cls):
@@ -642,7 +709,7 @@ ES = dict(ICONOS,
     c_t="Datos y automatización", c_chip="Servicios",
     c_que="Bots, auditorías y paneles hechos con la misma metodología del laboratorio.",
     c_prob="automatizar y medir tu operativa sin depender de promesas.",
-    sellos=sellos("es", ""),
+    servicios_sec=que_hacemos("es", ""), escaneo_href="escaneo/", cta_escaneo="Escaneá tu web gratis", cta_serv="Ver servicios",
     c_lista="".join([serv("lupa", '<a href="auditoria-bots/">Auditoría de estrategias y bots</a>', "Disponible", "ok"), serv("bot", "Bots para Binance", "Disponible", "ok"),
                      serv("panel", "Dashboards y capacitación", "Disponible", "ok"), serv("codigo", '<a href="laboratorio/vale-agm/">Tokenización de vales y garantías para comercios</a>', "Disponible", "ok"),
                      serv("muestra", '<a href="colaboraciones/">Colaboraciones con marcas (pruebas reales)</a>', "Disponible", "ok"),
@@ -799,7 +866,7 @@ BR = dict(ICONOS,
     c_t="Dados e automação", c_chip="Serviços",
     c_que="Robôs, auditorias e painéis feitos com a mesma metodologia do laboratório.",
     c_prob="automatizar e medir a sua operação sem depender de promessas.",
-    sellos=sellos("pt", "../"),
+    servicios_sec=que_hacemos("pt", "../"), escaneo_href="escaneo/", cta_escaneo="Escaneie o seu site grátis", cta_serv="Ver serviços",
     c_lista="".join([serv("lupa", '<a href="auditoria-robos/">Auditoria de estratégias e robôs</a>', "Disponível", "ok"), serv("bot", "Robôs para Binance", "Disponível", "ok"),
                      serv("panel", "Dashboards e capacitação", "Disponível", "ok"), serv("codigo", '<a href="../laboratorio/vale-agm/">Tokenização de vales e garantias para comércios</a>', "Disponível", "ok"),
                      serv("muestra", '<a href="parcerias/">Parcerias com marcas (testes reais)</a>', "Disponível", "ok"),
@@ -963,7 +1030,7 @@ EN = dict(ES,
     c_t="Data and automation", c_chip="Services",
     c_que="Bots, audits and dashboards built with the same methodology as the lab.",
     c_prob="automating and measuring your trading without relying on promises.",
-    sellos=sellos("en", "../"),
+    servicios_sec=que_hacemos("en", "../"), escaneo_href="../escaneo/", cta_escaneo="Scan your website for free", cta_serv="See services",
     c_lista="".join([serv("lupa", '<a href="bot-audit/">Strategy and bot audits</a>', "Available", "ok"), serv("bot", "Binance bots", "Available", "ok"),
                      serv("panel", "Dashboards and training", "Available", "ok"), serv("codigo", '<a href="../laboratorio/vale-agm/">Tokenized vouchers and warranties for stores</a>', "Available", "ok"),
                      serv("muestra", '<a href="partnerships/">Brand partnerships (real tests)</a>', "Available", "ok"),

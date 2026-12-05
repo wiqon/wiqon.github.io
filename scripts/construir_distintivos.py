@@ -39,6 +39,18 @@ P = {
                     '<path d="M38 10 H62 M42 10 V38 L18 80 A8 8 0 0 0 25 92 H75 A8 8 0 0 0 82 80 L58 38 V10" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>'
                     '<path d="M28 66 H72 L80 82 A6 6 0 0 1 75 88 H25 A6 6 0 0 1 20 82 Z" fill="{a}" opacity=".85"/>'
                     '<circle cx="44" cy="76" r="4" fill="#06142e"/><circle cx="58" cy="72" r="3" fill="#06142e"/>'),
+    "postcuantico": ("POSTCUÁNTICO", "CIFRADO ML-KEM", "#5eead4",
+                     '<ellipse cx="50" cy="50" rx="44" ry="16" fill="none" stroke="{a}" stroke-width="4.5" transform="rotate(30 50 50)"/>'
+                     '<ellipse cx="50" cy="50" rx="44" ry="16" fill="none" stroke="{a}" stroke-width="4.5" transform="rotate(-30 50 50)"/>'
+                     '<rect x="34" y="48" width="32" height="26" rx="6" fill="#06142e" stroke="#fff" stroke-width="5.5"/>'
+                     '<path d="M41 48 V41 a9 9 0 0 1 18 0 V48" fill="none" stroke="#fff" stroke-width="5.5"/>'
+                     '<circle cx="50" cy="61" r="4" fill="{a}"/>'),
+    "automatizacion": ("AUTOMATIZACIÓN", "BOTS Y DATOS", "#f472b6",
+                       '<rect x="8" y="14" width="26" height="20" rx="5" fill="none" stroke="#fff" stroke-width="5"/>'
+                       '<rect x="66" y="40" width="26" height="20" rx="5" fill="none" stroke="#fff" stroke-width="5"/>'
+                       '<rect x="8" y="66" width="26" height="20" rx="5" fill="none" stroke="#fff" stroke-width="5"/>'
+                       '<path d="M34 24 H50 V76 H34 M50 50 H66" fill="none" stroke="{a}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>'
+                       '<circle cx="50" cy="50" r="6" fill="{a}"/>'),
 }
 
 ISOTIPO = ('<g transform="translate(120 58)"><path d="M-17 -8 L-9 12 L0 -4 L9 12 L17 -8" fill="none" stroke="#fff" stroke-width="4.2" '
@@ -67,10 +79,12 @@ def sello(clave, arriba, abajo, acento, icono):
 IDIOMAS = {  # textos del anillo en portugués e inglés (el ícono y el color no cambian)
     "pt": {"shield": ("WIQON SHIELD", "GESTÃO DE RISCO"), "ciberseguridad": ("CIBERSEGURANÇA", "REVISÃO DE SITES"),
            "tokenizacion": ("TOKENIZAÇÃO", "PARA COMÉRCIOS"), "auditoria": ("AUDITORIA", "ESTRATÉGIAS E ROBÔS"),
-           "libro": ("LIVRO WIQON", "VANTAGEM OU SORTE?"), "laboratorio": ("LABORATÓRIO", "TESTADO, NÃO PROMETIDO")},
+           "libro": ("LIVRO WIQON", "VANTAGEM OU SORTE?"), "laboratorio": ("LABORATÓRIO", "TESTADO, NÃO PROMETIDO"),
+           "postcuantico": ("PÓS-QUÂNTICO", "CRIPTOGRAFIA ML-KEM"), "automatizacion": ("AUTOMAÇÃO", "ROBÔS E DADOS")},
     "en": {"shield": ("WIQON SHIELD", "RISK MANAGEMENT"), "ciberseguridad": ("CYBERSECURITY", "WEBSITE REVIEW"),
            "tokenizacion": ("TOKENIZATION", "FOR BUSINESSES"), "auditoria": ("AUDIT", "STRATEGIES AND BOTS"),
-           "libro": ("WIQON BOOK", "EDGE OR LUCK?"), "laboratorio": ("LABORATORY", "TESTED, NOT PROMISED")},
+           "libro": ("WIQON BOOK", "EDGE OR LUCK?"), "laboratorio": ("LABORATORY", "TESTED, NOT PROMISED"),
+           "postcuantico": ("POST-QUANTUM", "ML-KEM ENCRYPTION"), "automatizacion": ("AUTOMATION", "BOTS AND DATA")},
 }
 
 

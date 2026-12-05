@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="WIQON · Automação">
+<defs>
+<radialGradient id="f-automatizacionpt" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#12306a"/><stop offset=".65" stop-color="#081a3d"/><stop offset="1" stop-color="#040b1f"/></radialGradient>
+<path id="a-automatizacionpt" d="M 25 120 A 95 95 0 0 1 215 120"/>
+<path id="b-automatizacionpt" d="M 15 120 A 105 105 0 0 0 225 120"/>
+</defs>
+<circle cx="120" cy="120" r="116" fill="url(#f-automatizacionpt)" stroke="#f472b6" stroke-width="5"/>
+<circle cx="120" cy="120" r="84" fill="none" stroke="#f472b6" stroke-opacity=".35" stroke-width="2"/>
+<text font-family="Segoe UI, Inter, Arial, sans-serif" font-weight="800" font-size="15" letter-spacing="2.4" fill="#f472b6" text-anchor="middle"><textPath href="#a-automatizacionpt" startOffset="50%">AUTOMAÇÃO</textPath></text>
+<text font-family="Segoe UI, Inter, Arial, sans-serif" font-weight="800" font-size="11.5" letter-spacing="1.8" fill="#dbe8ff" text-anchor="middle"><textPath href="#b-automatizacionpt" startOffset="50%">ROBÔS E DADOS</textPath></text>
+<circle cx="22" cy="120" r="3.2" fill="#f472b6"/><circle cx="218" cy="120" r="3.2" fill="#f472b6"/>
+<g transform="translate(120 58)"><path d="M-17 -8 L-9 12 L0 -4 L9 12 L17 -8" fill="none" stroke="#fff" stroke-width="4.2" stroke-linejoin="round" stroke-linecap="round"/><rect x="-3.6" y="9" width="7.2" height="7.2" fill="#f472b6" transform="rotate(45 0 12.6)"/></g>
+<g transform="translate(70 76)"><rect x="8" y="14" width="26" height="20" rx="5" fill="none" stroke="#fff" stroke-width="5"/><rect x="66" y="40" width="26" height="20" rx="5" fill="none" stroke="#fff" stroke-width="5"/><rect x="8" y="66" width="26" height="20" rx="5" fill="none" stroke="#fff" stroke-width="5"/><path d="M34 24 H50 V76 H34 M50 50 H66" fill="none" stroke="#f472b6" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="50" r="6" fill="#f472b6"/></g>
+</svg>
