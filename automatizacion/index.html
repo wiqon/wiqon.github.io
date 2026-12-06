@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<!-- seguridad:inicio -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://data-api.binance.vision https://api.binance.com wss://data-stream.binance.vision https://ffswzcjcrxokoefhykvv.supabase.co wss://ffswzcjcrxokoefhykvv.supabase.co https://n8n.wiqonlab.com https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://*.tradingview.com https://*.tradingview-widget.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- seguridad:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automatización y datos · WIQON — WIQON</title>
+<meta name="description" content="Circuitos que trabajan solos y esperan tu aprobación cuando importa: WhatsApp, alertas, redes y datos. Con cifras reales de los que usamos todos los días.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wiqonlab.com/automatizacion/">
+<link rel="icon" href="../assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/v4.css">
+<script>try{var t=localStorage.getItem("wiqon-tema");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
+<style>
+  .legal-p { max-width: 780px; margin: 0 auto; padding: 48px 20px 80px; }
+  .legal-p h1 { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; }
+  .legal-p h2 { font-size: 1.15rem; margin: 30px 0 8px; }
+  .legal-p p, .legal-p li, .legal-p td, .legal-p th { color: var(--suave); font-size: .95rem; line-height: 1.7; }
+  .legal-p ul, .legal-p ol { padding-left: 20px; }
+  .legal-p a { color: var(--cian); }
+  .legal-p .meta { margin-top: 6px; }
+  .legal-p table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  .legal-p th, .legal-p td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  .legal-p th, .legal-p td { overflow-wrap: anywhere; }
+  @media (max-width: 480px) { .legal-p th, .legal-p td { padding: 8px 6px; font-size: .88rem; } }
+  .legal-p .tit { border: 1px solid var(--borde); border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
+  .legal-p .redes-l a { margin-right: 14px; display: inline-block; }
+  .form-c { display: grid; gap: 12px; margin-top: 14px; }
+  .form-c label { font-weight: 600; font-size: .9rem; }
+  .form-c input, .form-c textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--borde2); background: var(--fondo2); color: var(--texto); font: 1rem var(--sans); }
+  .form-c input:focus, .form-c textarea:focus { outline: 2px solid var(--cian); outline-offset: 1px; }
+  .form-c textarea { min-height: 150px; resize: vertical; }
+  .form-c .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-c .estado { min-height: 1.4em; font-weight: 600; }
+  .form-c .estado.ok { color: var(--sube); }
+  .form-c .estado.error { color: #e5484d; }
+  .pie-l { max-width: 780px; margin: 0 auto; padding: 0 20px 50px; font-size: .85rem; color: var(--gris); }
+  .pie-l a { color: var(--gris); margin-right: 14px; }
+</style>
+</head>
+<body>
+<header class="nav"><div class="c"><a class="marca" href="../"><span class="corona s"><img src="../assets/logo.png" alt="" width="34" height="34"></span><span>WIQON</span></a>
+<div class="nav-d"><a class="btn ch" href="../">Volver a WIQON</a></div></div></header>
+<main class="legal-p">
+<h1>Automatización y datos</h1>
+<p>Armamos circuitos que trabajan solos: juntan datos, deciden con reglas claras, te avisan y, cuando algo importa, <strong>esperan tu aprobación</strong>. No son ejemplos de manual: son los mismos que usamos todos los días en WIQON.</p>
+<style>
+.ci{border:1px solid var(--borde);border-radius:18px;padding:22px 22px 18px;margin:18px 0 26px;
+  background:linear-gradient(160deg,rgba(42,212,255,.06),transparent 55%)}
+.ci h3{margin:0 0 4px;font-size:1.15rem}
+.ci>p{margin:6px 0 0}
+.ci-flujo{display:grid;align-items:stretch;gap:0;margin:18px 0 8px}
+.ci-nodo{border:1px solid var(--borde);border-radius:12px;padding:12px 8px;text-align:center;background:var(--fondo2);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0}
+.ci-nodo svg{width:30px;height:30px;color:var(--cian);display:block;margin:0 auto 6px;flex:none}
+.ci-nodo b{display:block;font-size:.86rem;color:var(--texto);line-height:1.3}
+.ci-nodo span{display:block;font-size:.76rem;color:var(--suave);line-height:1.35;margin-top:3px}
+.ci-nodo.h{border-color:#f5b942;background:linear-gradient(180deg,rgba(245,185,66,.10),var(--fondo2))}
+.ci-nodo.h svg{color:#f5b942}
+.ci-nodo.f{border-color:var(--cian)}
+.ci-linea{align-self:center;height:2px;background:var(--borde);position:relative;overflow:hidden}
+.ci-linea i{position:absolute;top:-2px;left:0;width:6px;height:6px;border-radius:50%;background:var(--cian);
+  box-shadow:0 0 8px var(--cian);animation:ci-x 1.8s linear infinite}
+.ci-linea:nth-of-type(4n) i{animation-delay:.45s}.ci-linea:nth-of-type(4n+2) i{animation-delay:.9s}
+@keyframes ci-x{from{transform:translateX(-8px)}to{transform:translateX(46px)}}
+@keyframes ci-y{from{transform:translateY(-8px)}to{transform:translateY(30px)}}
+.ci-dato{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--borde)}
+.ci-dato b{font:800 1.35rem/1.1 var(--sans);color:var(--texto)}
+.ci-dato span{font-size:.9rem;color:var(--suave)}
+.ci-ley{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--suave);margin:4px 0 0}
+.ci-ley i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--cian)}
+.ci-ley i.h{border-color:#f5b942;background:rgba(245,185,66,.25)}
+@media (max-width:640px){
+  .ci{padding:18px 16px 14px}
+  .ci-flujo{grid-template-columns:1fr !important}
+  .ci-linea{width:2px;height:22px;margin:0 auto}
+  .ci-linea i{top:0;left:-2px;animation-name:ci-y}
+}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 6px}
+.cifra{border:1px solid var(--borde);border-radius:14px;padding:14px 16px;background:var(--fondo2)}
+.cifra b{display:block;font:800 clamp(1.25rem,1.9vw,1.65rem)/1.15 var(--sans);color:var(--texto);letter-spacing:-.01em;white-space:nowrap}
+.cifra span{display:block;font-size:.88rem;color:var(--suave);margin-top:4px;line-height:1.35}
+.cifras-nota{font-size:.82rem;color:var(--suave);margin:4px 0 22px}
+.embudo{margin:16px 0 6px}
+.emb-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;margin:10px 0}
+.emb-b{height:14px;border-radius:7px;background:var(--borde);overflow:hidden}
+.emb-b i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--cian),rgba(42,212,255,.45));
+  width:var(--w);transform-origin:left;animation:emb 1.6s cubic-bezier(.2,.8,.2,1) both}
+.emb-f.fin .emb-b i{background:#f5b942;min-width:8px}
+.emb-f b{font:800 1.05rem/1 var(--sans);color:var(--texto);text-align:right;white-space:nowrap}
+.emb-f span{grid-column:1/-1;font-size:.84rem;color:var(--suave);margin-top:-2px}
+@keyframes emb{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.ci-linea i{animation:none;display:none}.emb-b i{animation:none}}
+</style>
+<div class="cifras"><div class="cifra"><b>38</b><span>Circuitos funcionando hoy</span></div><div class="cifra"><b>≈ 4.300</b><span>tareas por día, en promedio</span></div><div class="cifra"><b>99,98 %</b><span>terminan sin error</span></div></div><p class="cifras-nota">Medido el 2026-12-06 en nuestros propios sistemas. El promedio diario usa los últimos 2,37 días con historial.</p>
+<h2>Cuatro circuitos que usamos todos los días</h2>
+<section class="ci"><h3>Atención por WhatsApp, las 24 horas</h3><p>Responde al instante y, cuando hace falta, pasa la conversación a una persona.</p><div class="ci-flujo" role="img" aria-label="Cliente escribe → Una persona → Consulta resuelta" style="grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr)"><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>Cliente escribe</b><span>a cualquier hora</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/><path d="M16.5 4.5l1.5 1.5 3-3"/></svg><b>Una persona</b><span>toma los casos delicados</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/><circle cx="16.5" cy="6" r="2.6" fill="currentColor" stroke="none"/></svg><b>Consulta resuelta</b><span>sin esperas</span></div></div><p class="ci-ley"><span><i></i>paso automático</span><span><i class="h"></i>decide una persona</span></p><div class="ci-dato"><b>2</b><span>negocios atendidos así hoy, en español y portugués</span></div></section><section class="ci"><h3>Alertas que no te vuelven loco</h3><p>Mira todo el tiempo y solo te escribe cuando algo merece tu atención.</p><div class="ci-flujo" role="img" aria-label="Vigila → Descarta el ruido → Te avisa" style="grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr)"><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12h6M12 9v6"/></svg><b>Vigila</b><span>día y noche</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg><b>Descarta el ruido</b><span></span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/><circle cx="16.5" cy="6" r="2.6" fill="currentColor" stroke="none"/></svg><b>Te avisa</b><span>solo lo importante</span></div></div></section><section class="ci"><h3>Publicación en redes con aprobación</h3><p>Prepara las piezas y las publica en cada red cuando vos decís que sí.</p><div class="ci-flujo" role="img" aria-label="Prepara la pieza → Vos aprobás → Se publica" style="grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr)"><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-2v8l-4-2z"/></svg><b>Prepara la pieza</b><span>imagen o video</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/><path d="M16.5 4.5l1.5 1.5 3-3"/></svg><b>Vos aprobás</b><span>un toque</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/></svg><b>Se publica</b><span>en todas tus redes</span></div></div><p class="ci-ley"><span><i></i>paso automático</span><span><i class="h"></i>decide una persona</span></p></section><section class="ci"><h3>Datos siempre al día</h3><p>Si un dato se atrasa, lo marca y avisa, en vez de mostrar algo viejo como si fuera nuevo.</p><div class="ci-flujo" role="img" aria-label="Fuentes públicas → Control de frescura → Tu página o panel" style="grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr)"><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><b>Fuentes públicas</b><span></span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Control de frescura</b><span></span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><b>Tu página o panel</b><span>con su estado a la vista</span></div></div></section>
+<h2>El filtro, en números reales</h2>
+<p>Una semana de nuestro sensor de red (2026-11-29 a 2026-12-06):</p>
+<div class="embudo"><div class="emb-f"><div class="emb-b"><i style="--w:100.0%"></i></div><b>108.579</b><span>alertas registradas por el sensor</span></div><div class="emb-f fin"><div class="emb-b"><i style="--w:0.0%"></i></div><b>13</b><span>avisos que llegaron al celular (incluye 2 pruebas nuestras)</span></div></div>
+<h2>Qué podemos automatizar para vos</h2>
+<ul><li>Atención y ventas por WhatsApp, con paso a una persona cuando hace falta.</li><li>Avisos de stock, precios, cobros recibidos o cualquier dato que hoy revisás a mano.</li><li>Reportes diarios o semanales que llegan solos a tu celular o correo.</li><li>Publicación en redes con calendario y aprobación.</li><li>Formularios que cargan una planilla, avisan y responden.</li><li>Monitoreo de tu sitio y tus sistemas, con alertas filtradas.</li></ul>
+<h2>Cómo lo hacemos</h2>
+<div class="trabajo"><ul><li><strong>Aprobación humana</strong> en todo lo que sale hacia clientes o mueve dinero.</li><li><strong>Cada circuito avisa si falla</strong>: nada se rompe en silencio.</li><li><strong>Tus datos son tuyos:</strong> no los vendemos ni los usamos para otra cosa.</li><li><strong>Medimos el resultado</strong>: cuántas tareas hace y cuánto tiempo te ahorra, con números.</li></ul></div>
+<h2>Cómo empezamos</h2>
+<ol><li>Nos contás qué tarea repetitiva te quita tiempo.</li><li>Te proponemos el circuito y el presupuesto, sin costo.</li><li>Lo dejamos funcionando, medido y documentado.</li></ol>
+<div class="tit"><p><strong>Presupuesto sin costo. El precio depende de cuántos pasos y servicios conecta el circuito.</strong></p>
+<p><a class="btn p" href="https://wa.me/595987685651?text=Hola%20WIQON%2C%20quiero%20automatizar%20algo%20en%20mi%20negocio." target="_blank" rel="noopener">Contanos qué querés automatizar</a></p></div>
+<p>O escribinos por el formulario:</p>
+<form class="form-c" id="form-c" novalidate>
+  <label for="fc-nombre">Nombre</label>
+  <input id="fc-nombre" name="nombre" autocomplete="name" required maxlength="120">
+  <label for="fc-email">Correo electrónico</label>
+  <input id="fc-email" name="email" type="email" autocomplete="email" required maxlength="200">
+  <label for="fc-mensaje">Mensaje</label>
+  <textarea id="fc-mensaje" name="mensaje" required maxlength="5000"></textarea>
+  <div class="trampa" aria-hidden="true"><label for="fc-web">Web</label><input id="fc-web" name="web" tabindex="-1" autocomplete="off"></div>
+  <p class="meta">Usamos tus datos solo para responderte (ver <a href="../privacidad/">política de privacidad</a>).</p>
+  <button class="btn p" type="submit">Enviar mensaje</button>
+  <p class="estado" id="fc-estado" role="status" aria-live="polite"></p>
+</form>
+<script>
+(function () {
+  var f = document.getElementById('form-c'), e = document.getElementById('fc-estado'), inicio = Date.now();
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var d = new FormData(f), nombre = (d.get('nombre') || '').trim(), email = (d.get('email') || '').trim(), mensaje = (d.get('mensaje') || '').trim();
+    e.className = 'estado error';
+    if (!nombre || !mensaje || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { e.textContent = 'Completá tu nombre, un correo válido y el mensaje.'; return; }
+    var b = f.querySelector('button'); b.disabled = true; e.className = 'estado'; e.textContent = 'Enviando…';
+    var datos = new URLSearchParams({ nombre: nombre, email: email, mensaje: mensaje, web: d.get('web') || '', segundos: String(Math.round((Date.now() - inicio) / 1000)), idioma: 'es', pagina: location.pathname });
+    fetch('https://n8n.wiqonlab.com/webhook/contacto-web', { method: 'POST', body: datos })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); e.className = 'estado ok'; e.textContent = '¡Mensaje enviado! Te respondemos por correo, normalmente en menos de 24 horas hábiles.'; f.reset(); })
+      .catch(function () { e.className = 'estado error'; e.textContent = 'No se pudo enviar. Probá de nuevo o escribinos a contacto@wiqonlab.com.'; })
+      .finally(function () { b.disabled = false; });
+  });
+})();
+</script>
+
+</main>
+<footer class="pie-l"><a href="../terminos/">Términos y condiciones</a><a href="../devoluciones/">Entregas y devoluciones</a><a href="../privacidad/">Privacidad</a><a href="../contacto/">Contacto</a><a href="../colaboraciones/">Colaboraciones</a><br>© 2026 WIQON · Avelino González Melgarejo · Paraguay</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c394b4ca4e5144b19a861d3203511d84"}'></script>
+<script src="../assets/asistente.js" defer></script>
+</body>
+</html>

@@ -423,6 +423,7 @@ PLANTILLA = """<!doctype html>
 <script src="{{r}}assets/rio.js"></script>
 <script src="{{r}}assets/defi.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c394b4ca4e5144b19a861d3203511d84"}'></script>
+<script src="{{r}}assets/asistente.js" defer></script>
 </body>
 </html>
 """
@@ -517,8 +518,8 @@ WA_SERV = {"es": f"{WA}?text=Hola%20WIQON%2C%20quiero%20automatizar%20algo%20en%
 QUE_HACEMOS = {
     "es": ("Qué hacemos", "Seguridad, automatización y finanzas medidas. Cada servicio con su precio a la vista: documentamos, no prometemos.", "Ver más", [
         ("ciberseguridad", "Ciberseguridad", "Vemos tu sitio como lo ve un atacante, antes que él.", "Escaneo gratis · revisión US$ 120 · vigilancia US$ 30/mes", "escaneo/", ""),
-        ("postcuantico", "Cifrado postcuántico", "Lo que hoy cifrás sigue secreto cuando lleguen las computadoras cuánticas (ML-KEM, NIST).", "US$ 190 por servidor o sitio", "ciberseguridad/#plan-pqc", "Nuevo"),
-        ("automatizacion", "Automatización y datos", "Bots, paneles y flujos que trabajan solos y se pueden medir.", "Presupuesto sin costo por WhatsApp", "wa", ""),
+        ("postcuantico", "Cifrado postcuántico", "Lo que hoy cifrás sigue secreto cuando lleguen las computadoras cuánticas (ML-KEM, NIST).", "US$ 190 por servidor o sitio", "postcuantico/", "Nuevo"),
+        ("automatizacion", "Automatización y datos", "Bots, paneles y flujos que trabajan solos y se pueden medir.", "Presupuesto sin costo", "automatizacion/", ""),
         ("auditoria", "Auditoría de bots", "Antes de pagarle a un bot, medimos si de verdad gana.", "Desde USD 80", "auditoria-bots/", ""),
         ("tokenizacion", "Tokenización", "Vales, garantías y puntos de tu comercio en blockchain (Ley 7572).", "Presupuesto sin costo", "laboratorio/vale-agm/", ""),
         ("shield", "WIQON Shield", "Corta el riesgo de forma automática en MetaTrader 5.", "Demo gratis · licencia desde USD 59/año", "shield/", ""),
@@ -526,8 +527,8 @@ QUE_HACEMOS = {
         ("libro", "Libro", "«¿Ventaja o suerte?»: cómo distinguir una estrategia real de una racha.", "USD 9,99", "libro/", "")]),
     "pt": ("O que fazemos", "Segurança, automação e finanças medidas. Cada serviço com o preço à vista: documentamos, não prometemos.", "Ver mais", [
         ("ciberseguridad", "Cibersegurança", "Vemos o seu site como um atacante vê, antes dele.", "Escaneamento grátis · revisão US$ 120 · vigilância US$ 30/mês", "escaneo/", ""),
-        ("postcuantico", "Criptografia pós-quântica", "O que você cifra hoje continua secreto quando chegarem os computadores quânticos (ML-KEM, NIST).", "US$ 190 por servidor ou site", "ciberseguranca/#plan-pqc", "Novo"),
-        ("automatizacion", "Automação e dados", "Robôs, painéis e fluxos que trabalham sozinhos e podem ser medidos.", "Orçamento sem custo pelo WhatsApp", "wa", ""),
+        ("postcuantico", "Criptografia pós-quântica", "O que você cifra hoje continua secreto quando chegarem os computadores quânticos (ML-KEM, NIST).", "US$ 190 por servidor ou site", "pos-quantico/", "Novo"),
+        ("automatizacion", "Automação e dados", "Robôs, painéis e fluxos que trabalham sozinhos e podem ser medidos.", "Orçamento sem custo", "automacao/", ""),
         ("auditoria", "Auditoria de robôs", "Antes de pagar um robô, medimos se ele ganha de verdade.", "A partir de USD 80", "auditoria-robos/", ""),
         ("tokenizacion", "Tokenização", "Vales, garantias e pontos do seu comércio em blockchain.", "Orçamento sem custo", "../laboratorio/vale-agm/", ""),
         ("shield", "WIQON Shield", "Corta o risco automaticamente no MetaTrader 5.", "Demo grátis · licença a partir de USD 59/ano", "#shield", ""),
@@ -535,8 +536,8 @@ QUE_HACEMOS = {
         ("libro", "Livro", "«Vantagem ou sorte?»: como distinguir uma estratégia real de uma sequência de sorte.", "USD 9,99", "livro/", "")]),
     "en": ("What we do", "Security, automation and measured finance. Every service with its price in plain sight: we document, we don't promise.", "Learn more", [
         ("ciberseguridad", "Cybersecurity", "We look at your website the way an attacker does, before they do.", "Free scan · review US$ 120 · monitoring US$ 30/month", "../escaneo/", ""),
-        ("postcuantico", "Post-quantum encryption", "What you encrypt today stays secret when quantum computers arrive (ML-KEM, NIST).", "US$ 190 per server or site", "../ciberseguridad/#plan-pqc", "New"),
-        ("automatizacion", "Automation and data", "Bots, dashboards and workflows that run on their own and can be measured.", "Free quote on WhatsApp", "wa", ""),
+        ("postcuantico", "Post-quantum encryption", "What you encrypt today stays secret when quantum computers arrive (ML-KEM, NIST).", "US$ 190 per server or site", "post-quantum/", "New"),
+        ("automatizacion", "Automation and data", "Bots, dashboards and workflows that run on their own and can be measured.", "Free quote", "automation/", ""),
         ("auditoria", "Bot audit", "Before you pay for a bot, we measure whether it really wins.", "From USD 80", "bot-audit/", ""),
         ("tokenizacion", "Tokenization", "Vouchers, warranties and loyalty points for your business on blockchain.", "Free quote", "../laboratorio/vale-agm/", ""),
         ("shield", "WIQON Shield", "Cuts risk automatically in MetaTrader 5.", "Free demo · license from USD 59/year", "shield/", ""),

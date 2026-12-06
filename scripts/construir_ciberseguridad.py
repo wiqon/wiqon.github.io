@@ -50,7 +50,7 @@ ES = f"""<h1>WIQON Ciberseguridad</h1>
 <li>Puertos abiertos del servidor.</li>
 <li>Informe con semáforo (🔴 urgente, 🟡 importante, 🟢 bien) y cómo corregir cada punto.</li>
 </ul></div>
-<div class="tit plan rev" id="plan-pqc"><p><strong>Puesta a punto postcuántica · US$ 190 por servidor o sitio</strong><br>Activamos en tus sistemas el cifrado híbrido del estándar NIST (ML-KEM) que ya usan Google, Cloudflare y OpenSSH, sin dejar afuera a los equipos viejos. Pensado para empresas que guardan datos que deben seguir siendo secretos dentro de 5 o 10 años.</p>
+<div class="tit plan rev" id="plan-pqc"><p><strong>Puesta a punto postcuántica · US$ 190 por servidor o sitio</strong><br>Activamos en tus sistemas el cifrado híbrido del estándar NIST (ML-KEM) que ya usan Google, Cloudflare y OpenSSH, sin dejar afuera a los equipos viejos. Pensado para empresas que guardan datos que deben seguir siendo secretos dentro de 5 o 10 años. <a href="../postcuantico/">Cómo funciona, con diagramas</a>.</p>
 <ul>
 <li>Inventario de qué cifra cada sistema: sitio web, API, acceso remoto (SSH) y VPN.</li>
 <li>Configuración lista para tu servidor (nginx, Apache, OpenSSH, WireGuard), con respaldo previo y cómo volver atrás.</li>
@@ -120,7 +120,7 @@ PT = f"""<h1>WIQON Cibersegurança</h1>
 <li>Portas abertas do servidor.</li>
 <li>Relatório com semáforo (🔴 urgente, 🟡 importante, 🟢 ok) e como corrigir cada ponto.</li>
 </ul></div>
-<div class="tit plan rev" id="plan-pqc"><p><strong>Ajuste pós-quântico · US$ 190 por servidor ou site</strong><br>Ativamos nos seus sistemas a criptografia híbrida do padrão NIST (ML-KEM) que Google, Cloudflare e OpenSSH já usam, sem deixar de fora os equipamentos antigos. Pensado para empresas que guardam dados que precisam continuar secretos daqui a 5 ou 10 anos.</p>
+<div class="tit plan rev" id="plan-pqc"><p><strong>Ajuste pós-quântico · US$ 190 por servidor ou site</strong><br>Ativamos nos seus sistemas a criptografia híbrida do padrão NIST (ML-KEM) que Google, Cloudflare e OpenSSH já usam, sem deixar de fora os equipamentos antigos. Pensado para empresas que guardam dados que precisam continuar secretos daqui a 5 ou 10 anos. <a href="../pos-quantico/">Como funciona, com diagramas</a>.</p>
 <ul>
 <li>Inventário do que cada sistema criptografa: site, API, acesso remoto (SSH) e VPN.</li>
 <li>Configuração pronta para o seu servidor (nginx, Apache, OpenSSH, WireGuard), com backup prévio e como voltar atrás.</li>

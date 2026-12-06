@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- seguridad:inicio -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://data-api.binance.vision https://api.binance.com wss://data-stream.binance.vision https://ffswzcjcrxokoefhykvv.supabase.co wss://ffswzcjcrxokoefhykvv.supabase.co https://n8n.wiqonlab.com https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://*.tradingview.com https://*.tradingview-widget.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- seguridad:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Automation and data · WIQON — WIQON</title>
+<meta name="description" content="Workflows that run on their own and wait for your approval when it matters: WhatsApp, alerts, social media and data. With real numbers from the ones we use every day.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wiqonlab.com/en/automation/">
+<link rel="icon" href="../../assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/v4.css">
+<script>try{var t=localStorage.getItem("wiqon-tema");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
+<style>
+  .legal-p { max-width: 780px; margin: 0 auto; padding: 48px 20px 80px; }
+  .legal-p h1 { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; }
+  .legal-p h2 { font-size: 1.15rem; margin: 30px 0 8px; }
+  .legal-p p, .legal-p li, .legal-p td, .legal-p th { color: var(--suave); font-size: .95rem; line-height: 1.7; }
+  .legal-p ul, .legal-p ol { padding-left: 20px; }
+  .legal-p a { color: var(--cian); }
+  .legal-p .meta { margin-top: 6px; }
+  .legal-p table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  .legal-p th, .legal-p td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  .legal-p th, .legal-p td { overflow-wrap: anywhere; }
+  @media (max-width: 480px) { .legal-p th, .legal-p td { padding: 8px 6px; font-size: .88rem; } }
+  .legal-p .tit { border: 1px solid var(--borde); border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
+  .legal-p .redes-l a { margin-right: 14px; display: inline-block; }
+  .form-c { display: grid; gap: 12px; margin-top: 14px; }
+  .form-c label { font-weight: 600; font-size: .9rem; }
+  .form-c input, .form-c textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--borde2); background: var(--fondo2); color: var(--texto); font: 1rem var(--sans); }
+  .form-c input:focus, .form-c textarea:focus { outline: 2px solid var(--cian); outline-offset: 1px; }
+  .form-c textarea { min-height: 150px; resize: vertical; }
+  .form-c .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-c .estado { min-height: 1.4em; font-weight: 600; }
+  .form-c .estado.ok { color: var(--sube); }
+  .form-c .estado.error { color: #e5484d; }
+  .pie-l { max-width: 780px; margin: 0 auto; padding: 0 20px 50px; font-size: .85rem; color: var(--gris); }
+  .pie-l a { color: var(--gris); margin-right: 14px; }
+</style>
+</head>
+<body>
+<header class="nav"><div class="c"><a class="marca" href="../"><span class="corona s"><img src="../../assets/logo.png" alt="" width="34" height="34"></span><span>WIQON</span></a>
+<div class="nav-d"><a class="btn ch" href="../">Back to WIQON</a></div></div></header>
+<main class="legal-p">
+<h1>Automation and data</h1>
+<p>We build workflows that run on their own: they gather data, decide with clear rules, alert you and, when something matters, <strong>wait for your approval</strong>. These aren't textbook examples: they are the same ones we run every day at WIQON.</p>
+<style>
+.ci{border:1px solid var(--borde);border-radius:18px;padding:22px 22px 18px;margin:18px 0 26px;
+  background:linear-gradient(160deg,rgba(42,212,255,.06),transparent 55%)}
+.ci h3{margin:0 0 4px;font-size:1.15rem}
+.ci>p{margin:6px 0 0}
+.ci-flujo{display:grid;align-items:stretch;gap:0;margin:18px 0 8px}
+.ci-nodo{border:1px solid var(--borde);border-radius:12px;padding:12px 8px;text-align:center;background:var(--fondo2);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0}
+.ci-nodo svg{width:30px;height:30px;color:var(--cian);display:block;margin:0 auto 6px;flex:none}
+.ci-nodo b{display:block;font-size:.86rem;color:var(--texto);line-height:1.3}
+.ci-nodo span{display:block;font-size:.76rem;color:var(--suave);line-height:1.35;margin-top:3px}
+.ci-nodo.h{border-color:#f5b942;background:linear-gradient(180deg,rgba(245,185,66,.10),var(--fondo2))}
+.ci-nodo.h svg{color:#f5b942}
+.ci-nodo.f{border-color:var(--cian)}
+.ci-linea{align-self:center;height:2px;background:var(--borde);position:relative;overflow:hidden}
+.ci-linea i{position:absolute;top:-2px;left:0;width:6px;height:6px;border-radius:50%;background:var(--cian);
+  box-shadow:0 0 8px var(--cian);animation:ci-x 1.8s linear infinite}
+.ci-linea:nth-of-type(4n) i{animation-delay:.45s}.ci-linea:nth-of-type(4n+2) i{animation-delay:.9s}
+@keyframes ci-x{from{transform:translateX(-8px)}to{transform:translateX(46px)}}
+@keyframes ci-y{from{transform:translateY(-8px)}to{transform:translateY(30px)}}
+.ci-dato{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--borde)}
+.ci-dato b{font:800 1.35rem/1.1 var(--sans);color:var(--texto)}
+.ci-dato span{font-size:.9rem;color:var(--suave)}
+.ci-ley{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--suave);margin:4px 0 0}
+.ci-ley i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--cian)}
+.ci-ley i.h{border-color:#f5b942;background:rgba(245,185,66,.25)}
+@media (max-width:640px){
+  .ci{padding:18px 16px 14px}
+  .ci-flujo{grid-template-columns:1fr !important}
+  .ci-linea{width:2px;height:22px;margin:0 auto}
+  .ci-linea i{top:0;left:-2px;animation-name:ci-y}
+}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 6px}
+.cifra{border:1px solid var(--borde);border-radius:14px;padding:14px 16px;background:var(--fondo2)}
+.cifra b{display:block;font:800 clamp(1.25rem,1.9vw,1.65rem)/1.15 var(--sans);color:var(--texto);letter-spacing:-.01em;white-space:nowrap}
+.cifra span{display:block;font-size:.88rem;color:var(--suave);margin-top:4px;line-height:1.35}
+.cifras-nota{font-size:.82rem;color:var(--suave);margin:4px 0 22px}
+.embudo{margin:16px 0 6px}
+.emb-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;margin:10px 0}
+.emb-b{height:14px;border-radius:7px;background:var(--borde);overflow:hidden}
+.emb-b i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--cian),rgba(42,212,255,.45));
+  width:var(--w);transform-origin:left;animation:emb 1.6s cubic-bezier(.2,.8,.2,1) both}
+.emb-f.fin .emb-b i{background:#f5b942;min-width:8px}
+.emb-f b{font:800 1.05rem/1 var(--sans);color:var(--texto);text-align:right;white-space:nowrap}
+.emb-f span{grid-column:1/-1;font-size:.84rem;color:var(--suave);margin-top:-2px}
+@keyframes emb{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.ci-linea i{animation:none;display:none}.emb-b i{animation:none}}
+</style>
+<div class="cifras"><div class="cifra"><b>38</b><span>Workflows running today</span></div><div class="cifra"><b>≈ 4,300</b><span>tasks a day, on average</span></div><div class="cifra"><b>99.98%</b><span>finish without errors</span></div></div><p class="cifras-nota">Measured on 2026-12-06 on our own systems. The daily average uses the last 2.37 days of history.</p>
+<h2>Four workflows we use every day</h2>
+<section class="ci"><h3>WhatsApp customer service, around the clock</h3><p>Answers instantly and, when needed, hands the chat over to a person.</p><div class="ci-flujo" role="img" aria-label="Customer writes → A person → Question solved" style="grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr)"><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v10H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><b>Customer writes</b><span>at any hour</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/><path d="M16.5 4.5l1.5 1.5 3-3"/></svg><b>A person</b><span>takes the sensitive cases</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/><circle cx="16.5" cy="6" r="2.6" fill="currentColor" stroke="none"/></svg><b>Question solved</b><span>no waiting</span></div></div><p class="ci-ley"><span><i></i>automatic step</span><span><i class="h"></i>a person decides</span></p><div class="ci-dato"><b>2</b><span>businesses served this way today, in Spanish and Portuguese</span></div></section><section class="ci"><h3>Alerts that don't drive you crazy</h3><p>Watches all the time and only writes to you when something deserves your attention.</p><div class="ci-flujo" role="img" aria-label="Watches → Drops the noise → Alerts you" style="grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr)"><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z"/><path d="M9 12h6M12 9v6"/></svg><b>Watches</b><span>day and night</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16l-6 7v6l-4 2v-8z"/></svg><b>Drops the noise</b><span></span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/><circle cx="16.5" cy="6" r="2.6" fill="currentColor" stroke="none"/></svg><b>Alerts you</b><span>only what matters</span></div></div></section><section class="ci"><h3>Social media posting with approval</h3><p>Prepares the pieces and posts them on each network when you say yes.</p><div class="ci-flujo" role="img" aria-label="Prepares the piece → You approve → It's posted" style="grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr)"><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="14" height="14" rx="2"/><path d="M17 10l4-2v8l-4-2z"/></svg><b>Prepares the piece</b><span>image or video</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M5 20c1-4 4-6 7-6s6 2 7 6"/><path d="M16.5 4.5l1.5 1.5 3-3"/></svg><b>You approve</b><span>one tap</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="18" cy="18" r="2.5"/><path d="M8.3 11l7.4-3.8M8.3 13l7.4 3.8"/></svg><b>It's posted</b><span>on all your networks</span></div></div><p class="ci-ley"><span><i></i>automatic step</span><span><i class="h"></i>a person decides</span></p></section><section class="ci"><h3>Data always up to date</h3><p>If a figure falls behind, it flags it and alerts you, instead of showing old data as if it were new.</p><div class="ci-flujo" role="img" aria-label="Public sources → Freshness check → Your page or dashboard" style="grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr)"><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="3"/><path d="M5 6v6c0 1.7 3.1 3 7 3s7-1.3 7-3V6M5 12v6c0 1.7 3.1 3 7 3s7-1.3 7-3v-6"/></svg><b>Public sources</b><span></span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Freshness check</b><span></span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg><b>Your page or dashboard</b><span>with its status in sight</span></div></div></section>
+<h2>The filter, in real numbers</h2>
+<p>One week of our network sensor (2026-11-29 to 2026-12-06):</p>
+<div class="embudo"><div class="emb-f"><div class="emb-b"><i style="--w:100.0%"></i></div><b>108,579</b><span>alerts recorded by the sensor</span></div><div class="emb-f fin"><div class="emb-b"><i style="--w:0.0%"></i></div><b>13</b><span>alerts that reached the phone (includes 2 of our own tests)</span></div></div>
+<h2>What we can automate for you</h2>
+<ul><li>WhatsApp service and sales, handing over to a person when needed.</li><li>Alerts on stock, prices, payments received or any data you check by hand today.</li><li>Daily or weekly reports that arrive on your phone or email by themselves.</li><li>Social media posting with a calendar and approval.</li><li>Forms that fill a spreadsheet, alert and reply.</li><li>Monitoring of your website and systems, with filtered alerts.</li></ul>
+<h2>How we do it</h2>
+<div class="trabajo"><ul><li><strong>Human approval</strong> for anything that goes out to customers or moves money.</li><li><strong>Every workflow reports its own failures</strong>: nothing breaks silently.</li><li><strong>Your data is yours:</strong> we don't sell it or use it for anything else.</li><li><strong>We measure the result</strong>: how many tasks it does and how much time it saves, in numbers.</li></ul></div>
+<h2>How we start</h2>
+<ol><li>Tell us which repetitive task eats your time.</li><li>We propose the workflow and a quote, free of charge.</li><li>We leave it running, measured and documented.</li></ol>
+<div class="tit"><p><strong>Free quote. The price depends on how many steps and services the workflow connects.</strong></p>
+<p><a class="btn p" href="https://wa.me/595987685651?text=Hi%20WIQON%2C%20I%27d%20like%20to%20automate%20something%20in%20my%20business." target="_blank" rel="noopener">Tell us what you want to automate</a></p></div>
+<p>Or write to us through the form:</p>
+<form class="form-c" id="form-c" novalidate>
+  <label for="fc-nombre">Name</label>
+  <input id="fc-nombre" name="nombre" autocomplete="name" required maxlength="120">
+  <label for="fc-email">Email</label>
+  <input id="fc-email" name="email" type="email" autocomplete="email" required maxlength="200">
+  <label for="fc-mensaje">Message</label>
+  <textarea id="fc-mensaje" name="mensaje" required maxlength="5000"></textarea>
+  <div class="trampa" aria-hidden="true"><label for="fc-web">Web</label><input id="fc-web" name="web" tabindex="-1" autocomplete="off"></div>
+  <p class="meta">We use your data only to reply to you (see the <a href="../privacy/">privacy policy</a>).</p>
+  <button class="btn p" type="submit">Send message</button>
+  <p class="estado" id="fc-estado" role="status" aria-live="polite"></p>
+</form>
+<script>
+(function () {
+  var f = document.getElementById('form-c'), e = document.getElementById('fc-estado'), inicio = Date.now();
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var d = new FormData(f), nombre = (d.get('nombre') || '').trim(), email = (d.get('email') || '').trim(), mensaje = (d.get('mensaje') || '').trim();
+    e.className = 'estado error';
+    if (!nombre || !mensaje || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { e.textContent = 'Please enter your name, a valid email and your message.'; return; }
+    var b = f.querySelector('button'); b.disabled = true; e.className = 'estado'; e.textContent = 'Sending…';
+    var datos = new URLSearchParams({ nombre: nombre, email: email, mensaje: mensaje, web: d.get('web') || '', segundos: String(Math.round((Date.now() - inicio) / 1000)), idioma: 'en', pagina: location.pathname });
+    fetch('https://n8n.wiqonlab.com/webhook/contacto-web', { method: 'POST', body: datos })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); e.className = 'estado ok'; e.textContent = "Message sent! We'll reply by email, usually within 24 business hours."; f.reset(); })
+      .catch(function () { e.className = 'estado error'; e.textContent = "We couldn't send it. Please try again or write to contacto@wiqonlab.com."; })
+      .finally(function () { b.disabled = false; });
+  });
+})();
+</script>
+
+</main>
+<footer class="pie-l"><a href="../terms/">Terms and conditions</a><a href="../refunds/">Delivery and refunds</a><a href="../privacy/">Privacy</a><a href="../contact/">Contact</a><a href="../partnerships/">Partnerships</a><br>© 2026 WIQON · Avelino González Melgarejo · Paraguay</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c394b4ca4e5144b19a861d3203511d84"}'></script>
+<script src="../../assets/asistente.js" defer></script>
+</body>
+</html>

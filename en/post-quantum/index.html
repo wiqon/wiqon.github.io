@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- seguridad:inicio -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://data-api.binance.vision https://api.binance.com wss://data-stream.binance.vision https://ffswzcjcrxokoefhykvv.supabase.co wss://ffswzcjcrxokoefhykvv.supabase.co https://n8n.wiqonlab.com https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://*.tradingview.com https://*.tradingview-widget.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- seguridad:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Post-quantum encryption · WIQON — WIQON</title>
+<meta name="description" content="What you encrypt today can be stored and opened in a few years. We enable NIST-standard hybrid encryption (ML-KEM) on your website and servers: US$ 190 per server or site.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wiqonlab.com/en/post-quantum/">
+<link rel="icon" href="../../assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/v4.css">
+<script>try{var t=localStorage.getItem("wiqon-tema");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
+<style>
+  .legal-p { max-width: 780px; margin: 0 auto; padding: 48px 20px 80px; }
+  .legal-p h1 { font-size: 2rem; font-weight: 800; letter-spacing: -.02em; }
+  .legal-p h2 { font-size: 1.15rem; margin: 30px 0 8px; }
+  .legal-p p, .legal-p li, .legal-p td, .legal-p th { color: var(--suave); font-size: .95rem; line-height: 1.7; }
+  .legal-p ul, .legal-p ol { padding-left: 20px; }
+  .legal-p a { color: var(--cian); }
+  .legal-p .meta { margin-top: 6px; }
+  .legal-p table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+  .legal-p th, .legal-p td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--borde); vertical-align: top; }
+  .legal-p th, .legal-p td { overflow-wrap: anywhere; }
+  @media (max-width: 480px) { .legal-p th, .legal-p td { padding: 8px 6px; font-size: .88rem; } }
+  .legal-p .tit { border: 1px solid var(--borde); border-radius: 12px; padding: 14px 18px; margin: 18px 0; }
+  .legal-p .redes-l a { margin-right: 14px; display: inline-block; }
+  .form-c { display: grid; gap: 12px; margin-top: 14px; }
+  .form-c label { font-weight: 600; font-size: .9rem; }
+  .form-c input, .form-c textarea { width: 100%; box-sizing: border-box; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--borde2); background: var(--fondo2); color: var(--texto); font: 1rem var(--sans); }
+  .form-c input:focus, .form-c textarea:focus { outline: 2px solid var(--cian); outline-offset: 1px; }
+  .form-c textarea { min-height: 150px; resize: vertical; }
+  .form-c .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .form-c .estado { min-height: 1.4em; font-weight: 600; }
+  .form-c .estado.ok { color: var(--sube); }
+  .form-c .estado.error { color: #e5484d; }
+  .pie-l { max-width: 780px; margin: 0 auto; padding: 0 20px 50px; font-size: .85rem; color: var(--gris); }
+  .pie-l a { color: var(--gris); margin-right: 14px; }
+</style>
+</head>
+<body>
+<header class="nav"><div class="c"><a class="marca" href="../"><span class="corona s"><img src="../../assets/logo.png" alt="" width="34" height="34"></span><span>WIQON</span></a>
+<div class="nav-d"><a class="btn ch" href="../">Back to WIQON</a></div></div></header>
+<main class="legal-p">
+<h1>Post-quantum encryption</h1>
+<p>Today your website, email and remote access travel encrypted. Nobody can read them… yet. The new risk is that someone <strong>records them now</strong> and opens them in a few years, once quantum computers can break today's encryption. It's called <strong>«harvest now, decrypt later»</strong>.</p>
+<style>
+.ci{border:1px solid var(--borde);border-radius:18px;padding:22px 22px 18px;margin:18px 0 26px;
+  background:linear-gradient(160deg,rgba(42,212,255,.06),transparent 55%)}
+.ci h3{margin:0 0 4px;font-size:1.15rem}
+.ci>p{margin:6px 0 0}
+.ci-flujo{display:grid;align-items:stretch;gap:0;margin:18px 0 8px}
+.ci-nodo{border:1px solid var(--borde);border-radius:12px;padding:12px 8px;text-align:center;background:var(--fondo2);
+  display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0}
+.ci-nodo svg{width:30px;height:30px;color:var(--cian);display:block;margin:0 auto 6px;flex:none}
+.ci-nodo b{display:block;font-size:.86rem;color:var(--texto);line-height:1.3}
+.ci-nodo span{display:block;font-size:.76rem;color:var(--suave);line-height:1.35;margin-top:3px}
+.ci-nodo.h{border-color:#f5b942;background:linear-gradient(180deg,rgba(245,185,66,.10),var(--fondo2))}
+.ci-nodo.h svg{color:#f5b942}
+.ci-nodo.f{border-color:var(--cian)}
+.ci-linea{align-self:center;height:2px;background:var(--borde);position:relative;overflow:hidden}
+.ci-linea i{position:absolute;top:-2px;left:0;width:6px;height:6px;border-radius:50%;background:var(--cian);
+  box-shadow:0 0 8px var(--cian);animation:ci-x 1.8s linear infinite}
+.ci-linea:nth-of-type(4n) i{animation-delay:.45s}.ci-linea:nth-of-type(4n+2) i{animation-delay:.9s}
+@keyframes ci-x{from{transform:translateX(-8px)}to{transform:translateX(46px)}}
+@keyframes ci-y{from{transform:translateY(-8px)}to{transform:translateY(30px)}}
+.ci-dato{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid var(--borde)}
+.ci-dato b{font:800 1.35rem/1.1 var(--sans);color:var(--texto)}
+.ci-dato span{font-size:.9rem;color:var(--suave)}
+.ci-ley{display:flex;gap:16px;flex-wrap:wrap;font-size:.8rem;color:var(--suave);margin:4px 0 0}
+.ci-ley i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid var(--cian)}
+.ci-ley i.h{border-color:#f5b942;background:rgba(245,185,66,.25)}
+@media (max-width:640px){
+  .ci{padding:18px 16px 14px}
+  .ci-flujo{grid-template-columns:1fr !important}
+  .ci-linea{width:2px;height:22px;margin:0 auto}
+  .ci-linea i{top:0;left:-2px;animation-name:ci-y}
+}
+.cifras{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 6px}
+.cifra{border:1px solid var(--borde);border-radius:14px;padding:14px 16px;background:var(--fondo2)}
+.cifra b{display:block;font:800 clamp(1.25rem,1.9vw,1.65rem)/1.15 var(--sans);color:var(--texto);letter-spacing:-.01em;white-space:nowrap}
+.cifra span{display:block;font-size:.88rem;color:var(--suave);margin-top:4px;line-height:1.35}
+.cifras-nota{font-size:.82rem;color:var(--suave);margin:4px 0 22px}
+.embudo{margin:16px 0 6px}
+.emb-f{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;margin:10px 0}
+.emb-b{height:14px;border-radius:7px;background:var(--borde);overflow:hidden}
+.emb-b i{display:block;height:100%;border-radius:7px;background:linear-gradient(90deg,var(--cian),rgba(42,212,255,.45));
+  width:var(--w);transform-origin:left;animation:emb 1.6s cubic-bezier(.2,.8,.2,1) both}
+.emb-f.fin .emb-b i{background:#f5b942;min-width:8px}
+.emb-f b{font:800 1.05rem/1 var(--sans);color:var(--texto);text-align:right;white-space:nowrap}
+.emb-f span{grid-column:1/-1;font-size:.84rem;color:var(--suave);margin-top:-2px}
+@keyframes emb{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){.ci-linea i{animation:none;display:none}.emb-b i{animation:none}}
+</style>
+<section class="ci"><h3>The risk: harvest now, decrypt later</h3><p>The quantum computer doesn't need to exist today: it's enough to store what travels across the internet today.</p><div class="ci-flujo" role="img" aria-label="Today → Someone records it → Years go by → Quantum computer" style="grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr)"><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Today</b><span>your data travels encrypted</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo h"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor" stroke="none"/></svg><b>Someone records it</b><span>without being able to read it yet</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><b>Years go by</b><span>the data stays stored</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(120 12 12)"/></svg><b>Quantum computer</b><span>opens today's encryption</span></div></div></section>
+<section class="ci"><h3>The fix: hybrid encryption</h3><p>Two keys are combined: the classic one and a new quantum-resistant one. To read the connection an attacker would have to break both. Older devices keep connecting with the classic one.</p><div class="ci-flujo" role="img" aria-label="Classic key → Post-quantum key → Combined → Protected connection" style="grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr) 34px minmax(0,1fr)"><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><b>Classic key</b><span>X25519, the usual one</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="15" r="4"/><path d="M11 12l8-8M16 7l2 2M14 9l2 2"/></svg><b>Post-quantum key</b><span>ML-KEM (NIST FIPS 203)</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo "><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5"/></svg><b>Combined</b><span>both must be broken</span></div><div class="ci-linea" aria-hidden="true"><i></i></div><div class="ci-nodo f"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><b>Protected connection</b><span>today and years from now</span></div></div></section>
+<div class="cifras"><div class="cifra"><b>FIPS 203</b><span>NIST's ML-KEM standard, published on 13 Aug 2024</span></div><div class="cifra"><b>OpenSSH 10</b><span>uses it by default for remote access</span></div><div class="cifra"><b>Chrome</b><span>negotiates it by default since late 2024</span></div><div class="cifra"><b>US$ 10 M</b><span>committed by Binance in Dec-2026 to the post-quantum migration</span></div></div><p class="cifras-nota">Verified public facts; sources at the bottom of the page.</p>
+<div class="tit"><p><strong>Does your site use it already?</strong> Our <a href="../../escaneo/">free scan</a> checks it in seconds, along with the certificate, headers and email (in Spanish).</p></div>
+<h2>Who should get ready now?</h2>
+<ul><li>Companies that store data that must stay secret 5 or 10 years from now: health, law and accounting firms, finance, HR.</li><li>Anyone managing servers over remote access (SSH) or linking branches by VPN.</li><li>Platforms handling ID documents, contracts or medical records.</li></ul>
+<h2>What it isn't</h2>
+<div class="trabajo"><ul><li><strong>It isn't a scare:</strong> there's no public evidence that a quantum computer can break this encryption yet. It's preparation, like changing the lock before copies of the key circulate; it's only urgent for data that must stay secret for years.</li><li><strong>It doesn't cover cryptocurrencies:</strong> their protection depends on changes to their own networks.</li><li><strong>It isn't «100% secure»:</strong> it solves this risk; the rest of your site's security still matters.</li></ul></div>
+<div class="tit plan rev" id="plan-pqc"><p><strong>Post-quantum tune-up · US$ 190 per server or site</strong></p>
+<ul><li>Inventory of what each system encrypts: website, API, remote access (SSH) and VPN.</li><li>Ready-to-use configuration for your server (nginx, Apache, OpenSSH, WireGuard), with a prior backup and a way back.</li><li>You choose: your technician applies it with our guide (no passwords shared) or we apply it at an agreed time, with temporary access you delete afterwards.</li><li>Report with the before and after.</li><li>Free check after 30 days.</li><li>50% upfront and 50% on delivery.</li></ul>
+<p><a class="btn p" href="https://wa.me/595987685651?text=Hi%20WIQON%2C%20I%27m%20interested%20in%20the%20post-quantum%20tune-up." target="_blank" rel="noopener">Request the tune-up</a></p></div>
+<p>Or write to us through the form:</p>
+<form class="form-c" id="form-c" novalidate>
+  <label for="fc-nombre">Name</label>
+  <input id="fc-nombre" name="nombre" autocomplete="name" required maxlength="120">
+  <label for="fc-email">Email</label>
+  <input id="fc-email" name="email" type="email" autocomplete="email" required maxlength="200">
+  <label for="fc-mensaje">Which sites or servers you want to prepare</label>
+  <textarea id="fc-mensaje" name="mensaje" required maxlength="5000"></textarea>
+  <div class="trampa" aria-hidden="true"><label for="fc-web">Web</label><input id="fc-web" name="web" tabindex="-1" autocomplete="off"></div>
+  <p class="meta">We use your data only to reply to you (see the <a href="../privacy/">privacy policy</a>).</p>
+  <button class="btn p" type="submit">Send message</button>
+  <p class="estado" id="fc-estado" role="status" aria-live="polite"></p>
+</form>
+<script>
+(function () {
+  var f = document.getElementById('form-c'), e = document.getElementById('fc-estado'), inicio = Date.now();
+  f.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    var d = new FormData(f), nombre = (d.get('nombre') || '').trim(), email = (d.get('email') || '').trim(), mensaje = (d.get('mensaje') || '').trim();
+    e.className = 'estado error';
+    if (!nombre || !mensaje || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { e.textContent = 'Please enter your name, a valid email and your message.'; return; }
+    var b = f.querySelector('button'); b.disabled = true; e.className = 'estado'; e.textContent = 'Sending…';
+    var datos = new URLSearchParams({ nombre: nombre, email: email, mensaje: mensaje, web: d.get('web') || '', segundos: String(Math.round((Date.now() - inicio) / 1000)), idioma: 'en', pagina: location.pathname });
+    fetch('https://n8n.wiqonlab.com/webhook/contacto-web', { method: 'POST', body: datos })
+      .then(function (r) { if (!r.ok) throw new Error(r.status); e.className = 'estado ok'; e.textContent = "Message sent! We'll reply by email, usually within 24 business hours."; f.reset(); })
+      .catch(function () { e.className = 'estado error'; e.textContent = "We couldn't send it. Please try again or write to contacto@wiqonlab.com."; })
+      .finally(function () { b.disabled = false; });
+  });
+})();
+</script>
+<h2>Sources</h2>
+<ul class="fuentes"><li><a href="https://csrc.nist.gov/pubs/fips/203/final" target="_blank" rel="noopener">NIST · FIPS 203 (ML-KEM)</a></li><li><a href="https://www.openssh.com/pq.html" target="_blank" rel="noopener">OpenSSH · Post-Quantum Cryptography</a></li><li><a href="https://developers.cloudflare.com/ssl/post-quantum-cryptography/pqc-support/" target="_blank" rel="noopener">Cloudflare · soporte postcuántico</a></li><li><a href="https://www.tradingview.com/news/binance_news:0f14f7521094b:0-binance-plans-cold-wallet-migration-and-at-least-us-10-million-post-quantum-program/" target="_blank" rel="noopener">Binance · programa postcuántico (TradingView)</a></li></ul>
+
+</main>
+<footer class="pie-l"><a href="../terms/">Terms and conditions</a><a href="../refunds/">Delivery and refunds</a><a href="../privacy/">Privacy</a><a href="../contact/">Contact</a><a href="../partnerships/">Partnerships</a><br>© 2026 WIQON · Avelino González Melgarejo · Paraguay</footer>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c394b4ca4e5144b19a861d3203511d84"}'></script>
+<script src="../../assets/asistente.js" defer></script>
+</body>
+</html>

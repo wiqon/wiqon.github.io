@@ -491,10 +491,19 @@ def main():
                   f"{SITIO}/en/", f"{SITIO}/en/terms/", f"{SITIO}/en/refunds/", f"{SITIO}/en/privacy/", f"{SITIO}/en/contact/", f"{SITIO}/en/shield/", f"{SITIO}/auditoria-bots/", f"{SITIO}/br/auditoria-robos/", f"{SITIO}/en/bot-audit/",
                   f"{SITIO}/laboratorio/", f"{SITIO}/laboratorio/grid-bots/", f"{SITIO}/laboratorio/dca-bot/", f"{SITIO}/br/laboratorio/", f"{SITIO}/br/laboratorio/robos-de-grid/",
                   f"{SITIO}/br/laboratorio/robo-dca/", f"{SITIO}/en/lab/", f"{SITIO}/en/lab/grid-bots/", f"{SITIO}/en/lab/dca-bot/",
-                  f"{SITIO}/laboratorio/comparador/", f"{SITIO}/br/laboratorio/comparador/", f"{SITIO}/en/lab/compare/"]
+                  f"{SITIO}/laboratorio/comparador/", f"{SITIO}/br/laboratorio/comparador/", f"{SITIO}/en/lab/compare/",
+                  f"{SITIO}/automatizacion/", f"{SITIO}/br/automacao/", f"{SITIO}/en/automation/", f"{SITIO}/postcuantico/", f"{SITIO}/br/pos-quantico/", f"{SITIO}/en/post-quantum/"]
     mapa = "".join(f"<url><loc>{u}</loc><lastmod>{hoy}</lastmod></url>" for u in principales + urls)
     escribir(RAIZ / "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{mapa}</urlset>\n')
-    escribir(RAIZ / "robots.txt", f"User-agent: *\nAllow: /\nSitemap: {SITIO}/sitemap.xml\n")
+    # No autorizamos ENTRENAR modelos de IA con el sitio (decisión del 06/12/2026); buscadores y asistentes que
+    # responden consultas siguen pudiendo entrar. Mismo contenido que robots.txt publicado.
+    bots_ia = ["GPTBot", "ClaudeBot", "anthropic-ai", "Google-Extended", "Applebot-Extended", "CCBot", "Bytespider",
+               "meta-externalagent", "FacebookBot", "cohere-ai", "cohere-training-data-crawler", "Diffbot", "omgili",
+               "ImagesiftBot", "PanguBot", "Timpibot", "AI2Bot", "img2dataset"]
+    escribir(RAIZ / "robots.txt", "# WIQON: no autorizamos usar este sitio para ENTRENAR modelos de IA.\n"
+             "# Buscadores y asistentes que responden consultas siguen siendo bienvenidos.\n"
+             + "".join(f"User-agent: {b}\n" for b in bots_ia) + "Disallow: /\n\n"
+             f"User-agent: *\nAllow: /\nSitemap: {SITIO}/sitemap.xml\n")
     print("páginas:", len(urls), "· sitemap con", len(principales) + len(urls), "URLs")
 
 
