@@ -67,9 +67,9 @@
   "demo": "no",
   "real": "no"
  },
- "generado": "2026-11-14",
+ "generado": "2026-12-06",
  "version": {
-  "commit": "d4a9b66",
+  "commit": "251ea9a",
   "cambios_sin_commit": false,
   "repositorio": "https://github.com/wiqon/wiqon-lab"
  },
