@@ -136,7 +136,7 @@ TERMINOS_ES = f"""<h1>Términos y condiciones</h1>
 </ul>
 
 <h2>7. Propiedad intelectual</h2>
-<p>La marca WIQON, los textos, el libro, el software WIQON Shield y los diseños del sitio pertenecen al titular. El código del laboratorio publicado en <a href="https://github.com/wiqon/wiqon-lab" target="_blank" rel="noopener">GitHub</a> se rige por la licencia indicada en ese repositorio.</p>
+<p>La marca WIQON, los textos, el libro, el software WIQON Shield y los diseños del sitio pertenecen al titular. El código del laboratorio publicado en <a href="https://github.com/wiqon/wiqon-lab" target="_blank" rel="noopener">GitHub</a> se rige por la licencia indicada en ese repositorio. No autorizamos copiar ni reproducir el contenido, los diseños, los textos ni los datos del sitio para ofrecer servicios iguales o parecidos, ni usarlos para entrenar modelos de inteligencia artificial, sin nuestro permiso por escrito. Citar el sitio con un enlace está permitido.</p>
 
 <h2>8. Privacidad</h2>
 <p>El tratamiento de tus datos se explica en la <a href="../privacidad/">política de privacidad</a>.</p>
@@ -288,7 +288,7 @@ TERMOS_PT = f"""<h1>Termos e condições</h1>
 </ul>
 
 <h2>7. Propriedade intelectual e privacidade</h2>
-<p>A marca WIQON, os textos, o livro, o software e os designs do site pertencem ao titular. O código do laboratório no <a href="https://github.com/wiqon/wiqon-lab" target="_blank" rel="noopener">GitHub</a> segue a licença indicada no repositório. O tratamento dos seus dados está na <a href="../privacidade/">política de privacidade</a>.</p>
+<p>A marca WIQON, os textos, o livro, o software e os designs do site pertencem ao titular. O código do laboratório no <a href="https://github.com/wiqon/wiqon-lab" target="_blank" rel="noopener">GitHub</a> segue a licença indicada no repositório. Não autorizamos copiar nem reproduzir o conteúdo, os designs, os textos nem os dados do site para oferecer serviços iguais ou parecidos, nem usá-los para treinar modelos de inteligência artificial, sem nossa permissão por escrito. Citar o site com um link é permitido. O tratamento dos seus dados está na <a href="../privacidade/">política de privacidade</a>.</p>
 
 <h2>8. Alterações e lei aplicável</h2>
 <p>Podemos atualizar estes termos; vale a versão publicada nesta página com sua data. Aplicam-se as leis da República do Paraguai, sem prejuízo dos direitos do consumidor que se apliquem a você. Para qualquer reclamação, escreva primeiro para <a href="mailto:{EMAIL}">{EMAIL}</a>: respondemos em até 48 horas úteis.</p>
@@ -394,7 +394,7 @@ TERMS_EN = f"""<h1>Terms and conditions</h1>
 </ul>
 
 <h2>7. Intellectual property and privacy</h2>
-<p>The WIQON brand, texts, book, WIQON Shield software and site designs belong to the owner. The lab code published on <a href="https://github.com/wiqon/wiqon-lab" target="_blank" rel="noopener">GitHub</a> is governed by the license stated in that repository. How we handle your data is explained in the <a href="../privacy/">privacy policy</a>.</p>
+<p>The WIQON brand, texts, book, WIQON Shield software and site designs belong to the owner. The lab code published on <a href="https://github.com/wiqon/wiqon-lab" target="_blank" rel="noopener">GitHub</a> is governed by the license stated in that repository. We do not authorize copying or reproducing the site's content, designs, texts or data to offer the same or similar services, or using them to train artificial intelligence models, without our written permission. Quoting the site with a link is allowed. How we handle your data is explained in the <a href="../privacy/">privacy policy</a>.</p>
 
 <h2>8. Changes and governing law</h2>
 <p>We may update these terms; the version in force is the one published on this page with its date. Purchases already made are governed by the terms in force at the time of purchase. The laws of the Republic of Paraguay apply, without prejudice to any consumer rights that apply to you. For any claim, please write to <a href="mailto:{EMAIL}">{EMAIL}</a> first: we reply within 48 business hours. This English version is a translation; the <a href="../../terminos/">Spanish version</a> prevails in case of discrepancy.</p>

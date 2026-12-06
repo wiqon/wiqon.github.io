@@ -180,6 +180,7 @@ def pagina(cod):
 </main>
 <footer>{esc(t['aviso'])}<br>{LEGALES[cod].format(r=t['raiz'])}<br>© 2026 WIQON · Avelino González Melgarejo · Paraguay · contacto@wiqonlab.com</footer>
 {BEACON}
+<script src="{t['raiz']}assets/asistente.js" defer></script>
 </body></html>
 """
 

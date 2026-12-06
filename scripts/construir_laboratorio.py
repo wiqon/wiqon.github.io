@@ -841,6 +841,7 @@ def pagina(lang, clave, contenido):
   }});
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{{"token": "c394b4ca4e5144b19a861d3203511d84"}}'></script>
+<script src="{r}assets/asistente.js" defer></script>
 </body>
 </html>
 '''
