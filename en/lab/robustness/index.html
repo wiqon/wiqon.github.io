@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- seguridad:inicio -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://data-api.binance.vision https://api.binance.com wss://data-stream.binance.vision https://ffswzcjcrxokoefhykvv.supabase.co wss://ffswzcjcrxokoefhykvv.supabase.co https://n8n.wiqonlab.com https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://*.tradingview.com https://*.tradingview-widget.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- seguridad:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is the trend filter's edge real? Robustness and real money | WIQON</title>
+<meta name="description" content="The rule that won the comparison, put to the test: walk-forward, block Monte Carlo, 36 cost scenarios, 200 random controls and the bot trading real money on Binance. The edge holds up, limits and all.">
+<link rel="canonical" href="https://wiqonlab.com/en/lab/robustness/"><link rel="alternate" hreflang="es" href="https://wiqonlab.com/laboratorio/robustez/"><link rel="alternate" hreflang="pt-BR" href="https://wiqonlab.com/br/laboratorio/robustez/"><link rel="alternate" hreflang="en" href="https://wiqonlab.com/en/lab/robustness/"><link rel="alternate" hreflang="x-default" href="https://wiqonlab.com/laboratorio/robustez/">
+<meta property="og:type" content="article"><meta property="og:title" content="Is the trend filter's edge real? Robustness and real money | WIQON"><meta property="og:description" content="The rule that won the comparison, put to the test: walk-forward, Monte Carlo, costs, 200 random controls and the bot trading real money. The edge holds up, limits and all."><meta property="og:url" content="https://wiqonlab.com/en/lab/robustness/"><meta property="og:image" content="https://wiqonlab.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/v4.css">
+<script>try{var t=localStorage.getItem("wiqon-tema");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
+<style>
+.lb { max-width: 1080px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+.lb-barra { display: flex; align-items: center; gap: 16px; height: 72px; }
+.lb-barra .der { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+.miga { font-size: 14px; color: var(--gris); margin-top: 18px; } .miga a { color: var(--gris); } .miga span { margin: 0 8px; }
+.lb-hero { padding: clamp(28px, 5vw, 64px) 0 28px; max-width: 860px; }
+.lb-hero h1 { font: 500 clamp(32px, 4.6vw, 58px)/1.06 var(--titulos); letter-spacing: -.035em; text-wrap: balance; }
+.lb-hero .lead { margin-top: 20px; color: var(--suave); font-size: clamp(17px, 1.4vw, 19px); max-width: 64ch; }
+.lb-hero .meta { margin-top: 14px; color: var(--gris); font-size: 14px; }
+.corta { margin: 8px 0 36px; border-left: 3px solid var(--cian); background: var(--sup); border-radius: 0 14px 14px 0; padding: 20px 24px; max-width: 860px; }
+.corta b { display: block; font: 500 15px var(--titulos); color: var(--cian); margin-bottom: 6px; } .corta p { font-size: 17px; }
+.cifras { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 32px 0 8px; }
+.cifras li { background: var(--sup); border: 1px solid var(--borde); border-radius: 14px; padding: 18px; }
+.cifras b { display: block; font: 500 clamp(24px, 2.6vw, 32px)/1.1 var(--titulos); letter-spacing: -.02em; color: var(--cian); }
+.cifras span { display: block; margin-top: 6px; color: var(--suave); font-size: 14px; }
+.lb-s { padding: 44px 0 8px; } .lb-s h2 { font: 500 clamp(24px, 2.8vw, 34px)/1.12 var(--titulos); letter-spacing: -.03em; margin-bottom: 18px; }
+.lb-s p, .lb-s li { color: var(--suave); font-size: 17px; max-width: 75ch; } .lb-s ol, .lb-s ul.pun { padding-left: 22px; display: grid; gap: 10px; }
+.tabla-env { overflow-x: auto; border: 1px solid var(--borde); border-radius: 14px; }
+.lt { width: 100%; border-collapse: collapse; font-size: 15px; } .lt th, .lt td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+.lt th { color: var(--gris); font-weight: 500; font-size: 13px; } .lt tr:last-child td { border-bottom: 0; } .lt td:not(:first-child), .lt th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.lt td:first-child { white-space: normal; min-width: 180px; } .lt.num td:first-child { min-width: 0; }
+.nota-t { color: var(--gris); font-size: 14px; margin-top: 10px; }
+.faq details { border-bottom: 1px solid var(--borde); padding: 16px 0; } .faq summary { cursor: pointer; font-weight: 600; font-size: 17px; color: var(--texto); }
+.faq details p { margin-top: 8px; }
+.cta-l { margin: 48px 0 8px; background: var(--sup); border: 1px solid var(--cian); border-radius: 18px; padding: clamp(22px, 3vw, 34px); }
+.cta-l h2 { font: 500 clamp(22px, 2.6vw, 30px)/1.15 var(--titulos); letter-spacing: -.02em; } .cta-l p { color: var(--suave); margin-top: 8px; max-width: 64ch; }
+.cta-l .acc { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.rel { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.rel a { display: block; height: 100%; background: var(--sup); border: 1px solid var(--borde); border-radius: 14px; padding: 18px; color: var(--texto); text-decoration: none; font-weight: 600; }
+.rel a:hover { border-color: var(--cian); }
+.lb-pie { border-top: 1px solid var(--borde); margin-top: 56px; padding: 28px 0 48px; color: var(--gris); font-size: 14px; display: grid; gap: 8px; }
+.lb-pie a { color: var(--gris); margin-right: 14px; }
+.lb-s h3.sub { font: 500 19px/1.2 var(--titulos); letter-spacing: -.01em; margin: 30px 0 14px; color: var(--texto); }
+.lb-s .tabla-env + .tabla-env { margin-top: 18px; }
+.ficha-dl { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 10px 22px; margin-top: 14px; background: var(--sup); border: 1px solid var(--borde); border-radius: 16px; padding: 22px 24px; }
+.ficha-dl dt { color: var(--texto); font-weight: 600; font-size: 15px; } .ficha-dl dd { color: var(--suave); font-size: 15px; margin: 0; }
+.ficha-dl ul { padding-left: 18px; display: grid; gap: 6px; } .ficha-dl li { font-size: 15px; } .ficha-dl code { font-family: var(--mono); font-size: 13px; }
+@media (max-width: 820px) { .cifras { grid-template-columns: 1fr 1fr; } .rel { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .ficha-dl { grid-template-columns: 1fr; gap: 4px; } .ficha-dl dd { margin-bottom: 10px; } }
+@media (max-width: 420px) { .lb-barra .marca span:last-child { display: none; } }
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://wiqonlab.com/en/"},{"@type":"ListItem","position":2,"name":"Lab","item":"https://wiqonlab.com/en/lab/"},{"@type":"ListItem","position":3,"name":"Robustness and real money","item":"https://wiqonlab.com/en/lab/robustness/"}]}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Is the trend filter's edge real? Robustness and real money","description":"The rule that won the comparison, put to the test: walk-forward, block Monte Carlo, 36 cost scenarios, 200 random controls and the bot trading real money on Binance.","inLanguage":"en","url":"https://wiqonlab.com/en/lab/robustness/","datePublished":"2026-12-13","dateModified":"2026-12-13","image":"https://wiqonlab.com/assets/og.png","author":{"@type":"Person","name":"Avelino González"},"publisher":{"@type":"Organization","@id":"https://wiqonlab.com/#org","name":"WIQON","logo":{"@type":"ImageObject","url":"https://wiqonlab.com/assets/logo.png"}},"isBasedOn":"https://github.com/wiqon/wiqon-lab#9-robustez-del-filtro-de-tendencia-y-comparación-con-dinero-real"}</script><script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you know the edge isn't luck?","acceptedAnswer":{"@type":"Answer","text":"We reshuffle the rule's own long stretches at random 200 times (same exposure, same trades, different dates). Only 2.0% of the draws beat the rule: the typical draw made 14.6% a year against the rule's 44.3%."}},{"@type":"Question","name":"Is the 100-day average overfit?","acceptedAnswer":{"@type":"Answer","text":"You don't need to pick it by looking at the whole history. With walk-forward (each year uses the average that worked best over the previous 3 years, untouched for the next year) the 2022-2026 result was 30.3% a year against 12.5% for holding."}},{"@type":"Question","name":"Does the live bot match the backtest?","acceptedAnswer":{"@type":"Answer","text":"In the only closed cycle (Sep 26 to Nov 5, 2026) the bot made −9.84% live against −10.06% in the backtest, and the position matched the rule on all 49 days. It is a short sample: it confirms execution, not performance."}},{"@type":"Question","name":"What are the limits of this test?","acceptedAnswer":{"@type":"Answer","text":"In the last 20% of the data (since January 2025) the edge over chance drops to +10.9 points and the confidence interval crosses zero; and it is 56 trades over almost 9 years, below the 100 required to call a strategy proven."}}]}</script>
+</head>
+<body>
+<div class="lb">
+  <header class="lb-barra">
+    <a class="marca" href="../../../en/"><span class="corona s"><img src="../../../assets/logo.png" alt="" width="34" height="34"></span><span>WIQON</span></a>
+    <div class="der">
+      <div class="idioma" aria-label="Language"><a href="../../../laboratorio/robustez/" lang="es">ES</a><a href="../../../br/laboratorio/robustez/" lang="pt-BR">PT-BR</a><a class="on" href="../../../en/lab/robustness/" lang="en">EN</a></div>
+      <button class="tema-btn" type="button" aria-label="Switch theme" title="Switch theme"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+    </div>
+  </header>
+  <nav class="miga" aria-label="breadcrumb"><a href="../../../en/">Home</a><span>›</span><a href="../../../en/lab/">Lab</a><span>›</span>Robustness and real money</nav>
+  <main><article>
+<section class="lb-hero"><h1>Is the trend filter's edge real? We put it to the test</h1><p class="lead">The trend filter was the only rule that won the comparison: 42.7% a year with half the drawdown of buy and hold. But a good backtest result isn't enough. Here we subject it to four robustness tests — walk-forward, Monte Carlo, costs and chance — and compare it with what the bot actually did trading real money on Binance.</p><p class="meta">By Avelino González, WIQON Lab · Published December 13, 2026</p></section>
+<div class="corta"><b>Short answer</b><p>The edge holds up: it survives picking the parameter year by year without seeing the future, 5,000 simulated histories, 36 fee-and-delay scenarios, and 200 random controls (only 2.0% beat it). The live bot replicated the backtest almost to the cent. With two honest limits: in the most recent stretch the margin over chance stops being conclusive, and it's too few trades to declare victory.</p></div>
+<ul class="cifras">
+  <li><b>30.3%</b><span>a year with walk-forward (holding: 12.5%), 2022-2026</span></li>
+  <li><b>2.0%</b><span>of 200 random draws beat the rule</span></li>
+  <li><b>24.8%</b><span>a year in the worst cost-and-delay scenario</span></li>
+  <li><b>−9.84%</b><span>live bot vs −10.06% backtest (same cycle)</span></li>
+</ul>
+<section class="lb-s"><h2>What we tested and why</h2><p>In the <a class="enl" href="../compare/">comparison</a>, the trend filter (staying long BTC only when the price is above its 100-day average) was the only strategy that performed evenly in rising and falling markets. The question on this page is different: <b>does that result hold outside the exact conditions it was measured in?</b> A strategy can look good in a backtest for three reasons that don't repeat: the parameter was chosen by looking at the outcome, the particular order of history favored it, or it was simply long while the market went up. The tests below attack each of those. All use the same 5-minute Binance candles and a fixed seed.</p></section>
+<section class="lb-s"><h2>1 · Walk-forward: picking the parameter without seeing the future</h2><p>The most common risk is having chosen "100-day average" because it looked best across the whole history. To rule that out, each year we pick the average (between 50 and 200 days) that worked best over the <b>previous 3 years</b> and use it, untouched, in the following year. We only chain those unseen years.</p>
+<div class="tabla-env"><table class="lt"><thead><tr><th>2022-2026</th><th>Annualized</th><th>Max drawdown</th></tr></thead><tbody><tr><td>Walk-forward (average chosen each year)</td><td>30.3%</td><td>−29.5%</td></tr><tr><td>Fixed 100 average</td><td>24.0%</td><td>−36.1%</td></tr><tr><td>Buy and hold</td><td>12.5%</td><td>−66.9%</td></tr></tbody></table></div>
+<p class="nota-t">The edge doesn't depend on having picked 100 with hindsight. In the name of honesty: in 2025 the chosen average (150) did worse than the fixed one.</p></section>
+<section class="lb-s"><h2>2 · Block Monte Carlo: what if history had come in another order?</h2><p>We built 5,000 three-year histories by stitching together 30-day blocks drawn from the real history (the same sequence for both strategies). This measures the risk of the <i>order</i> of outcomes, not whether the signal will keep working: the blocks already carry the decisions the rule made at the time.</p>
+<div class="tabla-env"><table class="lt"><thead><tr><th>3 years (5,000 simulations)</th><th>Loses money</th><th>Falls over 50%</th><th>Annual p5 / median / p95</th></tr></thead><tbody><tr><td>Trend filter</td><td>9.2%</td><td>21.8%</td><td>−7.7 / 40.7 / 124.9%</td></tr><tr><td>Buy and hold</td><td>29.8%</td><td>87.7%</td><td>−35.9 / 23.1 / 127.6%</td></tr></tbody></table></div>
+<p class="nota-t">The rule loses money in 1 of every 11 histories; holding, in almost 1 of every 3. And it falls more than half in 1 of every 5 histories, versus almost 9 of every 10 for holding.</p></section>
+<section class="lb-s"><h2>3 · Costs and delays: does it survive real friction?</h2><p>We tested 36 scenarios combining fees (0.1%, 0.2% or 0.5%), slippage (0 to 0.25%) and the order filled 1, 2 or 3 days late. <b>All 36 still beat buy and hold.</b> The worst of them — 0.5% fee, 0.25% slippage and 3 days late — gives 24.8% a year with a −58.8% drawdown. The detail is in <code>resultados/robustez_costos.csv</code>.</p></section>
+<section class="lb-s"><h2>4 · Skill or luck? Against chance</h2><p>Being long in a rising market pays even with no skill at all. To separate the two, we take the same stretches the rule was long and reshuffle them at random 200 times: same total exposure, same trades, different dates. If the rule had no merit, many draws would tie it.</p>
+<ul class="pun"><li><b>Only 2.0% of the 200 draws</b> ended better than the rule. The typical draw made 14.6% a year against the rule's 44.3% (since 2018-04-11, once the average has 100 days of history).</li><li>The annualized daily edge is <b>+22.2 points</b> (95% confidence interval by stationary bootstrap, 1,000 resamples: +1.9 to +44.4).</li><li>If we leave entries random but let the rule decide the exit, the edge stays at +15.1 points (+3.2 to +29.0). With costs doubled, it's still positive.</li></ul>
+<p class="nota-t">"verdict/1" method from <a class="enl" href="https://github.com/bmacbuilds/trader-skill" target="_blank" rel="noopener">trader-skill</a> (MIT), adapted to 24/7 crypto. trader-skill uses 8 controls; with 8, the verdict flipped depending on the draw, which is why we use 200 here. <b>Limits:</b> in the last 20% of the data (since 2025-01-20) the edge drops to +10.9 and the interval crosses zero; and it's 56 trades over almost 9 years, below the 100 trader-skill requires to call a strategy proven. Detail: <code>resultados/robustez_controles.csv</code>.</p></section>
+<section class="lb-s"><h2>5 · Backtest against real money</h2><p>The final test isn't a simulation: the Raspberry Pi bot trades this same rule on Binance spot since <b>September 26, 2026</b>. We compared what the account did with what the backtest said.</p>
+<ul class="pun"><li>From Sep 26 to Nov 13, the bot's position matched the rule on all <b>49 days</b>.</li><li>Fills differed by 0.06% and 0.25% from the daily close the backtest uses.</li><li>Only closed cycle (Sep 26 → Nov 5): <b>−9.84% live</b> against −10.06% in the backtest.</li></ul>
+<p class="nota-t">It's a short sample: it confirms the bot does what the backtest says, it doesn't measure performance. The trades (prices and percentages only, no account balances) are in <code>data/bot_real/tendencia_btc_operaciones.csv</code>.</p></section>
+<section class="lb-s ficha" id="ficha"><h2>Tech sheet · Experiment #9</h2><dl class="ficha-dl"><dt>Stage</dt><dd>Backtest: done · Demo: no · Live: yes (bot on Binance spot since 2026-09-26)</dd><dt>Hypothesis</dt><dd>The trend filter's edge over buy and hold is not a product of overfitting, of the order of history, or of pure market exposure.</dd><dt>Rules</dt><dd><ul><li>Long only when the close is above the average (100 days in the fixed version).</li><li>Walk-forward: the average is re-chosen each year using the previous 3 years.</li><li>Execution at the next day's open after the signal.</li></ul></dd><dt>Asset and period</dt><dd>BTC/USDT · 2018 – 2026 · 5-minute candles, metrics at each day's close (UTC)</dd><dt>Tests</dt><dd><ul><li>Chained walk-forward 2022-2026.</li><li>Block Monte Carlo: 5,000 three-year histories, 30-day blocks.</li><li>Costs and delays: 36 scenarios.</li><li>Against chance: 200 random controls + stationary bootstrap of 1,000 resamples (trader-skill "verdict/1" method).</li></ul></dd><dt>Result</dt><dd>Walk-forward 30.3% a year (holding 12.5%) · only 2.0% of draws beat the rule · all 36 cost scenarios beat holding</dd><dt>Warnings</dt><dd><ul><li>In the most recent stretch (since 2025) the edge over chance stops being conclusive (the interval crosses zero).</li><li>56 trades over almost 9 years: below the minimum to call a strategy proven.</li><li>The live bot has a single closed cycle: it validates execution, not performance.</li></ul></dd><dt>Version</dt><dd>aggregated December 6, 2026 · <a class="enl" href="https://github.com/wiqon/wiqon-lab#9-robustez-del-filtro-de-tendencia-y-comparación-con-dinero-real" target="_blank" rel="noopener">code and data on GitHub</a></dd></dl></section>
+<div class="cta-l"><h2>Have a strategy or bot you want tested like this?</h2><p>We run it through the same tests: walk-forward, Monte Carlo, real costs and a control against chance, on your own data. We tell you whether there's an edge or it was luck. The diagnosis is free.</p><div class="acc"><a class="btn p" href="../../../en/bot-audit/">Audit my strategy</a><a class="btn" href="../../../en/book/">Read the book «Edge or Luck?»</a></div></div>
+<section class="lb-s faq"><h2>Frequently asked questions</h2><details><summary>How do you know the edge isn't luck?</summary><p>We reshuffle the rule's own long stretches at random 200 times (same exposure, same trades, different dates). Only 2.0% of the draws beat the rule: the typical draw made 14.6% a year against the rule's 44.3%.</p></details><details><summary>Is the 100-day average overfit?</summary><p>You don't need to pick it by looking at the whole history. With walk-forward — each year uses the average that worked best over the previous 3 years, untouched for the next year — the 2022-2026 result was 30.3% a year against 12.5% for holding.</p></details><details><summary>Does the live bot match the backtest?</summary><p>In the only closed cycle (Sep 26 to Nov 5, 2026) the bot made −9.84% live against −10.06% in the backtest, and the position matched the rule on all 49 days. It is a short sample: it confirms execution, not performance.</p></details><details><summary>What are the limits of this test?</summary><p>In the last 20% of the data (since January 2025) the edge over chance drops to +10.9 points and the confidence interval crosses zero; and it is 56 trades over almost 9 years, below the 100 required to call a strategy proven. That's why we keep measuring with real money.</p></details></section>
+<section class="lb-s"><h2>Sources and method</h2><ul class="pun"><li><a class="enl" href="https://github.com/wiqon/wiqon-lab#9-robustez-del-filtro-de-tendencia-y-comparación-con-dinero-real" target="_blank" rel="noopener">Code and data on GitHub (section 9)</a></li><li><a class="enl" href="https://github.com/bmacbuilds/trader-skill" target="_blank" rel="noopener">trader-skill (control against chance, MIT)</a></li><li><a class="enl" href="https://data.binance.vision/" target="_blank" rel="noopener">Binance public data (data.binance.vision)</a></li></ul></section>
+<section class="lb-s"><h2>Keep reading</h2><ul class="rel"><li><a href="../compare/">The comparison: four strategies on equal terms</a></li><li><a href="../grid-bots/">Grid bots: 64 configurations</a></li><li><a href="../../../en/bot-audit/">Bot audit</a></li></ul></section>
+</article></main>
+  <footer class="lb-pie">
+    <div><a href="../../../en/terms/">Terms and conditions</a><a href="../../../en/refunds/">Delivery and refunds</a><a href="../../../en/contact/">Contact</a><a href="../../../en/privacy/">Privacy</a></div>
+    <div>Simulation on past data: no guarantee of future results. Educational content; not financial advice.</div><div>© 2026 WIQON</div>
+  </footer>
+</div>
+<script>
+  document.querySelector(".tema-btn").addEventListener("click", () => {
+    const r = document.documentElement; r.dataset.tema = r.dataset.tema === "claro" ? "oscuro" : "claro";
+    try { localStorage.setItem("wiqon-tema", r.dataset.tema); } catch (e) {}
+  });
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c394b4ca4e5144b19a861d3203511d84"}'></script>
+<script src="../../../assets/asistente.js" defer></script>
+</body>
+</html>
