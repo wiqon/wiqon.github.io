@@ -462,6 +462,27 @@ def escribir(ruta, contenido):
     ruta.write_text(contenido, encoding="utf-8", newline="\n")
 
 
+def paginas_indexables():
+    """URLs de las index.html que están en git, sin noindex y que no son borradores."""
+    import subprocess
+    try:
+        rutas = subprocess.run(["git", "-C", str(RAIZ), "ls-files", "*index.html"], capture_output=True,
+                               text=True, check=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError):
+        return []
+    borradores = {n["slug"] for n in NORMAS if n.get("borrador")}
+    res = []
+    for r in sorted(rutas):
+        partes = Path(r).parts
+        if partes[0] in ("conceptos", "tests", "node_modules") or borradores & set(partes):
+            continue
+        if 'content="noindex' in (RAIZ / r).read_text(encoding="utf-8", errors="replace"):
+            continue
+        carpeta = Path(r).parent.as_posix()
+        res.append(f"{SITIO}/" if carpeta == "." else f"{SITIO}/{carpeta}/")
+    return res
+
+
 def main():
     urls = []
     for idioma in ("es", "pt"):
@@ -513,7 +534,13 @@ def main():
                   f"{SITIO}/laboratorio/", f"{SITIO}/laboratorio/grid-bots/", f"{SITIO}/laboratorio/dca-bot/", f"{SITIO}/br/laboratorio/", f"{SITIO}/br/laboratorio/robos-de-grid/",
                   f"{SITIO}/br/laboratorio/robo-dca/", f"{SITIO}/en/lab/", f"{SITIO}/en/lab/grid-bots/", f"{SITIO}/en/lab/dca-bot/",
                   f"{SITIO}/laboratorio/comparador/", f"{SITIO}/br/laboratorio/comparador/", f"{SITIO}/en/lab/compare/",
+                  f"{SITIO}/laboratorio/robustez/", f"{SITIO}/br/laboratorio/robustez/", f"{SITIO}/en/lab/robustness/",
+                  f"{SITIO}/smart/privacidad/", f"{SITIO}/br/smart/privacidade/", f"{SITIO}/en/smart/privacy/",
                   f"{SITIO}/automatizacion/", f"{SITIO}/br/automacao/", f"{SITIO}/en/automation/", f"{SITIO}/postcuantico/", f"{SITIO}/br/pos-quantico/", f"{SITIO}/en/post-quantum/"]
+    # Red de seguridad: toda página publicada (en git) e indexable entra al sitemap aunque falte en la lista de
+    # arriba (así pasó con el lab de robustez). Los borradores no están en git y además se excluyen por slug.
+    ya = set(principales + urls)
+    principales += [u for u in paginas_indexables() if u not in ya]
     mapa = "".join(f"<url><loc>{u}</loc><lastmod>{hoy}</lastmod></url>" for u in principales + urls)
     escribir(RAIZ / "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{mapa}</urlset>\n')
     # No autorizamos ENTRENAR modelos de IA con el sitio (decisión del 06/12/2026); buscadores y asistentes que
