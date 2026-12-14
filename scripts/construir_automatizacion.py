@@ -88,7 +88,7 @@ T = {
                "Lo dejamos funcionando, medido y documentado."],
         precio="Presupuesto sin costo. El precio depende de cuántos pasos y servicios conecta el circuito.",
         cta="Contanos qué querés automatizar", form="O escribinos por el formulario:",
-        titulo="Automatización y datos · WIQON",
+        titulo="Automatización y datos",
         desc="Circuitos que trabajan solos y esperan tu aprobación cuando importa: WhatsApp, alertas, redes y datos. Con cifras reales de los que usamos todos los días."),
     "pt": dict(
         h1="Automação e dados",
@@ -136,7 +136,7 @@ T = {
                "Deixamos funcionando, medido e documentado."],
         precio="Orçamento sem custo. O preço depende de quantos passos e serviços o circuito conecta.",
         cta="Conte o que você quer automatizar", form="Ou escreva pelo formulário:",
-        titulo="Automação e dados · WIQON",
+        titulo="Automação e dados",
         desc="Circuitos que trabalham sozinhos e esperam sua aprovação quando importa: WhatsApp, alertas, redes e dados. Com números reais dos que usamos todos os dias."),
     "en": dict(
         h1="Automation and data",
@@ -184,7 +184,7 @@ T = {
                "We leave it running, measured and documented."],
         precio="Free quote. The price depends on how many steps and services the workflow connects.",
         cta="Tell us what you want to automate", form="Or write to us through the form:",
-        titulo="Automation and data · WIQON",
+        titulo="Automation and data",
         desc="Workflows that run on their own and wait for your approval when it matters: WhatsApp, alerts, social media and data. With real numbers from the ones we use every day."),
 }
 

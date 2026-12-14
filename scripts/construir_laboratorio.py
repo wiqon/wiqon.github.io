@@ -116,7 +116,7 @@ def grid(lang):
     L = lang
     T = {
         "es": dict(
-            titulo="¿Los grid bots funcionan? Probamos 64 configuraciones con datos reales | WIQON",
+            titulo="¿Funcionan los grid bots? 64 configuraciones probadas",
             desc="Grid bot de spot en BTC/USDT con velas de 5 minutos de 2018 a 2026: ninguna de 64 configuraciones superó a comprar y mantener, y la «ganancia del grid» del panel no es el resultado de la cuenta.",
             miga="Grid bots", h1="¿Los grid bots funcionan? Probamos 64 configuraciones con datos reales",
             lead="Un grid bot compra cada vez que el precio baja un escalón y vende cuando sube al siguiente. Lo ofrecen Binance, Pionex, Bitsgap y Cryptohopper, y su panel casi siempre muestra ganancias. Lo probamos con datos reales de BTC/USDT, de 2018 a 2026, con las comisiones de Binance.",
@@ -146,7 +146,7 @@ def grid(lang):
                  ("¿Cuál fue la mejor configuración?", "Rango de ±30 %, 10 niveles y reinicio semanal: +12,4 % por año con una caída máxima de −48 %. Aun así quedó por debajo de comprar y mantener (+23,3 %)."),
                  ("¿Esto vale para Pionex, Bitsgap o Binance?", "La lógica es la misma en todas: probamos el grid geométrico de spot que usan. Cada plataforma tiene detalles propios (comisiones, reinicios automáticos); si querés medir el tuyo, lo auditamos con tus datos.")]),
         "pt-BR": dict(
-            titulo="Robôs de grid funcionam? Testamos 64 configurações com dados reais | WIQON",
+            titulo="Robôs de grid funcionam? 64 configurações testadas",
             desc="Robô de grid em spot no BTC/USDT com candles de 5 minutos de 2018 a 2026: nenhuma de 64 configurações superou comprar e segurar, e o «lucro do grid» do painel não é o resultado da conta.",
             miga="Robôs de grid", h1="Robôs de grid funcionam? Testamos 64 configurações com dados reais",
             lead="Um robô de grid compra toda vez que o preço cai um degrau e vende quando sobe para o seguinte. Binance, Pionex, Bitsgap e Cryptohopper oferecem, e o painel quase sempre mostra lucro. Testamos com dados reais de BTC/USDT, de 2018 a 2026, com as taxas da Binance.",
@@ -218,7 +218,7 @@ def dca(lang):
     imin = min(range(len(DS["fechas"])), key=lambda i: DS["cuenta"][i] / DS["panel"][i])
     T = {
         "es": dict(
-            titulo="DCA bot: ¿conviene? Probamos 36 configuraciones con datos reales | WIQON",
+            titulo="DCA bot: ¿conviene? 36 configuraciones con datos reales",
             desc="DCA bot con órdenes de seguridad (como 3Commas, Cryptohopper o Pionex) en BTC/USDT de 2018 a 2026: mediana de +19 % por año contra +23 % de mantener, caídas de −80 % y un panel que nunca muestra pérdida.",
             miga="DCA bot", h1="DCA bot: ¿conviene? Probamos 36 configuraciones con datos reales",
             lead="Un DCA bot compra una vez, y si el precio baja compra más con «órdenes de seguridad» para bajar el precio promedio; cuando sube un poco sobre ese promedio, vende todo y vuelve a empezar. Lo ofrecen 3Commas, Cryptohopper, Pionex y Bitsgap. Lo probamos con datos reales de BTC/USDT, de 2018 a 2026.",
@@ -248,7 +248,7 @@ def dca(lang):
                  ("¿Cuál fue la mejor configuración?", "Toma de ganancia de 3 % con 8 órdenes de seguridad cada 2 % y escala 1,5: +29,8 % por año con una caída de −73,6 %. Solo 4 de las 36 superaron a mantener."),
                  ("¿Sirve para 3Commas, Cryptohopper o Pionex?", "Probamos la lógica que usan todos (orden base, órdenes de seguridad y toma de ganancia sobre el promedio). Si querés medir tu configuración exacta, la auditamos con tus datos.")]),
         "pt-BR": dict(
-            titulo="Robô DCA: vale a pena? Testamos 36 configurações com dados reais | WIQON",
+            titulo="Robô DCA vale a pena? 36 configurações com dados reais",
             desc="Robô DCA com ordens de segurança (como 3Commas, Cryptohopper ou Pionex) no BTC/USDT de 2018 a 2026: mediana de +19% ao ano contra +23% de segurar, quedas de −80% e um painel que nunca mostra prejuízo.",
             miga="Robô DCA", h1="Robô DCA: vale a pena? Testamos 36 configurações com dados reais",
             lead="Um robô DCA compra uma vez e, se o preço cai, compra mais com «ordens de segurança» para baixar o preço médio; quando sobe um pouco acima desse médio, vende tudo e recomeça. 3Commas, Cryptohopper, Pionex e Bitsgap oferecem. Testamos com dados reais de BTC/USDT, de 2018 a 2026.",
@@ -278,7 +278,7 @@ def dca(lang):
                  ("Qual foi a melhor configuração?", "Take profit de 3% com 8 ordens de segurança a cada 2% e escala 1,5: +29,8% ao ano com queda de −73,6%. Só 4 das 36 superaram segurar."),
                  ("Serve para 3Commas, Cryptohopper ou Pionex?", "Testamos a lógica que todos usam (ordem base, ordens de segurança e take profit sobre o médio). Se quiser medir a sua configuração exata, auditamos com os seus dados.")]),
         "en": dict(
-            titulo="DCA bots: are they worth it? We tested 36 settings on real data | WIQON",
+            titulo="Are DCA bots worth it? 36 settings tested on real data",
             desc="DCA bot with safety orders (like 3Commas, Cryptohopper or Pionex) on BTC/USDT from 2018 to 2026: median +19% a year versus +23% for holding, −80% drawdowns and a dashboard that never shows a loss.",
             miga="DCA bot", h1="DCA bots: are they worth it? We tested 36 settings on real data",
             lead="A DCA bot buys once, and if the price drops it buys more with «safety orders» to lower its average price; when the price rises a little above that average, it sells everything and starts over. 3Commas, Cryptohopper, Pionex and Bitsgap offer them. We tested it on real BTC/USDT data, from 2018 to 2026.",
@@ -319,7 +319,7 @@ def dca(lang):
 def indice(lang):
     secc = lambda s: f"{LAB}#{s}"
     E = {
-        "es": dict(titulo="Laboratorio WIQON: estrategias y bots de trading probados con datos reales", desc="Probamos estrategias, grid bots, DCA bots y arbitraje con datos y costos reales. Publicamos todo, también lo que no funciona, con el código abierto.",
+        "es": dict(titulo="Laboratorio WIQON: bots de trading probados con datos reales", desc="Probamos estrategias, grid bots, DCA bots y arbitraje con datos y costos reales. Publicamos todo, también lo que no funciona, con el código abierto.",
                    h1="Lo que probamos con datos reales", lead="Cada idea pasa por el mismo proceso: reglas exactas, años de datos y los costos reales de un exchange o un broker. Publicamos todo, también lo que no funciona, con el código abierto para que cualquiera lo repita.",
                    items=[("grid", "Grid bots de spot", "0 de 64 configuraciones superaron a comprar y mantener; el panel mostraba +237 % con la cuenta en −56 %."),
                           ("dca", "DCA bots con órdenes de seguridad", "Mediana de +19 % por año contra +23 % de mantener, con caídas de −80 % y ciclos atrapados hasta 2,8 años."),
@@ -328,7 +328,7 @@ def indice(lang):
                           (secc("2-el-sesgo-de-supervivencia-infla-todo"), "Rotación de altcoins", "33,7 % por año con las monedas de hoy, 1,0 % con las de 2021: el sesgo de supervivencia infla todo."),
                           (secc("4-arbitraje-medido-no-supuesto"), "Arbitraje entre exchanges", "Las diferencias grandes eran monedas distintas con el mismo nombre o retiros suspendidos."),
                           (secc("5-arbitraje-de-funding-cash-and-carry"), "Cobrar la tasa de financiación", "7 a 10 % por año en el histórico, casi todo de 2021; 2 a 3 % en 2025 y 2026.")]),
-        "pt-BR": dict(titulo="Laboratório WIQON: estratégias e robôs de trading testados com dados reais", desc="Testamos estratégias, robôs de grid, robôs DCA e arbitragem com dados e custos reais. Publicamos tudo, também o que não funciona, com código aberto.",
+        "pt-BR": dict(titulo="Laboratório WIQON: robôs de trading testados com dados reais", desc="Testamos estratégias, robôs de grid, robôs DCA e arbitragem com dados e custos reais. Publicamos tudo, também o que não funciona, com código aberto.",
                       h1="O que testamos com dados reais", lead="Cada ideia passa pelo mesmo processo: regras exatas, anos de dados e os custos reais de uma exchange ou corretora. Publicamos tudo, também o que não funciona, com código aberto para qualquer um repetir.",
                       items=[("grid", "Robôs de grid em spot", "0 de 64 configurações superaram comprar e segurar; o painel mostrava +237% com a conta em −56%."),
                              ("dca", "Robôs DCA com ordens de segurança", "Mediana de +19% ao ano contra +23% de segurar, com quedas de −80% e ciclos presos por até 2,8 anos."),
@@ -546,7 +546,7 @@ def comparador(lang):
     de = {"es": "de", "pt-BR": "de", "en": "of"}[lang]
     E = {
         "es": dict(
-            titulo="Grid, DCA bot, tendencia o mantener BTC: comparación en igualdad | WIQON Lab",
+            titulo="Grid, DCA, tendencia o mantener BTC: comparación justa",
             desc=f"Cuatro estrategias sobre BTC con la misma ventana (2018-2026), la misma comisión y la misma definición de cada métrica. El filtro de tendencia rindió {P(t['cagr_pct'])} por año con una caída de {P(t['max_drawdown_pct'])}.",
             miga="Comparador", h1="Cuatro estrategias, las mismas reglas de juego",
             lead="Comprar y mantener, el filtro de tendencia, un grid bot y un DCA bot sobre el mismo BTC, en los mismos casi nueve años y con la misma comisión. Cada número se calcula con la misma fórmula y se puede reproducir con el código abierto.",
@@ -582,7 +582,7 @@ def comparador(lang):
                   "Sí. El código, la ficha de cada experimento y la huella de los datos están en GitHub: python -m lab.comparador genera estas tablas y verifica los números publicados.")],
             publicado=f"Publicado el {fecha_larga(FECHA_COMP, 'es')}"),
         "pt-BR": dict(
-            titulo="Grid, robô DCA, tendência ou segurar BTC: comparação em igualdade | WIQON Lab",
+            titulo="Grid, DCA, tendência ou segurar BTC: comparação justa",
             desc=f"Quatro estratégias em BTC com a mesma janela (2018-2026), a mesma comissão e a mesma definição de cada métrica. O filtro de tendência rendeu {P(t['cagr_pct'])} ao ano com queda de {P(t['max_drawdown_pct'])}.",
             miga="Comparador", h1="Quatro estratégias, as mesmas regras do jogo",
             lead="Comprar e segurar, o filtro de tendência, um robô de grid e um robô DCA sobre o mesmo BTC, nos mesmos quase nove anos e com a mesma comissão. Cada número é calculado com a mesma fórmula e pode ser reproduzido com o código aberto.",
@@ -618,7 +618,7 @@ def comparador(lang):
                   "Sim. O código, a ficha de cada experimento e a impressão digital dos dados estão no GitHub: python -m lab.comparador gera estas tabelas e verifica os números publicados.")],
             publicado=f"Publicado em {fecha_larga(FECHA_COMP, 'pt-BR')}"),
         "en": dict(
-            titulo="Grid, DCA bot, trend filter or holding BTC: a like-for-like comparison | WIQON Lab",
+            titulo="Grid, DCA, trend filter or holding BTC: a fair comparison",
             desc=f"Four BTC strategies on the same window (2018-2026), the same fee and the same definition of every metric. The trend filter returned {P(t['cagr_pct'])} a year with a {P(t['max_drawdown_pct'])} drawdown.",
             miga="Comparison", h1="Four strategies, the same rules of the game",
             lead="Buy and hold, the trend filter, a grid bot and a DCA bot on the same BTC, over the same almost nine years and with the same fee. Every number uses the same formula and can be reproduced with the open-source code.",

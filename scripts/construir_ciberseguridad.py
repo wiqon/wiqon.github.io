@@ -161,9 +161,9 @@ PT = f"""<h1>WIQON Cibersegurança</h1>
 """
 
 PAGINAS = [
-    ("ciberseguridad", "es", "WIQON Ciberseguridad",
+    ("ciberseguridad", "es", "Ciberseguridad para pymes",
      "Revisión de seguridad para sitios web y plataformas de comercios y pymes: revisión externa, auditoría con autorización y vigilancia mensual.", ES),
-    ("br/ciberseguranca", "pt", "WIQON Cibersegurança",
+    ("br/ciberseguranca", "pt", "Cibersegurança para pequenas empresas",
      "Revisão de segurança para sites e plataformas de lojas e pequenas empresas: revisão externa, auditoria autorizada e monitoramento mensal.", PT),
 ]
 

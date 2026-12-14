@@ -134,7 +134,7 @@ Si aparece «Windows protegió su PC», tocá <b>Más información</b> y luego <
 </script>
 """
 
-PAGINAS = [("vigilancia/instalar", "es", "Activar Vigilancia WIQON",
+PAGINAS = [("vigilancia/instalar", "es", "Activar la Vigilancia",
             "Instalación de la Vigilancia WIQON en las computadoras de tu empresa.", ES)]
 
 if __name__ == "__main__":
@@ -143,7 +143,9 @@ if __name__ == "__main__":
         destino = RAIZ / ruta / "index.html"
         destino.parent.mkdir(parents=True, exist_ok=True)
         html = BASE.format(lang="es", titulo=titulo, desc=desc, ruta=ruta + "/", r=r, inicio=r,
-                           volver="Volver a WIQON", cuerpo=cuerpo, pie=pie(lang))
+                           volver="Volver a WIQON", cuerpo=cuerpo,
+                           # pie() asume páginas a un nivel ("../terminos/"); esta está a dos
+                           pie=pie(lang).replace('href="../', f'href="{r}'))
         html = html.replace('<meta name="robots" content="index,follow">', '<meta name="robots" content="noindex,nofollow">')
         destino.write_text(html, encoding="utf-8")
         print("ok", destino.relative_to(RAIZ))

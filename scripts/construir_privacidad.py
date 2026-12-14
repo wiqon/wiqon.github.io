@@ -13,7 +13,9 @@ BASE = """<!doctype html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{titulo} — WIQON</title>
+<meta name="description" content="{desc}">
 <meta name="robots" content="index,follow">
+<link rel="canonical" href="https://wiqonlab.com/{ruta}">
 <link rel="icon" href="{r}assets/favicon.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{r}assets/v4.css">
@@ -149,5 +151,8 @@ def escribir(destino, **k):
     print("OK", destino.relative_to(RAIZ))
 
 
-escribir(RAIZ / "privacidad" / "index.html", lang="es", titulo="Política de privacidad", r="../", inicio="../", volver="Volver a WIQON", cuerpo=ES.format(fecha=FECHA_ES))
-escribir(RAIZ / "br" / "privacidade" / "index.html", lang="pt-BR", titulo="Política de privacidade", r="../../", inicio="../", volver="Voltar para a WIQON", cuerpo=PT.format(fecha=FECHA_PT))
+DESC_ES = "Cómo trata WIQON tus datos: qué guardamos, para qué los usamos, quién los procesa, cuánto tiempo y cuáles son tus derechos."
+DESC_PT = "Como a WIQON trata seus dados: o que guardamos, para que usamos, quem os trata, por quanto tempo e quais são os seus direitos (LGPD)."
+
+escribir(RAIZ / "privacidad" / "index.html", lang="es", titulo="Política de privacidad", desc=DESC_ES, ruta="privacidad/", r="../", inicio="../", volver="Volver a WIQON", cuerpo=ES.format(fecha=FECHA_ES))
+escribir(RAIZ / "br" / "privacidade" / "index.html", lang="pt-BR", titulo="Política de privacidade", desc=DESC_PT, ruta="br/privacidade/", r="../../", inicio="../", volver="Voltar para a WIQON", cuerpo=PT.format(fecha=FECHA_PT))

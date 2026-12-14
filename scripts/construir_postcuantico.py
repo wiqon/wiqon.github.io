@@ -19,7 +19,7 @@ FUENTES = [("NIST · FIPS 203 (ML-KEM)", "https://csrc.nist.gov/pubs/fips/203/fi
 
 T = {
     "es": dict(
-        titulo="Cifrado postcuántico · WIQON",
+        titulo="Cifrado postcuántico",
         desc="Lo que cifrás hoy puede guardarse y abrirse dentro de unos años. Activamos el cifrado híbrido del estándar NIST (ML-KEM) en tu sitio y tus servidores: US$ 190 por servidor o sitio.",
         h1="Cifrado postcuántico",
         intro="Hoy tu sitio, tu correo y tus accesos remotos viajan cifrados. Nadie puede leerlos… todavía. El riesgo nuevo es que alguien <strong>los grabe ahora</strong> y los abra dentro de unos años, cuando existan computadoras cuánticas capaces de romper el cifrado de siempre. Se llama <strong>«cosechar ahora, descifrar después»</strong>.",
@@ -52,7 +52,7 @@ T = {
         wa="Hola WIQON, me interesa la puesta a punto postcuántica.",
         form_t=dict(mensaje="Qué sitios o servidores querés preparar")),
     "pt": dict(
-        titulo="Criptografia pós-quântica · WIQON",
+        titulo="Criptografia pós-quântica",
         desc="O que você cifra hoje pode ser guardado e aberto daqui a alguns anos. Ativamos a criptografia híbrida do padrão NIST (ML-KEM) no seu site e servidores: US$ 190 por servidor ou site.",
         h1="Criptografia pós-quântica",
         intro="Hoje o seu site, o seu e-mail e os seus acessos remotos viajam cifrados. Ninguém consegue ler… ainda. O risco novo é alguém <strong>gravar agora</strong> e abrir daqui a alguns anos, quando existirem computadores quânticos capazes de quebrar a criptografia de sempre. Isso se chama <strong>«colher agora, decifrar depois»</strong>.",
@@ -85,7 +85,7 @@ T = {
         wa="Olá WIQON, tenho interesse no ajuste pós-quântico.",
         form_t=dict(mensaje="Quais sites ou servidores você quer preparar")),
     "en": dict(
-        titulo="Post-quantum encryption · WIQON",
+        titulo="Post-quantum encryption",
         desc="What you encrypt today can be stored and opened in a few years. We enable NIST-standard hybrid encryption (ML-KEM) on your website and servers: US$ 190 per server or site.",
         h1="Post-quantum encryption",
         intro="Today your website, email and remote access travel encrypted. Nobody can read them… yet. The new risk is that someone <strong>records them now</strong> and opens them in a few years, once quantum computers can break today's encryption. It's called <strong>«harvest now, decrypt later»</strong>.",

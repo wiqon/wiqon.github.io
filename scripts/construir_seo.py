@@ -423,6 +423,26 @@ PAGINA = """<!doctype html>
 """
 
 
+# El H1 de la página no cambia; el <title> (lo que muestra Google) se acorta para que no lo corte (~60 caracteres).
+TITULOS_CORTOS = {
+    "Dólar oficial en Argentina hoy: tipo de cambio de referencia del BCRA": "Dólar oficial en Argentina hoy: referencia del BCRA",
+    "Dólar hoy en Brasil: cotización PTAX del Banco Central do Brasil": "Dólar hoy en Brasil: cotización PTAX del Banco Central",
+    "Real hoy en Paraguay: cotización del real brasileño en guaraníes": "Real hoy en Paraguay: cotización en guaraníes | WIQON",
+    "Resoluciones BCB 519, 520 y 521: las nuevas reglas de cripto en Brasil": "BCB 519, 520 y 521: las nuevas reglas cripto de Brasil",
+    "RG DNIT N.º 47/2026: qué hay que declarar de criptoactivos en Paraguay": "RG DNIT 47/2026: qué declarar de criptoactivos en Paraguay",
+    "Dólar oficial na Argentina hoje: câmbio de referência do BCRA": "Dólar oficial na Argentina hoje: referência do BCRA",
+    "Resoluções BCB 519, 520 e 521: as novas regras de cripto no Brasil": "BCB 519, 520 e 521: as novas regras cripto do Brasil",
+    "RG DNIT nº 47/2026: o que declarar de criptoativos no Paraguai": "RG DNIT 47/2026: o que declarar de criptoativos no Paraguai",
+}
+
+
+def titulo_de(h1):
+    if h1 in TITULOS_CORTOS:
+        return TITULOS_CORTOS[h1]
+    t = f"{h1} | WIQON"
+    return t if len(t) <= 60 else h1
+
+
 def faq_bloques(items):
     jl = {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in items]}
@@ -465,7 +485,7 @@ def main():
                       + c["fuente"] + '");const v=f&&f.valores.find(x=>x.moneda==="' + c["moneda"] + '");if(!v)return;'
                       'document.getElementById("valor").textContent="' + c["pre"] + '"+v.valor.toLocaleString("' + ("pt-BR" if idioma == "pt" else "es-PY") + '",{minimumFractionDigits:' + str(c["dec"]) + ',maximumFractionDigits:' + str(c["dec"]) + '});'
                       'const[a,m,dd]=f.fecha.split("-");document.getElementById("fecha").textContent=dd+"/"+m+"/"+a;}).catch(()=>{});</script>')
-            pag = PAGINA.format(lang=t["lang"], titulo=f'{x["h1"]} | WIQON', desc=html.escape(f'{x["h1"]}. {x["que"][0].upper() + x["que"][1:]}.'), url=url, url_otro=url_otro,
+            pag = PAGINA.format(lang=t["lang"], titulo=titulo_de(x["h1"]), desc=html.escape(f'{x["h1"]}. {x["que"][0].upper() + x["que"][1:]}.'), url=url, url_otro=url_otro,
                                 hl=t["hreflang"], hl_otro=t["otro"], sitio=SITIO, r=r, r_home=r_home, volver=t["volver"], crear=t["crear"], inicio=t["inicio"],
                                 seccion=x["corto"], h1=x["h1"], cuerpo=cuerpo, cuenta_txt=t["cuenta_txt"], lab=t["lab"], faq_t=t["faq"], faq_html=fh, faq_json=fj,
                                 fuentes_t=t["fuentes"], fuentes_html=f'<li><a href="{(f or {}).get("url", "#")}" target="_blank" rel="noopener">{inst}</a></li>',
@@ -477,7 +497,7 @@ def main():
             url = f"{SITIO}/{t['base']}normas/{n['slug']}/"
             url_otro = f"{SITIO}/{T['pt' if idioma == 'es' else 'es']['base']}normas/{n['slug']}/"
             fj, fh = faq_bloques(x["faq"])
-            pag = PAGINA.format(lang=t["lang"], titulo=f'{x["h1"]} | WIQON', desc=html.escape(x["desc"]), url=url, url_otro=url_otro, hl=t["hreflang"], hl_otro=t["otro"],
+            pag = PAGINA.format(lang=t["lang"], titulo=titulo_de(x["h1"]), desc=html.escape(x["desc"]), url=url, url_otro=url_otro, hl=t["hreflang"], hl_otro=t["otro"],
                                 sitio=SITIO, r=r, r_home=r_home, volver=t["volver"], crear=t["crear"], inicio=t["inicio"], seccion=x["h1"].split(":")[0], h1=x["h1"],
                                 cuerpo=x["cuerpo"] + f'<p class="nota">{t["nota_norma"]}</p>', cuenta_txt=t["cuenta_txt"], lab=t["lab"], faq_t=t["faq"], faq_html=fh, faq_json=fj,
                                 fuentes_t=t["fuentes"], fuentes_html="".join(f'<li><a href="{u}" target="_blank" rel="noopener">{html.escape(nm)}</a></li>' for nm, u in x["fuentes"]),
