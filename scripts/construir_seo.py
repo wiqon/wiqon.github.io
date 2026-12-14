@@ -546,7 +546,9 @@ def main():
     escribir(RAIZ / "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{mapa}</urlset>\n')
     # No autorizamos ENTRENAR modelos de IA con el sitio (decisión del 06/12/2026); buscadores y asistentes que
     # responden consultas siguen pudiendo entrar. Mismo contenido que robots.txt publicado.
-    bots_ia = ["GPTBot", "ClaudeBot", "anthropic-ai", "Google-Extended", "Applebot-Extended", "CCBot", "Bytespider",
+    # Google-Extended se permite desde el 13/12/2026: también controla el anclaje (grounding) de Gemini, y
+    # bloquearlo dejaba a WIQON fuera de sus respuestas.
+    bots_ia = ["GPTBot", "ClaudeBot", "anthropic-ai", "Applebot-Extended", "CCBot", "Bytespider",
                "meta-externalagent", "FacebookBot", "cohere-ai", "cohere-training-data-crawler", "Diffbot", "omgili",
                "ImagesiftBot", "PanguBot", "Timpibot", "AI2Bot", "img2dataset"]
     escribir(RAIZ / "robots.txt", "# WIQON: no autorizamos usar este sitio para ENTRENAR modelos de IA.\n"
