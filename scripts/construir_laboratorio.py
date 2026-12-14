@@ -39,17 +39,17 @@ COMUN = {
                rel="Seguí leyendo", faq="Preguntas frecuentes", corta="Respuesta corta", anio="Año", aviso="Simulación con datos pasados: no garantiza resultados futuros. Contenido educativo; no es asesoría financiera.",
                l_terminos="Términos y condiciones", l_devoluciones="Entregas y devoluciones", l_contacto="Contacto", l_privacidad="Privacidad",
                cta_t="¿Usás uno de estos bots?", cta_p="Lo auditamos con tus propios datos: el resultado de tu cuenta, no el del panel. El diagnóstico es gratis.", cta_b="Auditar mi bot", cta_l="Leer el libro «¿Ventaja o suerte?»",
-               publicado="Publicado el 18 de octubre de 2026 · Actualizado el 13 de noviembre de 2026", autor="Por Avelino González, WIQON Lab"),
+               publicado="Publicado el 18 de octubre de 2026 · Actualizado el 13 de noviembre de 2026", autor="Por Avelino González, WIQON Lab", como='<a class="enl" href="../metodologia/">Cómo probamos</a>'),
     "pt-BR": dict(inicio="Início", lab="Laboratório", tema="Mudar tema", leer="Ver o experimento", codigo="Código e dados no GitHub", fuentes="Fontes e método",
                   rel="Continue lendo", faq="Perguntas frequentes", corta="Resposta curta", anio="Ano", aviso="Simulação com dados passados: não garante resultados futuros. Conteúdo educativo; não é recomendação de investimento.",
                   l_terminos="Termos e condições", l_devoluciones="Entregas e devoluções", l_contacto="Contato", l_privacidad="Privacidade",
                   cta_t="Você usa um desses robôs?", cta_p="Auditamos com os seus próprios dados: o resultado da sua conta, não o do painel. O diagnóstico é grátis.", cta_b="Auditar meu robô", cta_l="Ler o livro «Vantagem ou sorte?»",
-                  publicado="Publicado em 18 de outubro de 2026 · Atualizado em 13 de novembro de 2026", autor="Por Avelino González, WIQON Lab"),
+                  publicado="Publicado em 18 de outubro de 2026 · Atualizado em 13 de novembro de 2026", autor="Por Avelino González, WIQON Lab", como='<a class="enl" href="../metodologia/">Como testamos</a>'),
     "en": dict(inicio="Home", lab="Lab", tema="Toggle theme", leer="See the experiment", codigo="Code and data on GitHub", fuentes="Sources and method",
                rel="Keep reading", faq="Frequently asked questions", corta="Short answer", anio="Year", aviso="Simulation on past data: no guarantee of future results. Educational content; not financial advice.",
                l_terminos="Terms and conditions", l_devoluciones="Delivery and refunds", l_contacto="Contact", l_privacidad="Privacy",
                cta_t="Do you use one of these bots?", cta_p="We audit it with your own data: your account's result, not the dashboard's. The diagnosis is free.", cta_b="Audit my bot", cta_l="Read the book «Edge or Luck?»",
-               publicado="Published October 18, 2026 · Updated November 13, 2026", autor="By Avelino González, WIQON Lab"),
+               publicado="Published October 18, 2026 · Updated November 13, 2026", autor="By Avelino González, WIQON Lab", como='<a class="enl" href="../methodology/">How we test</a>'),
 }
 
 
@@ -784,7 +784,7 @@ def pagina(lang, clave, contenido):
         rel1, rel2 = {"grid": ("dca", "comp"), "dca": ("grid", "comp"), "comp": ("grid", "dca")}[clave]
         nombre_aud = {"es": "Auditoría de bots", "pt-BR": "Auditoria de robôs", "en": "Bot audit"}[lang]
         cuerpo = f'''<article>
-<section class="lb-hero"><h1>{t["h1"]}</h1><p class="lead">{t["lead"]}</p><p class="meta">{C["autor"]} · {t.get("publicado", C["publicado"])}</p></section>
+<section class="lb-hero"><h1>{t["h1"]}</h1><p class="lead">{t["lead"]}</p><p class="meta">{C["autor"]} · {C["como"]} · {t.get("publicado", C["publicado"])}</p></section>
 <div class="corta"><b>{C["corta"]}</b><p>{t["corta"]}</p></div>
 {t["grafico"]}<p class="g-nota">{t["g_nota"]}</p>
 <ul class="cifras">{"".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in t["cifras"])}</ul>

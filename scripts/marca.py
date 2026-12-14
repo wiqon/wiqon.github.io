@@ -16,9 +16,9 @@ PERFILES = [
     "https://www.instagram.com/wiqonbr/", "https://www.tiktok.com/@wiqonbr", "https://www.youtube.com/@wiqonbr", "https://x.com/wiqonbr",
 ]
 DESC = {
-    "es": "Laboratorio de trading de Paraguay y Brasil: probamos estrategias y bots con datos y costos reales, publicamos los resultados y construimos herramientas con lo que sobrevive.",
-    "pt-BR": "Laboratório de trading do Paraguai e do Brasil: testamos estratégias e robôs com dados e custos reais, publicamos os resultados e construímos ferramentas com o que sobrevive.",
-    "en": "Trading research lab from Paraguay and Brazil: we test strategies and bots with real data and real costs, publish the results and build tools from what survives.",
+    "es": "WIQON es un laboratorio de Paraguay y Brasil con dos líneas: trading medido (probamos estrategias y bots con datos y costos reales y publicamos los resultados) y ciberseguridad para pymes (revisión externa, auditoría con autorización y vigilancia mensual).",
+    "pt-BR": "A WIQON é um laboratório do Paraguai e do Brasil com duas linhas: trading medido (testamos estratégias e robôs com dados e custos reais e publicamos os resultados) e cibersegurança para pequenas empresas (revisão externa, auditoria autorizada e monitoramento mensal).",
+    "en": "WIQON is a lab from Paraguay and Brazil with two lines of work: measured trading research (we test strategies and bots with real data and real costs and publish the results) and cybersecurity for small businesses (external review, authorized audit and monthly monitoring).",
 }
 
 

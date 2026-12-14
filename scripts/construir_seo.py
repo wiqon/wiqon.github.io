@@ -535,6 +535,7 @@ def main():
                   f"{SITIO}/br/laboratorio/robo-dca/", f"{SITIO}/en/lab/", f"{SITIO}/en/lab/grid-bots/", f"{SITIO}/en/lab/dca-bot/",
                   f"{SITIO}/laboratorio/comparador/", f"{SITIO}/br/laboratorio/comparador/", f"{SITIO}/en/lab/compare/",
                   f"{SITIO}/laboratorio/robustez/", f"{SITIO}/br/laboratorio/robustez/", f"{SITIO}/en/lab/robustness/",
+                  f"{SITIO}/laboratorio/metodologia/", f"{SITIO}/br/laboratorio/metodologia/", f"{SITIO}/en/lab/methodology/",
                   f"{SITIO}/smart/privacidad/", f"{SITIO}/br/smart/privacidade/", f"{SITIO}/en/smart/privacy/",
                   f"{SITIO}/automatizacion/", f"{SITIO}/br/automacao/", f"{SITIO}/en/automation/", f"{SITIO}/postcuantico/", f"{SITIO}/br/pos-quantico/", f"{SITIO}/en/post-quantum/"]
     # Red de seguridad: toda página publicada (en git) e indexable entra al sitemap aunque falte en la lista de

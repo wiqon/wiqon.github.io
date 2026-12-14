@@ -1,0 +1,50 @@
+# WIQON
+
+> WIQON es un laboratorio independiente de Paraguay (con versión para Brasil) que hace dos cosas: prueba estrategias y bots de trading con datos y costos reales, y publica los resultados aunque salgan mal; y ofrece ciberseguridad para pymes y comercios (revisiones, auditorías con autorización y vigilancia mensual).
+
+No vendemos señales ni administramos dinero de terceros. Los experimentos usan velas de 5 minutos del archivo público de Binance (BTC/USDT, 2018–2026), comisión de 0,1 % por orden, y comparan siempre contra comprar y mantener. El código y los datos de los experimentos están en https://github.com/wiqon/wiqon-lab .
+Contacto: contacto@wiqonlab.com · Idiomas: español, portugués, inglés · Última generación de este archivo: 2026-12-14.
+
+## Laboratorio: resultados con datos reales
+
+- [Cómo probamos estrategias de trading: el método de WIQON](https://wiqonlab.com/laboratorio/metodologia/): Cada estrategia se prueba con velas de 5 minutos del archivo público de Binance (BTC/USDT, 2018–2026), con una comisión de 0,1 % por orden, y se compara siempre contra comprar y mantener en la misma ventana. Si le gana, la sometemos a pruebas de robustez y contra el azar; si las pasa, va a demo y después a dinero real. El código y los datos están en GitHub.
+- [¿La ventaja del filtro de tendencia es real?](https://wiqonlab.com/laboratorio/robustez/): La ventaja aguanta: sobrevive a elegir el parámetro año a año sin ver el futuro, a 5.000 historias simuladas, a 36 escenarios de comisión y demora, y a 200 sorteos al azar (solo el 2,0 % los superó). El bot real replicó el backtest casi al centavo. Con dos límites honestos: en el tramo más reciente el margen sobre el azar deja de ser concluyente, y son pocas operaciones para cantar victoria.
+- [Grid, DCA, tendencia o mantener BTC: comparación justa](https://wiqonlab.com/laboratorio/comparador/): En el período completo el filtro de tendencia rindió 42,7 % por año con una caída máxima de −38,5 %; mantener BTC, 23,3 % con −81,2 %. Lo que más pesa es la constancia: el filtro rindió 44,9 % en 2018-2022 y 39,7 % en 2023-2026, mientras mantener pasó de 4,3 % a 53,9 %. El grid típico nunca recuperó el capital inicial.
+- [¿Funcionan los grid bots? 64 configuraciones probadas](https://wiqonlab.com/laboratorio/grid-bots/): En nuestra prueba, no: ninguna de las 64 configuraciones le ganó a comprar y mantener BTC, y la mediana perdió 9 % por año. La «ganancia del grid» que muestran los paneles subió +237 % en la mediana mientras la cuenta real caía 56 %.
+- [DCA bot: ¿conviene? 36 configuraciones con datos reales](https://wiqonlab.com/laboratorio/dca-bot/): Ganó, pero no más que comprar y mantener: la mediana de 36 configuraciones hizo +19 % por año contra +23 %, con caídas del mismo tamaño (−80 %). Sin stop loss, en los bajistas se queda atrapado durante años, y el panel no lo muestra porque solo suma los ciclos cerrados.
+- [Vale de compra en blockchain respaldado en mercadería](https://wiqonlab.com/laboratorio/vale-agm/): Un vale de compra tokenizado es un prepago para gastar en mercadería: no sube de valor, no se recompra en efectivo y no tiene un mercado con precio. Por eso no es una inversión. Si un token te promete ganancias, es otra cosa: en Paraguay la Ley 7572 lo trata como un valor y necesita autorización.
+
+## Ciberseguridad para pymes
+
+- [Ciberseguridad para pymes](https://wiqonlab.com/ciberseguridad/): Revisión de seguridad para sitios web y plataformas de comercios y pymes: revisión externa, auditoría con autorización y vigilancia mensual.
+- [Escaneo gratuito de tu sitio](https://wiqonlab.com/escaneo/): Escaneo gratuito y pasivo de un sitio web: HTTPS, certificado, cabeceras, versiones, SPF, DMARC y listas de phishing.
+- [Cifrado postcuántico](https://wiqonlab.com/postcuantico/): Lo que cifrás hoy puede guardarse y abrirse dentro de unos años. Activamos el cifrado híbrido del estándar NIST (ML-KEM) en tu sitio y tus servidores: US$ 190 por servidor o sitio.
+- [Precios de todos los servicios](https://wiqonlab.com/precios.md): planes y precios en texto plano.
+
+## Productos y otros servicios
+
+- [Auditoría de bots de trading](https://wiqonlab.com/auditoria-bots/): Auditamos bots de Cryptohopper, Bitsgap, Pionex, grids de Binance y EAs de MetaTrader 5 con costos reales y pruebas fuera de muestra. Diagnóstico inicial gratis.
+- [WIQON Shield — EA de gestión de riesgo para MetaTrader 5](https://wiqonlab.com/shield/): WIQON Shield: EA para MetaTrader 5 que mantiene BTC en tendencia y sale cuando se rompe. Probado con costos reales de broker: caída máxima 39% vs 67% de mantener. Demo gratis, licencia anual desde USD 59.
+- [Automatización y datos](https://wiqonlab.com/automatizacion/): Circuitos que trabajan solos y esperan tu aprobación cuando importa: WhatsApp, alertas, redes y datos. Con cifras reales de los que usamos todos los días.
+- [¿Ventaja o suerte?](https://wiqonlab.com/libro/): Cómo evaluar una estrategia de trading antes de arriesgar tu dinero. Libro de WIQON Lab con datos reales: las 5 trampas de los backtests, 7 preguntas, 5 casos y un checklist.
+
+## Datos de mercado y normas (Paraguay, Brasil, Argentina)
+
+- [Dólar hoy en Paraguay: cotización oficial del BCP](https://wiqonlab.com/cambio/dolar-guarani/): Dólar hoy en Paraguay: cotización oficial del BCP. Cuántos guaraníes vale un dólar estadounidense según la cotización referencial del Banco Central del Paraguay (BCP).
+- [Real hoy en Paraguay: cotización en guaraníes](https://wiqonlab.com/cambio/real-guarani/): Real hoy en Paraguay: cotización del real brasileño en guaraníes. Cuántos guaraníes vale un real brasileño según la cotización referencial del Banco Central del Paraguay (BCP).
+- [Dólar hoy en Brasil: cotización PTAX del Banco Central](https://wiqonlab.com/cambio/dolar-real/): Dólar hoy en Brasil: cotización PTAX del Banco Central do Brasil. Cuántos reales vale un dólar según la PTAX, la tasa de referencia del Banco Central do Brasil (BCB).
+- [Dólar oficial en Argentina hoy: referencia del BCRA](https://wiqonlab.com/cambio/dolar-peso-argentino/): Dólar oficial en Argentina hoy: tipo de cambio de referencia del BCRA. Cuántos pesos argentinos vale un dólar según el tipo de cambio de referencia del Banco Central de la República Argentina (BCRA).
+- [RG DNIT 47/2026: qué declarar de criptoactivos en Paraguay](https://wiqonlab.com/normas/dnit-47-2026-criptoactivos/): Resumen de la Resolución General DNIT 47/2026: quiénes deben informar sus operaciones con criptoactivos, desde qué monto y cómo se presenta.
+- [BCB 519, 520 y 521: las nuevas reglas cripto de Brasil](https://wiqonlab.com/normas/bcb-519-520-521-activos-virtuales/): Qué cambian las Resoluciones BCB 519, 520 y 521 para las prestadoras de servicios de activos virtuales en Brasil, vigentes desde el 1 de octubre de 2026.
+
+## Otros idiomas
+
+- Português (Brasil): [inicio](https://wiqonlab.com/br/) · [laboratorio](https://wiqonlab.com/br/laboratorio/) · [ciberseguridad](https://wiqonlab.com/br/ciberseguranca/)
+- English: [inicio](https://wiqonlab.com/en/) · [laboratorio](https://wiqonlab.com/en/lab/)
+
+## Optional
+
+- [Contacto](https://wiqonlab.com/contacto/)
+- [Términos y condiciones](https://wiqonlab.com/terminos/)
+- [Privacidad](https://wiqonlab.com/privacidad/)
+- [Mapa del sitio](https://wiqonlab.com/sitemap.xml)

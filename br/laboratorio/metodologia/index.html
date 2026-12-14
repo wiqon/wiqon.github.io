@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- seguridad:inicio -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://data-api.binance.vision https://api.binance.com wss://data-stream.binance.vision https://ffswzcjcrxokoefhykvv.supabase.co wss://ffswzcjcrxokoefhykvv.supabase.co https://n8n.wiqonlab.com https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://*.tradingview.com https://*.tradingview-widget.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- seguridad:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Como testamos estratégias de trading: o método da WIQON</title>
+<meta name="description" content="O método do laboratório WIQON: dados públicos da Binance (2018–2026), taxa real, comparação com comprar e segurar, testes de robustez e contra o acaso, e dinheiro real. Código e dados abertos.">
+<link rel="canonical" href="https://wiqonlab.com/br/laboratorio/metodologia/"><link rel="alternate" hreflang="es" href="https://wiqonlab.com/laboratorio/metodologia/"><link rel="alternate" hreflang="pt-BR" href="https://wiqonlab.com/br/laboratorio/metodologia/"><link rel="alternate" hreflang="en" href="https://wiqonlab.com/en/lab/methodology/"><link rel="alternate" hreflang="x-default" href="https://wiqonlab.com/laboratorio/metodologia/">
+<meta property="og:type" content="article"><meta property="og:title" content="Como testamos estratégias de trading: o método da WIQON"><meta property="og:description" content="O método do laboratório WIQON: dados públicos da Binance (2018–2026), taxa real, comparação com comprar e segurar, testes de robustez e contra o acaso, e dinheiro real. Código e dados abertos."><meta property="og:url" content="https://wiqonlab.com/br/laboratorio/metodologia/"><meta property="og:image" content="https://wiqonlab.com/assets/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../../assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../../assets/v4.css">
+<script>try{var t=localStorage.getItem("wiqon-tema");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
+<style>
+.lb { max-width: 1080px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 48px); }
+.lb-barra { display: flex; align-items: center; gap: 16px; height: 72px; }
+.lb-barra .der { margin-left: auto; display: flex; gap: 10px; align-items: center; }
+.miga { font-size: 14px; color: var(--gris); margin-top: 18px; } .miga a { color: var(--gris); } .miga span { margin: 0 8px; }
+.lb-hero { padding: clamp(28px, 5vw, 64px) 0 28px; max-width: 860px; }
+.lb-hero h1 { font: 500 clamp(32px, 4.6vw, 58px)/1.06 var(--titulos); letter-spacing: -.035em; text-wrap: balance; }
+.lb-hero .lead { margin-top: 20px; color: var(--suave); font-size: clamp(17px, 1.4vw, 19px); max-width: 64ch; }
+.lb-hero .meta { margin-top: 14px; color: var(--gris); font-size: 14px; }
+.corta { margin: 8px 0 36px; border-left: 3px solid var(--cian); background: var(--sup); border-radius: 0 14px 14px 0; padding: 20px 24px; max-width: 860px; }
+.corta b { display: block; font: 500 15px var(--titulos); color: var(--cian); margin-bottom: 6px; } .corta p { font-size: 17px; }
+.cifras { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin: 32px 0 8px; }
+.cifras li { background: var(--sup); border: 1px solid var(--borde); border-radius: 14px; padding: 18px; }
+.cifras b { display: block; font: 500 clamp(24px, 2.6vw, 32px)/1.1 var(--titulos); letter-spacing: -.02em; color: var(--cian); }
+.cifras span { display: block; margin-top: 6px; color: var(--suave); font-size: 14px; }
+.lb-s { padding: 44px 0 8px; } .lb-s h2 { font: 500 clamp(24px, 2.8vw, 34px)/1.12 var(--titulos); letter-spacing: -.03em; margin-bottom: 18px; }
+.lb-s p, .lb-s li { color: var(--suave); font-size: 17px; max-width: 75ch; } .lb-s ol, .lb-s ul.pun { padding-left: 22px; display: grid; gap: 10px; }
+.tabla-env { overflow-x: auto; border: 1px solid var(--borde); border-radius: 14px; }
+.lt { width: 100%; border-collapse: collapse; font-size: 15px; } .lt th, .lt td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--borde); white-space: nowrap; }
+.lt th { color: var(--gris); font-weight: 500; font-size: 13px; } .lt tr:last-child td { border-bottom: 0; } .lt td:not(:first-child), .lt th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.lt td:first-child { white-space: normal; min-width: 180px; } .lt.num td:first-child { min-width: 0; }
+.nota-t { color: var(--gris); font-size: 14px; margin-top: 10px; }
+.faq details { border-bottom: 1px solid var(--borde); padding: 16px 0; } .faq summary { cursor: pointer; font-weight: 600; font-size: 17px; color: var(--texto); }
+.faq details p { margin-top: 8px; }
+.cta-l { margin: 48px 0 8px; background: var(--sup); border: 1px solid var(--cian); border-radius: 18px; padding: clamp(22px, 3vw, 34px); }
+.cta-l h2 { font: 500 clamp(22px, 2.6vw, 30px)/1.15 var(--titulos); letter-spacing: -.02em; } .cta-l p { color: var(--suave); margin-top: 8px; max-width: 64ch; }
+.cta-l .acc { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.rel { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.rel a { display: block; height: 100%; background: var(--sup); border: 1px solid var(--borde); border-radius: 14px; padding: 18px; color: var(--texto); text-decoration: none; font-weight: 600; }
+.rel a:hover { border-color: var(--cian); }
+.lb-pie { border-top: 1px solid var(--borde); margin-top: 56px; padding: 28px 0 48px; color: var(--gris); font-size: 14px; display: grid; gap: 8px; }
+.lb-pie a { color: var(--gris); margin-right: 14px; }
+.lb-s h3.sub { font: 500 19px/1.2 var(--titulos); letter-spacing: -.01em; margin: 30px 0 14px; color: var(--texto); }
+.lb-s .tabla-env + .tabla-env { margin-top: 18px; }
+.ficha-dl { display: grid; grid-template-columns: minmax(150px, 220px) 1fr; gap: 10px 22px; margin-top: 14px; background: var(--sup); border: 1px solid var(--borde); border-radius: 16px; padding: 22px 24px; }
+.ficha-dl dt { color: var(--texto); font-weight: 600; font-size: 15px; } .ficha-dl dd { color: var(--suave); font-size: 15px; margin: 0; }
+.ficha-dl ul { padding-left: 18px; display: grid; gap: 6px; } .ficha-dl li { font-size: 15px; } .ficha-dl code { font-family: var(--mono); font-size: 13px; }
+@media (max-width: 820px) { .cifras { grid-template-columns: 1fr 1fr; } .rel { grid-template-columns: 1fr; } }
+@media (max-width: 640px) { .ficha-dl { grid-template-columns: 1fr; gap: 4px; } .ficha-dl dd { margin-bottom: 10px; } }
+@media (max-width: 420px) { .lb-barra .marca span:last-child { display: none; } }
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Início", "item": "https://wiqonlab.com/br/"}, {"@type": "ListItem", "position": 2, "name": "Laboratório", "item": "https://wiqonlab.com/br/laboratorio/"}, {"@type": "ListItem", "position": 3, "name": "Metodologia", "item": "https://wiqonlab.com/br/laboratorio/metodologia/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "Como testamos estratégias de trading: o método da WIQON", "description": "O método do laboratório WIQON: dados públicos da Binance (2018–2026), taxa real, comparação com comprar e segurar, testes de robustez e contra o acaso, e dinheiro real. Código e dados abertos.", "inLanguage": "pt-BR", "url": "https://wiqonlab.com/br/laboratorio/metodologia/", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "image": "https://wiqonlab.com/assets/og.png", "author": {"@type": "Person", "name": "Avelino González"}, "publisher": {"@type": "Organization", "@id": "https://wiqonlab.com/#org", "name": "WIQON", "logo": {"@type": "ImageObject", "url": "https://wiqonlab.com/assets/logo.png"}}, "isBasedOn": "https://github.com/wiqon/wiqon-lab"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Com quais dados vocês testam as estratégias?", "acceptedAnswer": {"@type": "Answer", "text": "Com candles de 5 minutos de BTC/USDT spot do arquivo público da Binance, de janeiro de 2018 a setembro de 2026 (mais de 900.000 candles), com a impressão SHA-256 publicada para conferência."}}, {"@type": "Question", "name": "Vocês incluem taxas?", "acceptedAnswer": {"@type": "Answer", "text": "Sim: 0,1 % por ordem, a da Binance spot sem descontos, e nos testes de robustez cenários de até 0,5 % de taxa, 0,25 % de slippage e 3 dias de atraso."}}, {"@type": "Question", "name": "Como sabem se uma estratégia tem vantagem ou teve sorte?", "acceptedAnswer": {"@type": "Answer", "text": "Comparamos com 200 sorteios aleatórios com a mesma exposição ao mercado. Se muitos sorteios empatam, não há vantagem: ela só estava comprada enquanto o mercado subia."}}, {"@type": "Question", "name": "Posso repetir os experimentos?", "acceptedAnswer": {"@type": "Answer", "text": "Sim. O código e os dados de cada experimento estão no GitHub (github.com/wiqon/wiqon-lab)."}}]}</script>
+</head>
+<body>
+<div class="lb">
+  <header class="lb-barra">
+    <a class="marca" href="../../../br/"><span class="corona s"><img src="../../../assets/logo.png" alt="" width="34" height="34"></span><span>WIQON</span></a>
+    <div class="der">
+      <div class="idioma" aria-label="Idioma"><a href="../../../laboratorio/metodologia/" lang="es">ES</a><a class="on" href="../../../br/laboratorio/metodologia/" lang="pt-BR">PT-BR</a><a href="../../../en/lab/methodology/" lang="en">EN</a></div>
+      <button class="tema-btn" type="button" aria-label="Mudar tema" title="Mudar tema"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg></button>
+    </div>
+  </header>
+  <nav class="miga" aria-label="breadcrumb"><a href="../../../br/">Início</a><span>›</span><a href="../../../br/laboratorio/">Laboratório</a><span>›</span>Metodologia</nav>
+  <main><article>
+<section class="lb-hero"><h1>Como testamos: o método do laboratório</h1><p class="lead">Todos os experimentos da WIQON passam pelo mesmo processo: regras exatas, anos de dados reais, os custos de uma corretora de verdade e uma comparação contra não fazer nada. Publicamos tudo, também o que não funciona, com código e dados abertos para que qualquer pessoa repita.</p><p class="meta">Por Avelino González, WIQON Lab · Publicado em 13 de dezembro de 2026</p></section>
+<div class="corta"><b>Resposta curta</b><p>Cada estratégia é testada com candles de 5 minutos do arquivo público da Binance (BTC/USDT, 2018–2026), com taxa de 0,1 % por ordem, e sempre comparada com comprar e segurar na mesma janela. Se ganhar, passa por testes de robustez e contra o acaso; se passar, vai para demo e depois para dinheiro real. Código e dados estão no GitHub.</p></div>
+<ul class="cifras"><li><b>900.000+</b><span>candles de 5 minutos de BTC/USDT, de 2018 a 2026</span></li><li><b>0,1 %</b><span>de taxa por ordem, a da Binance spot sem descontos</span></li><li><b>200</b><span>sorteios aleatórios para separar habilidade de sorte</span></li><li><b>100</b><span>operações no mínimo para dar uma estratégia por comprovada</span></li></ul>
+<section class="lb-s"><h2>De onde vêm os dados?</h2><p>Usamos os candles de 5 minutos de BTC/USDT spot do <a class="enl" href="https://data.binance.vision/" target="_blank" rel="noopener">arquivo público da Binance</a>, de janeiro de 2018 a setembro de 2026, sem meses faltando: mais de 900.000 candles. As métricas são medidas no fechamento de cada dia (UTC). Cada ficha publica a impressão SHA-256 dos dados, para que qualquer pessoa confira que usou exatamente os mesmos.</p></section><section class="lb-s"><h2>Quais custos incluímos?</h2><p>Uma taxa de <b>0,1 % por ordem</b>, a da Binance spot sem descontos. Os robôs de grid e DCA usam ordens limite, sem slippage; as regras de tendência executam na abertura do dia seguinte ao sinal. O USDT não rende nada enquanto espera. Em CFD (WIQON Shield) usamos o spread e os swaps reais da corretora. E nos testes de robustez aumentamos o atrito de propósito: taxa de até 0,5 %, slippage de até 0,25 % e ordens com 1 a 3 dias de atraso.</p></section><section class="lb-s"><h2>Contra o que comparamos?</h2><p>Sempre contra <b>comprar e segurar BTC</b>, na mesma janela e com a mesma taxa, e quando faz sentido contra deixar o dinheiro no Earn. Medimos retorno anual, queda máxima, Sharpe e número de operações. E separamos dois números que os painéis dos robôs misturam: a soma das voltas fechadas e o valor real da conta. Nos robôs de grid, o painel mostrava +237 % enquanto a conta caía 56 %.</p></section><section class="lb-s"><h2>Como evitamos nos enganar com um backtest?</h2><p>Um bom backtest não basta: pode dar certo porque o parâmetro foi escolhido olhando o resultado, pela ordem particular da história ou simplesmente por estar comprado enquanto o mercado subia. Cada estratégia que ganha passa por estes testes:</p><div class="tabla-env"><table class="lt"><thead><tr><th>Teste</th><th>O que descarta</th></tr></thead><tbody><tr><td>Parâmetros vizinhos</td><td>Funcionar só com um número exato (no comparador, 18 combinações vizinhas)</td></tr><tr><td>Walk-forward</td><td>Ter escolhido o parâmetro vendo o futuro: ele é escolhido a cada ano com os 3 anteriores</td></tr><tr><td>Monte Carlo por blocos</td><td>Depender da ordem da história: 5.000 histórias de 3 anos</td></tr><tr><td>Custos e atrasos</td><td>Ganhar só com atrito ideal: 36 cenários</td></tr><tr><td>Controle contra o acaso</td><td>Ser pura exposição ao mercado: 200 sorteios com a mesma exposição</td></tr><tr><td>Viés de sobrevivência</td><td>Testar só com as moedas que sobreviveram até hoje</td></tr></tbody></table></div><p class="nota-t">O viés de sobrevivência não é teórico: a rotação de altcoins dava 33,7 % ao ano com as moedas de hoje e 1,0 % com as de 2021.</p></section><section class="lb-s"><h2>O que acontece depois do backtest?</h2><p>Uma estratégia avança por etapas e a ficha de cada experimento diz em qual está: <b>backtest</b>, <b>demo</b> (MetaTrader 5) e <b>dinheiro real</b>. Na última comparamos o que a conta fez com o que dizia o backtest: no primeiro ciclo fechado do filtro de tendência na Binance, o robô real fez −9,84 % contra −10,06 % do backtest.</p></section><section class="lb-s"><h2>O que publicamos?</h2><p>Tudo. Cada experimento tem uma ficha técnica com hipótese, regras, dados, custos, referência de comparação, validação e advertências, e o código com os dados está no <a class="enl" href="https://github.com/wiqon/wiqon-lab" target="_blank" rel="noopener">GitHub</a>. Também publicamos o que falha: o day trade com EMA21 fez +0,71 % em 3 anos e não se distingue de zero; a arbitragem entre corretoras eram moedas diferentes com o mesmo nome; nenhum robô de grid ganhou de segurar.</p></section><section class="lb-s"><h2>Quais são os limites deste método?</h2><p>São resultados com dados passados e não garantem resultados futuros. A maioria dos experimentos é sobre BTC/USDT. As estratégias lentas operam pouco: o filtro de tendência fez 56 operações em quase 9 anos, abaixo das 100 exigidas para dá-la por comprovada, e por isso seguimos medindo com dinheiro real. É conteúdo educativo, não consultoria financeira.</p></section>
+<div class="cta-l"><h2>Quer medir sua estratégia ou seu robô com este método?</h2><p>Passamos pelos mesmos testes com os seus dados e dizemos se há vantagem ou se foi sorte. O diagnóstico é grátis.</p><div class="acc"><a class="btn p" href="../../auditoria-robos/">Auditar minha estratégia</a><a class="btn" href="../../livro/">Ler o livro «Vantagem ou sorte?»</a></div></div>
+<section class="lb-s faq"><h2>Perguntas frequentes</h2><details><summary>Com quais dados vocês testam as estratégias?</summary><p>Com candles de 5 minutos de BTC/USDT spot do arquivo público da Binance, de janeiro de 2018 a setembro de 2026 (mais de 900.000 candles), com a impressão SHA-256 publicada para conferência.</p></details><details><summary>Vocês incluem taxas?</summary><p>Sim: 0,1 % por ordem, a da Binance spot sem descontos, e nos testes de robustez cenários de até 0,5 % de taxa, 0,25 % de slippage e 3 dias de atraso.</p></details><details><summary>Como sabem se uma estratégia tem vantagem ou teve sorte?</summary><p>Comparamos com 200 sorteios aleatórios com a mesma exposição ao mercado. Se muitos sorteios empatam, não há vantagem: ela só estava comprada enquanto o mercado subia.</p></details><details><summary>Posso repetir os experimentos?</summary><p>Sim. O código e os dados de cada experimento estão no GitHub (github.com/wiqon/wiqon-lab).</p></details></section>
+<section class="lb-s"><h2>Fontes</h2><ul class="pun"><li><a class="enl" href="https://github.com/wiqon/wiqon-lab" target="_blank" rel="noopener">Código e dados no GitHub (wiqon-lab)</a></li><li><a class="enl" href="https://data.binance.vision/" target="_blank" rel="noopener">Binance public data (data.binance.vision)</a></li><li><a class="enl" href="https://github.com/bmacbuilds/trader-skill" target="_blank" rel="noopener">trader-skill (controle contra o acaso, MIT)</a></li></ul></section>
+<section class="lb-s"><h2>Os experimentos</h2><ul class="rel"><li><a href="../comparador/">O comparador: quatro estratégias em igualdade</a></li><li><a href="../robustez/">Robustez e dinheiro real</a></li><li><a href="../robos-de-grid/">Robôs de grid: 64 configurações</a></li></ul></section>
+</article></main>
+  <footer class="lb-pie">
+    <div><a href="../../../br/termos/">Termos e condições</a><a href="../../../br/devolucoes/">Entregas e devoluções</a><a href="../../../br/contato/">Contato</a><a href="../../../br/privacidade/">Privacidade</a></div>
+    <div>Simulação com dados passados: não garante resultados futuros. Conteúdo educativo; não é recomendação de investimento.</div><div>© 2026 WIQON</div>
+  </footer>
+</div>
+<script>
+  document.querySelector(".tema-btn").addEventListener("click", () => {
+    const r = document.documentElement; r.dataset.tema = r.dataset.tema === "claro" ? "oscuro" : "claro";
+    try { localStorage.setItem("wiqon-tema", r.dataset.tema); } catch (e) {}
+  });
+</script>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c394b4ca4e5144b19a861d3203511d84"}'></script>
+<script src="../../../assets/asistente.js" defer></script>
+</body>
+</html>

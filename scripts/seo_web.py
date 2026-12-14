@@ -147,7 +147,7 @@ def ofertas(pagina):
 
 
 def servicio(ruta, pagina):
-    if ruta not in SERVICIOS or "application/ld+json" in sin_bloques(pagina):
+    if ruta not in SERVICIOS or re.search(r'"@type":\s*"Service"', sin_bloques(pagina)):
         return ""
     nombre = re.sub(r"\s*[—|·]\s*WIQON.*$", "", titulo(pagina)).strip() or SERVICIOS[ruta]
     datos = {"@context": "https://schema.org", "@type": "Service", "name": nombre,

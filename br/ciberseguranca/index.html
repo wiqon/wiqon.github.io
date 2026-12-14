@@ -66,6 +66,7 @@
 <main class="legal-p">
 <h1>WIQON Cibersegurança</h1>
 <p>Revisamos a segurança de sites e plataformas online de lojas e pequenas empresas. Você recebe um relatório claro, em linguagem simples, com o que está errado, a gravidade e como corrigir. Usamos o mesmo método do laboratório: <strong>medir e documentar, não prometer</strong>.</p>
+<div class="tit"><p><strong>Resposta curta:</strong> uma revisão externa de segurança olha o seu site como um atacante vê de fora, sem entrar nem tocar dados: certificado, cabeçalhos, versões com falhas conhecidas, e-mail (SPF, DKIM e DMARC), listas de phishing e portas abertas. Custa US$ 120 de lançamento (normal US$ 180) e é entregue em 3 dias úteis, com relatório em semáforo. Os testes ativos ficam na auditoria com autorização assinada (US$ 550).</p></div>
 <style>
 .radar-s{--r-fondo:#030a1a;--r-borde:#17325f;--r-tx:#e6f0ff;--r-sv:#a9bbd8;--rw:#ff5d6c;--kev:#ffc04d;--hibp:#b49cff;--ph:#3fe0ff;
   position:relative;width:min(1120px,calc(100vw - 32px));left:50%;transform:translateX(-50%);margin:26px 0 30px;
@@ -161,6 +162,7 @@
 })();
 </script>
 <p>Por que agora? Em novembro de 2026 levantamos <strong>63 sites de empresas paraguaias (.com.py)</strong> que aparecem em listas públicas de phishing: foram invadidos por um WordPress ou plugin desatualizado e usados para hospedar golpes. Quase sempre o dono nem sabia.</p>
+<p><strong>Dado próprio:</strong> em 7 dias (de 29/11 a 06/12/2026) o nosso próprio servidor recebeu <strong>17.252 tentativas de adivinhar senhas</strong> vindas de 109 endereços IP diferentes. É um servidor pequeno e sem nada chamativo: os ataques são automáticos e testam todo mundo. <small>Fontes: registros de acesso do nosso servidor (dezembro de 2026) e levantamento próprio em listas públicas de phishing (novembro de 2026).</small></p>
 
 <div class="tit"><p><strong>Teste grátis o escaneamento básico.</strong> Digite seu domínio e em segundos veja um semáforo com HTTPS, certificado, criptografia pós-quântica, cabeçalhos, e-mail e listas de phishing. <a href="../escaneo/">Escanear meu site grátis</a>.</p></div>
 
@@ -308,6 +310,17 @@
 </ul></div>
 
 
+<h2>Qual plano é para mim?</h2>
+<table>
+<tr><th>Plano</th><th>Preço</th><th>O que faz</th><th>Entrega</th></tr>
+<tr><td>Monitoramento do site</td><td>US$ 30 por mês</td><td>Avisos se o site cair, o certificado vencer, a página inicial mudar, aparecer em listas de phishing ou surgir uma falha nova no que você usa.</td><td>Contínua</td></tr>
+<tr><td>Monitoramento PME</td><td>US$ 45 por mês (5 computadores; +US$ 7 cada)</td><td>Agente de segurança nos computadores + monitoramento do site + relatório mensal.</td><td>Contínua</td></tr>
+<tr><td>Revisão externa</td><td>US$ 120 de lançamento (normal US$ 180)</td><td>Foto completa de fora, sem intrusão.</td><td>3 dias úteis</td></tr>
+<tr><td>Ajuste pós-quântico</td><td>US$ 190 por servidor ou site</td><td>Criptografia híbrida NIST (ML-KEM) em site, API, SSH e VPN.</td><td>Verificação após 30 dias</td></tr>
+<tr><td>Auditoria autorizada</td><td>US$ 550</td><td>Revisão externa + testes ativos, sem explorar falhas nem tocar dados.</td><td>7 a 10 dias úteis</td></tr>
+</table>
+<p>Se é a primeira vez, comece pelo <a href="../escaneo/">escaneamento grátis</a> ou pela revisão externa. Se o seu site tem login, pagamentos ou dados de clientes, a auditoria é a melhor opção.</p>
+
 <h2>Como trabalhamos</h2>
 <div class="trabajo"><ul>
 <li><strong>Autorização por escrito</strong> antes de começar: qual site, qual escopo e em que datas. Sem autorização não revisamos nada.</li>
@@ -323,6 +336,21 @@
 <li>Enviamos o escopo e a autorização para assinar.</li>
 <li>Fazemos a revisão e entregamos o relatório com os passos para corrigir.</li>
 </ol>
+
+<h2>Perguntas frequentes</h2>
+<h3>Quanto custa uma revisão de segurança de um site?</h3>
+<p>A revisão externa custa US$ 120 de lançamento (preço normal US$ 180) e é entregue em 3 dias úteis. O escaneamento básico é grátis e mostra um semáforo em segundos.</p>
+<h3>Qual a diferença entre a revisão externa e a auditoria?</h3>
+<p>A revisão externa olha só o que qualquer pessoa vê de fora, sem intrusão. A auditoria (US$ 550, 7 a 10 dias úteis) soma varredura ativa, revisão de formulários, login e permissões, e da hospedagem e dos backups com acesso de leitura. Nenhuma das duas explora falhas nem toca dados.</p>
+<h3>Por que vocês pedem uma autorização assinada?</h3>
+<p>Porque invadir sistemas alheios sem permissão é crime: no Brasil, a <a href="https://www.planalto.gov.br/ccivil_03/_ato2011-2014/2012/lei/l12737.htm" target="_blank" rel="noopener">Lei 12.737/2012</a> tipificou a invasão de dispositivo informático; no Paraguai, a <a href="https://www.bacn.gov.py/leyes-paraguayas/3777/ley-n-4439-modifica-y-amplia-varios-articulos-de-la-ley-n-116097-codigo-penal" target="_blank" rel="noopener">Lei 4439/2011</a> fez o mesmo com o acesso indevido a sistemas. A autorização deixa por escrito qual site, qual escopo e em que datas. Sem ela não revisamos nada.</p>
+<h3>Vocês precisam das minhas senhas?</h3>
+<p>Não na revisão externa. No ajuste pós-quântico o seu técnico pode aplicar a configuração com o nosso guia, ou você nos dá um acesso temporário que apaga no final. Na auditoria pedimos acesso de leitura à hospedagem e ao painel. O agente do monitoramento PME não lê documentos, e-mails nem senhas.</p>
+<h3>O que o monitoramento PME faz nos meus computadores?</h3>
+<p>Instala um agente de segurança (2 minutos por computador) que avisa se alguém tentar entrar por força bruta, se arquivos críticos mudarem ou se houver programas com falhas conhecidas (CVE). Inclui o monitoramento do site e um relatório mensal. Pode ser desinstalado quando quiser.</p>
+<h3>O meu site fica 100 % seguro depois da revisão?</h3>
+<p>Não, e desconfie de quem prometer isso. A revisão reduz o risco e diz o que fica pendente; a auditoria inclui uma segunda verificação sem custo depois que você corrigir.</p>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Quanto custa uma revisão de segurança de um site?", "acceptedAnswer": {"@type": "Answer", "text": "A revisão externa custa US$ 120 de lançamento (preço normal US$ 180) e é entregue em 3 dias úteis. O escaneamento básico é grátis e mostra um semáforo em segundos."}}, {"@type": "Question", "name": "Qual a diferença entre a revisão externa e a auditoria?", "acceptedAnswer": {"@type": "Answer", "text": "A revisão externa olha só o que qualquer pessoa vê de fora, sem intrusão. A auditoria (US$ 550, 7 a 10 dias úteis) soma varredura ativa, revisão de formulários, login e permissões, e da hospedagem e dos backups com acesso de leitura. Nenhuma das duas explora falhas nem toca dados."}}, {"@type": "Question", "name": "Por que vocês pedem uma autorização assinada?", "acceptedAnswer": {"@type": "Answer", "text": "Porque invadir sistemas alheios sem permissão é crime: no Brasil, a Lei 12.737/2012 tipificou a invasão de dispositivo informático; no Paraguai, a Lei 4439/2011 fez o mesmo com o acesso indevido a sistemas. A autorização deixa por escrito qual site, qual escopo e em que datas. Sem ela não revisamos nada."}}, {"@type": "Question", "name": "Vocês precisam das minhas senhas?", "acceptedAnswer": {"@type": "Answer", "text": "Não na revisão externa. No ajuste pós-quântico o seu técnico pode aplicar a configuração com o nosso guia, ou você nos dá um acesso temporário que apaga no final. Na auditoria pedimos acesso de leitura à hospedagem e ao painel. O agente do monitoramento PME não lê documentos, e-mails nem senhas."}}, {"@type": "Question", "name": "O que o monitoramento PME faz nos meus computadores?", "acceptedAnswer": {"@type": "Answer", "text": "Instala um agente de segurança (2 minutos por computador) que avisa se alguém tentar entrar por força bruta, se arquivos críticos mudarem ou se houver programas com falhas conhecidas (CVE). Inclui o monitoramento do site e um relatório mensal. Pode ser desinstalado quando quiser."}}, {"@type": "Question", "name": "O meu site fica 100 % seguro depois da revisão?", "acceptedAnswer": {"@type": "Answer", "text": "Não, e desconfie de quem prometer isso. A revisão reduz o risco e diz o que fica pendente; a auditoria inclui uma segunda verificação sem custo depois que você corrigir."}}]}</script>
 
 <h2>Pedir uma revisão</h2>
 <p>E-mail: <a href="mailto:contacto@wiqonlab.com?subject=Revisão%20de%20segurança">contacto@wiqonlab.com</a></p>
