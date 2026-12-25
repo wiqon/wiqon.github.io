@@ -64,6 +64,18 @@
   .medios .tarjeta { flex-direction: column; align-items: flex-start; gap: 2px; }
   .resumen { margin-top: 16px; color: var(--gris); } .resumen b { color: var(--texto); }
   .pasos-lista { margin: 12px 0 0 18px; color: var(--gris); font-size: .9rem; } .pasos-lista li { margin-bottom: 4px; } .pasos-lista strong { color: var(--texto); }
+  .auto { margin-top: 6px; display: grid; gap: 14px; max-width: 560px; }
+  .campo label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 5px; }
+  .campo input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--borde2); background: var(--sup); color: var(--texto); font: inherit; }
+  .campo input:focus-visible { outline: 2px solid var(--cian); outline-offset: 1px; border-color: var(--cian); }
+  .campo input[aria-invalid="true"] { border-color: var(--baja); }
+  .campo small { display: block; color: var(--gris); font-size: .8rem; margin-top: 4px; }
+  .chk { display: flex; gap: 10px; align-items: center; color: var(--suave); font-size: .92rem; cursor: pointer; }
+  .chk input { width: 18px; height: 18px; accent-color: var(--cian); }
+  .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .err { color: var(--baja); font-size: .9rem; min-height: 1.3em; margin: 0; }
+  #pagar[disabled] { opacity: .6; cursor: wait; }
+  .aviso-ok { border: 1px solid var(--sube); background: rgba(47,196,127,.08); padding: 14px 16px; border-radius: 12px; margin: 0 0 18px; color: var(--texto); }
   .faq details { border-bottom: 1px solid var(--borde); padding: 12px 0; }
   .faq summary { cursor: pointer; font-weight: 600; }
   .faq p { color: var(--gris); margin-top: 6px; } .faq a { color: var(--cian); }
@@ -139,6 +151,7 @@
 
   <section class="bloque" id="comprar" aria-labelledby="t-comprar">
     <h2 id="t-comprar">Planes</h2>
+    <p class="aviso-ok" id="pago-listo" role="status" hidden>✅ <strong>¡Gracias! Recibimos tu pago.</strong> Te enviamos tu clave, el EA y el manual en PDF al contacto que dejaste, en menos de 24 horas.</p>
     <div class="paso"><b>1</b><h3>Elegí tu plan</h3></div>
     <div class="opciones" role="radiogroup" aria-label="Plan">
       <label class="opcion"><input type="radio" name="plan" value="Demo gratis" data-precio="0">
@@ -154,7 +167,9 @@
     <div id="bloque-pago">
       <div class="paso"><b>2</b><h3>Elegí cómo pagar</h3></div>
       <div class="opciones medios" role="radiogroup" aria-label="Medio de pago">
-        <label class="opcion"><input type="radio" name="medio" value="Binance Pay / USDT" checked>
+        <label class="opcion" id="op-auto"><input type="radio" name="medio" value="USDT automático" checked>
+          <span class="tarjeta"><strong>₮ USDT · pago automático</strong><small>Pagás en línea (red TRON · TRC20) sin esperar respuesta · clave en menos de 24 h</small></span></label>
+        <label class="opcion"><input type="radio" name="medio" value="Binance Pay / USDT">
           <span class="tarjeta"><strong>₮ Binance Pay / USDT</strong><small>Sin comisión entre usuarios de Binance · TRC20</small></span></label>
         <label class="opcion"><input type="radio" name="medio" value="Transferencia en Paraguay">
           <span class="tarjeta"><strong>Transferencia en Paraguay</strong><small>SIPAP, en guaraníes al cambio del día</small></span></label>
@@ -167,7 +182,26 @@
 
     <div class="paso"><b id="num-pedir">3</b><h3>Hacé tu pedido</h3></div>
     <p class="resumen" id="resumen"></p>
+    <form class="auto" id="form-auto" novalidate hidden>
+      <div class="campo"><label for="f-cuenta">Número de tu cuenta REAL de MT5</label>
+        <input id="f-cuenta" name="cuenta" inputmode="numeric" autocomplete="off" placeholder="Ej.: 51234567" required pattern="[0-9]{5,12}">
+        <small>Lo ves en MetaTrader 5 → Navegador → Cuentas. La clave funciona solo en esa cuenta.</small></div>
+      <div class="campo"><label for="f-contacto">Tu WhatsApp o correo</label>
+        <input id="f-contacto" name="contacto" autocomplete="email" placeholder="+595 981 123456 o vos@correo.com" required maxlength="120">
+        <small>Ahí te mandamos la clave, el EA y el manual.</small></div>
+      <label class="chk"><input type="checkbox" id="f-inst"> Sumar instalación asistida por videollamada (+USD 30)</label>
+      <div class="trampa" aria-hidden="true"><label>No completar <input id="f-web" tabindex="-1" autocomplete="off"></label></div>
+      <p class="err" id="f-err" role="alert"></p>
+      <button class="btn p" id="pagar" type="submit">Ir a pagar con USDT</button>
+      <p class="nota" style="margin:0">⚠️ <strong>¿Pagás desde Binance u otro exchange?</strong> El exchange descuenta su comisión de retiro: ajustá el monto hasta que <strong>«Recibirás»</strong> diga exactamente el importe que te muestra la página de pago, con todos sus decimales. Si llega menos, tu pedido queda incompleto hasta que envíes la diferencia.</p>
+      <p class="nota" style="margin:0">🔒 El pago se hace en <strong>pay.hashnut.com</strong>, nuestra pasarela. Solo transferís el monto exacto que te muestra: nunca te vamos a pedir tu frase secreta ni que firmes permisos («approve») en tu billetera.</p>
+    </form>
     <a class="btn wa" id="pedir" style="margin-top:12px" href="https://wa.me/595987685651" target="_blank" rel="noopener"><span id="pedir-texto">Pedir por WhatsApp</span></a>
+    <ol class="pasos-lista" id="que-sigue-auto" hidden>
+      <li>Te llevamos a la página de pago con el <strong>monto exacto en USDT</strong> (red TRON · TRC20).</li>
+      <li>El pago se confirma solo en unos minutos.</li>
+      <li>Recibís el <strong>EA, el manual en PDF y tu clave</strong> en menos de 24 horas.</li>
+    </ol>
     <ol class="pasos-lista" id="que-sigue">
       <li>Te respondemos con los <strong>datos de pago</strong> del medio que elegiste.</li>
       <li>Pagás y nos enviás el <strong>comprobante</strong> y tu <strong>número de cuenta REAL de MT5</strong>.</li>
@@ -198,10 +232,20 @@
   // Arma el pedido de WhatsApp con el plan y el medio de pago elegidos
   const NUMERO = "595987685651";
   const $ = (s) => document.querySelector(s);
+  const ENDPOINT = "https://n8n.wiqonlab.com/webhook/shield-pedido";
+  const PLAN_API = { "Licencia anual (lanzamiento)": "anual", "Licencia vitalicia": "vitalicia" };
   function actualizar() {
     const plan = $('input[name="plan"]:checked');
+    const opAuto = $("#op-auto input");
+    const conAuto = plan.value in PLAN_API;
+    $("#op-auto").hidden = !conAuto;
+    if (!conAuto && opAuto.checked) document.querySelector('input[name="medio"][value="Binance Pay / USDT"]').checked = true;
     const medio = $('input[name="medio"]:checked');
     const gratis = plan.dataset.precio === "0";
+    const auto = !gratis && medio.value === "USDT automático";
+    $("#form-auto").hidden = !auto;
+    $("#pedir").hidden = auto;
+    $("#que-sigue-auto").hidden = !auto;
     $("#bloque-pago").hidden = gratis;
     $("#que-sigue").hidden = gratis;
     $("#num-pedir").textContent = gratis ? "2" : "3";
@@ -213,10 +257,38 @@
       texto = `Hola WIQON, quiero comprar WIQON Shield.\n• Plan: ${plan.value} (USD ${plan.dataset.precio})\n• Pago con: ${medio.value}\n• Mi cuenta real de MT5: (la completo después)`;
       resumen = `Pedido: <b>${plan.value}</b> · <b>USD ${plan.dataset.precio}</b> · pago con <b>${medio.value}</b>.`;
     }
+    if (auto) {
+      const total = Number(plan.dataset.precio) + ($("#f-inst").checked ? 30 : 0);
+      resumen = `Pedido: <b>${plan.value}</b>${$("#f-inst").checked ? " + <b>instalación asistida</b>" : ""} · <b>USD ${total}</b> en USDT (TRC20).`;
+    }
     $("#resumen").innerHTML = resumen;
     $("#pedir").href = `https://wa.me/${NUMERO}?text=${encodeURIComponent(texto)}`;
     $("#pedir-texto").textContent = gratis ? "Pedir la demo gratis por WhatsApp" : "Pedir por WhatsApp";
+    if (auto) $("#que-sigue").hidden = true;
   }
+  const ERRORES = { cuenta: "Revisá el número de cuenta: son solo números (entre 5 y 12).", contacto: "Escribí un WhatsApp (con código de país) o un correo válido.",
+    plan: "Elegí la licencia anual o la vitalicia.", ocupado: "Hay muchos pedidos en este momento. Probá de nuevo en unos minutos o pedilo por WhatsApp.",
+    pasarela: "La pasarela de pago no respondió. Probá de nuevo en unos minutos o pedilo por WhatsApp." };
+  $("#f-inst").addEventListener("change", actualizar);
+  ["#f-cuenta", "#f-contacto"].forEach((id) => $(id).addEventListener("input", () => { $(id).removeAttribute("aria-invalid"); $("#f-err").textContent = ""; }));
+  $("#form-auto").addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const cuenta = $("#f-cuenta").value.replace(/\s/g, ""), contacto = $("#f-contacto").value.trim();
+    const okC = /^\d{5,12}$/.test(cuenta);
+    const okK = /^[^\s@<>]+@[^\s@<>]+\.[a-z]{2,}$/i.test(contacto) || /^\+?\d[\d\s-]{7,18}$/.test(contacto);
+    $("#f-cuenta").setAttribute("aria-invalid", String(!okC)); $("#f-contacto").setAttribute("aria-invalid", String(!okK));
+    if (!okC || !okK) { $("#f-err").textContent = ERRORES[!okC ? "cuenta" : "contacto"]; (!okC ? $("#f-cuenta") : $("#f-contacto")).focus(); return; }
+    $("#f-err").textContent = ""; $("#pagar").disabled = true; $("#pagar").textContent = "Preparando el pago…";
+    try {
+      const r = await fetch(ENDPOINT, { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ plan: PLAN_API[$('input[name="plan"]:checked').value], cuenta, contacto, instalacion: $("#f-inst").checked, web: $("#f-web").value }) });
+      const j = await r.json().catch(() => ({}));
+      if (j.ok && /^https:\/\/pay\.hashnut\.com\//.test(j.url)) { location.href = j.url; return; }
+      $("#f-err").textContent = ERRORES[j.error] || ERRORES.pasarela;
+    } catch (err) { $("#f-err").textContent = ERRORES.pasarela; }
+    $("#pagar").disabled = false; $("#pagar").textContent = "Ir a pagar con USDT";
+  });
+  if (new URLSearchParams(location.search).get("pago") === "listo") $("#pago-listo").hidden = false;
   document.querySelectorAll('input[name="plan"], input[name="medio"]').forEach((el) => el.addEventListener("change", actualizar));
   actualizar();
 </script>
