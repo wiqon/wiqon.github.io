@@ -134,7 +134,12 @@
     const ahora = Date.now(), min = ops.filter((o) => ahora - o.t < 60e3);
     const c = min.filter((o) => o.compra).reduce((a, o) => a + o.usd, 0), tot = min.reduce((a, o) => a + o.usd, 0) || 1;
     const pc = Math.round((c / tot) * 100);
-    if (ultimo) $("rio-precio").textContent = "US$ " + fmt.format(ultimo);
+    if (ultimo) {
+      $("rio-precio").textContent = "US$ " + fmt.format(ultimo);
+      // precio de referencia de toda la página: el de la portada; las otras tarjetas de BTC lo reutilizan (evita tres precios distintos a la vez)
+      window.WIQON_BTC = { precio: ultimo, t: Date.now() };
+      document.dispatchEvent(new CustomEvent("wiqon:btc", { detail: window.WIQON_BTC }));
+    }
     if (min.length) $("rio-ritmo").textContent = fmt.format(min.length);
     $("rio-tira").style.width = pc + "%";
     $("rio-compra").textContent = `${T.compras} ${pc} %`; $("rio-venta").textContent = `${T.ventas} ${100 - pc} %`;

@@ -127,6 +127,8 @@
     let t; window.addEventListener("resize", () => { clearTimeout(t); t = setTimeout(dibujar, 200); });
     document.addEventListener("wiqon:tema", dibujar);
   }
+  // la tarjeta de BTC sigue el mismo precio que la portada (rio.js) apenas llega, en vez de quedarse con el de la carga inicial
+  document.addEventListener("wiqon:btc", (ev) => { const s = $("#snap-btc"); if (s && ev.detail) s.textContent = `US$ ${num(ev.detail.precio, 0)}`; });
   fetch(`${API}/ticker/24hr?symbol=BTCUSDT`).then((r) => r.json()).then((t) => {
     const c = +t.priceChangePercent, txt = `US$ ${num(+t.lastPrice, 0)}`;
     const p = $("#precio-btc");
