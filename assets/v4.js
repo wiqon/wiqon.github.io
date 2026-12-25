@@ -407,7 +407,11 @@
       const cuando = m.actualizado_utc ? ` · ${T.act.toLowerCase()} ${hace(m.actualizado_utc)}` : "";
       el.className = "est est-" + estado;
       el.innerHTML = `<b>${TS[estado]}</b>${cuando} · ${TS.fuente}: <a href="${esc(m.fuente_url)}" target="_blank" rel="noopener">${esc(m.fuente)}</a>`;
-      if (m.avisos && m.avisos.length && estado !== "al_dia") el.title = m.avisos.join(" · ");
+      if (m.avisos && m.avisos.length && estado !== "al_dia") {
+        el.title = m.avisos.join(" · ");
+        // El motivo va a la vista (los avisos están en español): evita un «Atrasado» sin explicación junto a «actualizado hace 2 min».
+        if (!PT && !EN) el.insertAdjacentHTML("beforeend", ` · <span class="aviso">${esc(m.avisos[0])}</span>`);
+      }
       if (m.actualizado_utc) el.setAttribute("data-hora", hora(m.actualizado_utc));
     });
   }).catch(() => {});   // sin salud.json la etiqueta no aparece (cada panel ya muestra su propia hora)
@@ -423,6 +427,13 @@
     };
     pintarEst(); setInterval(pintarEst, 5000);
   }
+
+  // gráficos de TradingView: la rueda del mouse no los captura hasta que el visitante hace clic (evita atrapar el scroll de la página)
+  $$(".panel-m .widget").forEach((w) => {
+    w.classList.add("pasivo");
+    w.addEventListener("pointerdown", () => w.classList.remove("pasivo"));
+    w.addEventListener("mouseleave", () => w.classList.add("pasivo"));
+  });
 
   // ================= aparición suave, una vez =================
   const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("on"); io.unobserve(e.target); } }), { threshold: 0.06 });

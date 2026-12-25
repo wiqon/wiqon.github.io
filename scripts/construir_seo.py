@@ -542,7 +542,20 @@ def main():
     # arriba (así pasó con el lab de robustez). Los borradores no están en git y además se excluyen por slug.
     ya = set(principales + urls)
     principales += [u for u in paginas_indexables() if u not in ya]
-    mapa = "".join(f"<url><loc>{u}</loc><lastmod>{hoy}</lastmod></url>" for u in principales + urls)
+    def lastmod(u):
+        """Fecha del último commit que tocó la página; las de cotizaciones cambian a diario sin commit, esas llevan hoy."""
+        import subprocess
+        rel = u.replace(SITIO, "").strip("/")
+        if "cambio/" in rel + "/":
+            return hoy
+        archivo = f"{rel}/index.html" if rel else "index.html"
+        try:
+            f = subprocess.run(["git", "-C", str(RAIZ), "log", "-1", "--format=%cs", "--", archivo],
+                               capture_output=True, text=True, check=True).stdout.strip()
+        except (OSError, subprocess.CalledProcessError):
+            f = ""
+        return f or hoy
+    mapa = "".join(f"<url><loc>{u}</loc><lastmod>{lastmod(u)}</lastmod></url>" for u in principales + urls)
     escribir(RAIZ / "sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{mapa}</urlset>\n')
     # No autorizamos ENTRENAR modelos de IA con el sitio (decisión del 06/12/2026); buscadores y asistentes que
     # responden consultas siguen pudiendo entrar. Mismo contenido que robots.txt publicado.
