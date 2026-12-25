@@ -126,6 +126,7 @@ PLANTILLA = """<!doctype html>
   </div>
 </section>
 
+{{prueba_sec}}
 {{servicios_sec}}
 
 <section class="s" id="mercado" aria-labelledby="mv-t" style="padding-top:44px">
@@ -565,6 +566,42 @@ QH_CSS = ("<style>.qh{padding:56px 0 40px}.qh .cab p{max-width:620px}"
           "@media (prefers-reduced-motion:reduce){.qh-t{transition:none}}</style>")
 
 
+PL_CSS = ("<style>.pl,.s.pl{padding:34px 0 0}.pl+.qh,.pl+.s.qh{padding-top:12px}.pl-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;list-style:none;margin:0;padding:0}"
+          ".pl-t{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px 18px 16px;border:1px solid var(--borde);border-radius:16px;background:var(--sup);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}"
+          ".pl-t:hover{border-color:var(--cian);transform:translateY(-2px)}"
+          ".pl-n{font:600 clamp(1.7rem,3vw,2.3rem)/1.1 var(--display,var(--sans));color:var(--texto);letter-spacing:-.01em}"
+          ".pl-n small{font-size:.5em;color:var(--suave);font-weight:500;margin-left:4px}"
+          ".pl-e{font-size:.92rem;line-height:1.4;color:var(--suave)}"
+          ".pl-nota{margin:14px 2px 0;font-size:.8rem;line-height:1.5;color:var(--suave)}.pl-nota a{color:var(--cian)}"
+          "@media (max-width:900px){.pl-g{grid-template-columns:repeat(2,1fr)}}@media (max-width:420px){.pl-g{grid-template-columns:1fr}}"
+          "@media (prefers-reduced-motion:reduce){.pl-t{transition:none}}</style>")
+PRUEBA_LAB = {
+    "es": ("Lo que el laboratorio ya midió", [("20+", "", "ideas de trading probadas con costos reales de exchange y de broker", "#laboratorio"),
+            ("1", "de 8", "publicadas sobrevive a la prueba completa; otra queda con reservas", "#laboratorio"),
+            ("2018–2026", "", "años de datos reales de Binance, con 0,1 % de comisión por orden", "#laboratorio"),
+            ("Abierto", "", "el código y los datos están en GitHub: podés repetir cada prueba", LAB)],
+           "Resultados históricos, simulados con datos pasados: no garantizan ganancias futuras ni son una recomendación. Publicamos también lo que no funciona.", "Ver la tabla completa"),
+    "pt": ("O que o laboratório já mediu", [("20+", "", "ideias de trading testadas com custos reais de exchange e de corretora", "#laboratorio"),
+            ("1", "de 8", "publicadas sobrevive ao teste completo; outra fica com ressalvas", "#laboratorio"),
+            ("2018–2026", "", "anos de dados reais da Binance, com 0,1 % de comissão por ordem", "#laboratorio"),
+            ("Aberto", "", "o código e os dados estão no GitHub: você pode repetir cada teste", LAB)],
+           "Resultados históricos, simulados com dados passados: não garantem ganhos futuros nem são recomendação. Publicamos também o que não funciona.", "Ver a tabela completa"),
+    "en": ("What the lab has already measured", [("20+", "", "trading ideas tested with real exchange and broker costs", "#laboratorio"),
+            ("1", "of 8", "published ideas survives the full test; another one holds with caveats", "#laboratorio"),
+            ("2018–2026", "", "years of real Binance data, with a 0.1% fee per order", "#laboratorio"),
+            ("Open", "", "the code and data are on GitHub: you can repeat every test", LAB)],
+           "Historical results, simulated on past data: they do not guarantee future gains and are not a recommendation. We publish what does not work too.", "See the full table"),
+}
+
+
+def prueba_lab(lang):
+    titulo, tiles, nota, ver = PRUEBA_LAB[lang]
+    lis = "".join(f'<li><a class="pl-t" href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>'
+                  f'<span class="pl-n">{n}{f"<small>{sm}</small>" if sm else ""}</span><span class="pl-e">{e}</span></a></li>' for n, sm, e, h in tiles)
+    return (f'{PL_CSS}<section class="s pl" aria-labelledby="pl-t"><div class="c"><h2 class="t" id="pl-t" style="margin-bottom:18px">{titulo}</h2>'
+            f'<ul class="pl-g">{lis}</ul><p class="pl-nota">{nota} <a href="#laboratorio">{ver} →</a></p></div></section>')
+
+
 def que_hacemos(lang, r=""):
     titulo, bajada, ver, items = QUE_HACEMOS[lang]
     suf = "" if lang == "es" else f"_{lang}"
@@ -715,7 +752,7 @@ ES = dict(ICONOS,
     c_t="Datos y automatización", c_chip="Servicios",
     c_que="Bots, auditorías y paneles hechos con la misma metodología del laboratorio.",
     c_prob="automatizar y medir tu operativa sin depender de promesas.",
-    servicios_sec=que_hacemos("es", ""), escaneo_href="escaneo/", franja_aria="Mercado cripto en vivo: precio y variación en 24 horas", cta_escaneo="¿Tenés un sitio? Escanealo gratis", cta_serv="Ver servicios", cta_lab="Ver el laboratorio", cta_mercado="Mercado en vivo",
+    prueba_sec=prueba_lab("es"), servicios_sec=que_hacemos("es", ""), escaneo_href="escaneo/", franja_aria="Mercado cripto en vivo: precio y variación en 24 horas", cta_escaneo="¿Tenés un sitio? Escanealo gratis", cta_serv="Ver servicios", cta_lab="Ver el laboratorio", cta_mercado="Mercado en vivo",
     c_lista="".join([serv("lupa", '<a href="auditoria-bots/">Auditoría de estrategias y bots</a>', "Disponible", "ok"), serv("bot", "Bots para Binance", "Disponible", "ok"),
                      serv("panel", "Dashboards y capacitación", "Disponible", "ok"), serv("codigo", '<a href="laboratorio/vale-agm/">Tokenización de vales y garantías para comercios</a>', "Disponible", "ok"),
                      serv("muestra", '<a href="colaboraciones/">Colaboraciones con marcas (pruebas reales)</a>', "Disponible", "ok"),
@@ -872,7 +909,7 @@ BR = dict(ICONOS,
     c_t="Dados e automação", c_chip="Serviços",
     c_que="Robôs, auditorias e painéis feitos com a mesma metodologia do laboratório.",
     c_prob="automatizar e medir a sua operação sem depender de promessas.",
-    servicios_sec=que_hacemos("pt", "../"), escaneo_href="escaneo/", franja_aria="Mercado cripto ao vivo: preço e variação em 24 horas", cta_escaneo="Tem um site? Escaneie grátis", cta_serv="Ver serviços", cta_lab="Ver o laboratório", cta_mercado="Mercado ao vivo",
+    prueba_sec=prueba_lab("pt"), servicios_sec=que_hacemos("pt", "../"), escaneo_href="escaneo/", franja_aria="Mercado cripto ao vivo: preço e variação em 24 horas", cta_escaneo="Tem um site? Escaneie grátis", cta_serv="Ver serviços", cta_lab="Ver o laboratório", cta_mercado="Mercado ao vivo",
     c_lista="".join([serv("lupa", '<a href="auditoria-robos/">Auditoria de estratégias e robôs</a>', "Disponível", "ok"), serv("bot", "Robôs para Binance", "Disponível", "ok"),
                      serv("panel", "Dashboards e capacitação", "Disponível", "ok"), serv("codigo", '<a href="../laboratorio/vale-agm/">Tokenização de vales e garantias para comércios</a>', "Disponível", "ok"),
                      serv("muestra", '<a href="parcerias/">Parcerias com marcas (testes reais)</a>', "Disponível", "ok"),
@@ -1036,7 +1073,7 @@ EN = dict(ES,
     c_t="Data and automation", c_chip="Services",
     c_que="Bots, audits and dashboards built with the same methodology as the lab.",
     c_prob="automating and measuring your trading without relying on promises.",
-    servicios_sec=que_hacemos("en", "../"), escaneo_href="../escaneo/", franja_aria="Live crypto market: price and 24-hour change", cta_escaneo="Have a website? Scan it for free", cta_serv="See services", cta_lab="See the lab", cta_mercado="Live market",
+    prueba_sec=prueba_lab("en"), servicios_sec=que_hacemos("en", "../"), escaneo_href="../escaneo/", franja_aria="Live crypto market: price and 24-hour change", cta_escaneo="Have a website? Scan it for free", cta_serv="See services", cta_lab="See the lab", cta_mercado="Live market",
     c_lista="".join([serv("lupa", '<a href="bot-audit/">Strategy and bot audits</a>', "Available", "ok"), serv("bot", "Binance bots", "Available", "ok"),
                      serv("panel", "Dashboards and training", "Available", "ok"), serv("codigo", '<a href="../laboratorio/vale-agm/">Tokenized vouchers and warranties for stores</a>', "Available", "ok"),
                      serv("muestra", '<a href="partnerships/">Brand partnerships (real tests)</a>', "Available", "ok"),
