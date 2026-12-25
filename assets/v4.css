@@ -868,3 +868,6 @@ h2.t, .snap .intro h2, .radar-cab h2, .registro h2 { letter-spacing: -.03em; }
 @media (max-width: 860px) { .favs-invita { grid-template-columns: 1fr; } }
 @media (max-width: 520px) { .fi-graf { height: 160px; } .fi-burbuja { max-width: 78%; padding: 7px 9px; } .fi-texto h4 { font-size: 1.1rem; } }
 @media (prefers-reduced-motion: reduce) { .fi-punto::after { animation: none; opacity: 0; } }
+
+/* gráfico pasivo hasta el primer clic: la página sigue desplazándose con la rueda */
+.panel-m .widget.pasivo::after { content: ""; position: absolute; inset: 0; z-index: 2; cursor: pointer; }
