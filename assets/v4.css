@@ -875,3 +875,17 @@ h2.t, .snap .intro h2, .radar-cab h2, .registro h2 { letter-spacing: -.03em; }
 /* portada: tercera acción discreta (escaneo) para que el botón principal sea coherente con el título */
 .hero .hero-otro { align-self: center; font-size: .92rem; color: var(--suave); text-decoration: none; padding: 8px 4px; }
 .hero .hero-otro:hover { color: var(--texto); text-decoration: underline; }
+
+/* franja de mercado (assets/franja.js): precio, variación y minigráfico de las criptos principales */
+.franja { border-bottom: 1px solid var(--borde); background: var(--fondo2, var(--sup)); min-height: 58px; }
+.franja .fr-in { max-width: 1180px; margin: 0 auto; padding: 0 20px; display: flex; gap: 8px; align-items: stretch; overflow-x: auto; scrollbar-width: none; }
+.franja .fr-in::-webkit-scrollbar { display: none; }
+.fr-i { flex: 0 0 auto; display: grid; grid-template-columns: auto auto; grid-template-areas: "s g" "p g" "c g"; column-gap: 12px; align-items: center; padding: 8px 14px; text-decoration: none; border-right: 1px solid var(--borde); min-width: 150px; }
+.fr-i:hover { background: rgba(63, 224, 255, .06); }
+.fr-i .fr-s { grid-area: s; font: 600 .74rem var(--mono, monospace); letter-spacing: .06em; color: var(--suave); }
+.fr-i .fr-p { grid-area: p; font: 600 .95rem var(--sans); color: var(--texto); }
+.fr-i .fr-c { grid-area: c; font: 600 .74rem var(--mono, monospace); }
+.fr-i .fr-g { grid-area: g; width: 64px; height: 30px; }
+.fr-i .fr-g svg { width: 100%; height: 100%; display: block; }
+.franja:not(.lista) .fr-in::before { content: ""; flex: 1; margin: 18px 0; border-radius: 6px; background: linear-gradient(90deg, var(--sup), var(--borde), var(--sup)); opacity: .5; }
+@media (max-width: 680px) { .fr-i { min-width: 138px; padding: 7px 10px; } .franja .fr-in { padding: 0 8px; } }
