@@ -430,6 +430,23 @@
     pintarEst(); setInterval(pintarEst, 5000);
   }
 
+  // secciones largas: se muestran recortadas con «Ver más» para acortar la portada (sin JS se ven completas)
+  [["#defi", 620], ["#productos", 700]].forEach(([sel, max]) => {
+    const c = $(sel + " > .c"); if (!c) return;
+    const resto = [...c.children].filter((e) => !e.classList.contains("cab")); if (!resto.length) return;
+    const cuerpo = document.createElement("div"); cuerpo.className = "colapsa"; cuerpo.style.setProperty("--max", max + "px");
+    cuerpo.id = "colapsa-" + sel.slice(1);
+    resto.forEach((e) => cuerpo.appendChild(e)); c.appendChild(cuerpo);
+    const b = document.createElement("button"); b.type = "button"; b.className = "btn colapsa-btn";
+    b.setAttribute("aria-controls", cuerpo.id); b.setAttribute("aria-expanded", "false");
+    const txt = { mas: PT ? "Ver mais" : EN ? "Show more" : "Ver más", menos: PT ? "Ver menos" : EN ? "Show less" : "Ver menos" };
+    b.textContent = txt.mas;
+    const abrir = (v) => { cuerpo.classList.toggle("abierto", v); b.setAttribute("aria-expanded", String(v)); b.textContent = v ? txt.menos : txt.mas; };
+    b.addEventListener("click", () => { const v = !cuerpo.classList.contains("abierto"); abrir(v); if (!v) c.parentElement.scrollIntoView({ block: "start" }); });
+    cuerpo.addEventListener("focusin", () => abrir(true));   // el teclado nunca queda dentro de una zona recortada
+    c.appendChild(b);
+  });
+
   // gráficos de TradingView: la rueda del mouse no los captura hasta que el visitante hace clic (evita atrapar el scroll de la página)
   $$(".panel-m .widget").forEach((w) => {
     w.classList.add("pasivo");
