@@ -40,7 +40,7 @@ svg.ic { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-wid
 .btn:hover { border-color: var(--gris); transform: translateY(-1px); }
 .btn.p { background: var(--cian); border-color: var(--cian); color: #04121c; }
 .btn.p:hover { background: var(--cian2); }
-.btn.wa { background: #1b8f52; border-color: #1b8f52; color: #fff; }
+.btn.wa { background: #14703f; border-color: #14703f; color: #fff; }  /* contraste ≥ 5:1 con texto blanco */
 .btn.ch { padding: 8px 14px; font-size: .84rem; }
 .btn svg.ic { width: 18px; height: 18px; }
 .enl { color: var(--cian); text-decoration: none; font-weight: 600; font-size: .9rem; display: inline-flex; gap: 6px; align-items: center; }

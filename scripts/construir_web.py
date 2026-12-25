@@ -62,6 +62,7 @@ PLANTILLA = """<!doctype html>
 <meta property="og:type" content="website">
 <meta property="og:locale" content="{{og_locale}}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://wiqonlab.com/assets/og.png">
 <meta name="theme-color" content="#060b14">
 <link rel="canonical" href="{{url}}">
 <link rel="alternate" hreflang="es" href="https://wiqonlab.com/">
@@ -519,9 +520,9 @@ QUE_HACEMOS = {
     "es": ("Qué hacemos", "Seguridad, automatización y finanzas medidas. Cada servicio con su precio a la vista: documentamos, no prometemos.", "Ver más", [
         ("ciberseguridad", "Ciberseguridad", "Vemos tu sitio como lo ve un atacante, antes que él.", "Escaneo gratis · revisión US$ 120 · vigilancia US$ 30/mes", "escaneo/", ""),
         ("postcuantico", "Cifrado postcuántico", "Lo que hoy cifrás sigue secreto cuando lleguen las computadoras cuánticas (ML-KEM, NIST).", "US$ 190 por servidor o sitio", "postcuantico/", "Nuevo"),
-        ("automatizacion", "Automatización y datos", "Bots, paneles y flujos que trabajan solos y se pueden medir.", "Presupuesto sin costo", "automatizacion/", ""),
+        ("automatizacion", "Automatización y datos", "Bots, paneles y flujos que trabajan solos y se pueden medir.", "Presupuesto gratis", "automatizacion/", ""),
         ("auditoria", "Auditoría de bots", "Antes de pagarle a un bot, medimos si de verdad gana.", "Desde USD 80", "auditoria-bots/", ""),
-        ("tokenizacion", "Tokenización", "Vales, garantías y puntos de tu comercio en blockchain (Ley 7572).", "Presupuesto sin costo", "laboratorio/vale-agm/", ""),
+        ("tokenizacion", "Tokenización", "Vales, garantías y puntos de tu comercio en blockchain (Ley 7572).", "Presupuesto gratis", "laboratorio/vale-agm/", ""),
         ("shield", "WIQON Shield", "Corta el riesgo de forma automática en MetaTrader 5.", "Demo gratis · licencia desde USD 59/año", "shield/", ""),
         ("laboratorio", "Laboratorio", "Más de 20 estrategias probadas con costos reales y resultados abiertos.", "Gratis con tu cuenta", "#laboratorio", ""),
         ("libro", "Libro", "«¿Ventaja o suerte?»: cómo distinguir una estrategia real de una racha.", "USD 9,99", "libro/", "")]),
@@ -652,7 +653,7 @@ ES = dict(ICONOS,
     tv_t="Gráfico interactivo", tv_nota="Gráfico de", tv_af="enlace de afiliado", tv_link=TV, tv_locale="es",
     lang="es", r="", inicio="./", url="https://wiqonlab.com/", og_locale="es_LA", prioridad="PY", canal="wiqonlab",
     titulo="WIQON — Probamos estrategias con datos reales",
-    descripcion="Laboratorio de trading de Paraguay y Brasil: probamos estrategias con costos reales, publicamos los resultados y construimos herramientas con lo que sobrevive, como WIQON Shield.",
+    descripcion="Laboratorio de trading de Paraguay y Brasil: probamos estrategias con costos reales, publicamos los resultados y construimos herramientas, como WIQON Shield.",
     saltar="Saltar a los productos", nav_aria="Secciones", idioma_aria="Idioma",
     n_prod="Productos", n_lab="Laboratorio", n_datos="Datos", n_serv="Servicios", n_noticias="Noticias",
     es_on='class="on"', br_on="", en_on="", r_1a="1A", cta_nav="Probar Shield gratis", cta_nav_href="shield/",
@@ -809,7 +810,7 @@ BR = dict(ICONOS,
     tv_t="Gráfico interativo", tv_nota="Gráfico da", tv_af="link de afiliado", tv_link=TV, tv_locale="br",
     lang="pt-BR", r="../", inicio="./", url="https://wiqonlab.com/br/", og_locale="pt_BR", prioridad="BR", canal="wiqonbr",
     titulo="WIQON Brasil — Testamos estratégias com dados reais",
-    descripcion="Laboratório de trading da fronteira Brasil–Paraguai: testamos estratégias com custos reais, publicamos os resultados e construímos ferramentas com o que sobrevive, como o WIQON Shield.",
+    descripcion="Laboratório de trading Brasil–Paraguai: testamos estratégias com custos reais, publicamos os resultados e criamos ferramentas, como o WIQON Shield.",
     saltar="Ir para os produtos", nav_aria="Seções", idioma_aria="Idioma",
     n_prod="Produtos", n_lab="Laboratório", n_datos="Dados", n_serv="Serviços", n_noticias="Notícias",
     es_on="", br_on='class="on"', en_on="", r_1a="1A", cta_nav="WIQON Shield", cta_nav_href="#shield",
@@ -975,7 +976,7 @@ EN = dict(ES,
     tv_t="Interactive chart", tv_nota="Chart by", tv_af="affiliate link", tv_locale="en",
     lang="en", r="../", inicio="./", url="https://wiqonlab.com/en/", og_locale="en_US", prioridad="PY", canal="wiqonlab",
     titulo="WIQON — We test trading strategies with real data",
-    descripcion="A trading lab from Paraguay and Brazil: we test strategies with real costs, publish the results and build tools from what survives, like WIQON Shield.",
+    descripcion="A trading lab from Paraguay and Brazil: we test strategies with real costs, publish the results and build tools like WIQON Shield.",
     saltar="Skip to products", nav_aria="Sections", idioma_aria="Language",
     n_prod="Products", n_lab="Lab", n_datos="Data", n_serv="Services", n_noticias="News",
     es_on="", br_on="", en_on='class="on"', r_1a="1Y", cta_nav="Try Shield free", cta_nav_href="shield/",
