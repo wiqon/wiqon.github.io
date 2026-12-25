@@ -27,6 +27,8 @@ jobs:
       url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 0   # historial completo: el sitemap usa la fecha real del último cambio de cada página
       - uses: actions/setup-python@v6
         with:
           python-version: "3.12"
