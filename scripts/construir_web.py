@@ -739,7 +739,7 @@ ES = dict(ICONOS,
             '<div class="comp" style="margin-top:6px"><div><span class="lbl">Regla</span><div class="num" style="font-size:1.15rem">56,6%<small>anual</small></div><div class="barra-c"><i style="width:100%;background:var(--cian)"></i></div></div>'
             '<div><span class="lbl">Mantener</span><div class="num" style="font-size:1.15rem">37,3%<small>anual</small></div><div class="barra-c"><i style="width:66%;background:var(--gris2)"></i></div></div></div></div>'
             '<div class="tags"><span>Costos incluidos</span><span>Fuera de muestra</span><span>Histórico + real</span></div>'),
-    a_cta="Ver resultados", a_lim="Resultados pasados no garantizan los futuros.",
+    a_cta="Ver resultados", a_lim="Un solo activo (BTC) y un solo período: de 20+ ideas probadas, sobrevivió 1. Resultados pasados no garantizan los futuros.",
     b_chip="Expert Advisor · disponible", b_chip_cls="ok",
     b_que="Gestión de riesgo automática para MetaTrader 5: mantiene la posición en BTC mientras la tendencia sigue y la cierra cuando se rompe.",
     b_prob="no quedarse comprado durante una caída larga, con una regla clara y sin decisiones impulsivas.",
@@ -747,7 +747,7 @@ ES = dict(ICONOS,
             '<ul><li>Regla: cierre &gt; media 100</li><li>Decide con vela cerrada</li><li>Solo comprado, sin apalancamiento propio</li><li>Panel de estado en el gráfico</li></ul>'
             '<div class="comp" style="margin-top:12px;font-family:var(--sans)"><div><span class="lbl">Caída máx. Shield</span><div class="num" style="font-size:1.15rem">39%</div><div class="barra-c"><i style="width:58%;background:var(--sube)"></i></div></div>'
             '<div><span class="lbl">Caída máx. mantener</span><div class="num" style="font-size:1.15rem">67%</div><div class="barra-c"><i style="width:100%;background:var(--baja)"></i></div></div></div>'
-            '<p class="limite" style="margin-top:8px;font-family:var(--sans)">Prueba con costos reales de un broker, 2022-2026. Los swaps redujeron un tercio de la ventaja.</p>'),
+            '<p class="limite" style="margin-top:8px;font-family:var(--sans)">Prueba con costos reales de un broker, 2022-2026: 33 operaciones, solo 21 % ganadoras. Los swaps redujeron un tercio de la ventaja.</p>'),
     b_href="shield/", b_cta="Demo gratis y planes", b_lim="No garantiza ganancias.",
     c_t="Datos y automatización", c_chip="Servicios",
     c_que="Bots, auditorías y paneles hechos con la misma metodología del laboratorio.",
@@ -896,7 +896,7 @@ BR = dict(ICONOS,
             '<div class="comp" style="margin-top:6px"><div><span class="lbl">Regra</span><div class="num" style="font-size:1.15rem">56,6%<small>ao ano</small></div><div class="barra-c"><i style="width:100%;background:var(--cian)"></i></div></div>'
             '<div><span class="lbl">Segurar</span><div class="num" style="font-size:1.15rem">37,3%<small>ao ano</small></div><div class="barra-c"><i style="width:66%;background:var(--gris2)"></i></div></div></div></div>'
             '<div class="tags"><span>Custos incluídos</span><span>Fora da amostra</span><span>Histórico + real</span></div>'),
-    a_cta="Ver resultados", a_lim="Resultados passados não garantem os futuros.",
+    a_cta="Ver resultados", a_lim="Um só ativo (BTC) e um só período: de 20+ ideias testadas, sobreviveu 1. Resultados passados não garantem os futuros.",
     b_chip="Expert Advisor · em breve no Brasil", b_chip_cls="pronto",
     b_que="Gestão de risco automática para MetaTrader 5: mantém a posição em BTC enquanto a tendência continua e fecha quando ela quebra.",
     b_prob="não ficar comprado durante uma queda longa, com uma regra clara e sem decisões impulsivas.",
@@ -904,7 +904,7 @@ BR = dict(ICONOS,
             '<ul><li>Regra: fechamento &gt; média 100</li><li>Decide com candle fechado</li><li>Só comprado, sem alavancagem própria</li><li>Painel de estado no gráfico</li></ul>'
             '<div class="comp" style="margin-top:12px;font-family:var(--sans)"><div><span class="lbl">Queda máx. Shield</span><div class="num" style="font-size:1.15rem">39%</div><div class="barra-c"><i style="width:58%;background:var(--sube)"></i></div></div>'
             '<div><span class="lbl">Queda máx. segurar</span><div class="num" style="font-size:1.15rem">67%</div><div class="barra-c"><i style="width:100%;background:var(--baja)"></i></div></div></div>'
-            '<p class="limite" style="margin-top:8px;font-family:var(--sans)">Teste com custos reais de uma corretora, 2022-2026. Os swaps reduziram um terço da vantagem.</p>'),
+            '<p class="limite" style="margin-top:8px;font-family:var(--sans)">Teste com custos reais de uma corretora, 2022-2026: 33 operações, só 21 % vencedoras. Os swaps reduziram um terço da vantagem.</p>'),
     b_href=f"{WA}?text=Ol%C3%A1%20WIQON%2C%20quero%20entrar%20na%20lista%20do%20WIQON%20Shield.", b_cta="Entrar na lista", b_lim="Não garante lucro.",
     c_t="Dados e automação", c_chip="Serviços",
     c_que="Robôs, auditorias e painéis feitos com a mesma metodologia do laboratório.",
@@ -1061,14 +1061,14 @@ EN = dict(ES,
         .replace("Filtro de tendencia BTC · 2018-2026, con costos", "BTC trend filter · 2018-2026, with costs").replace(">Regla<", ">Rule<")
         .replace("56,6%<small>anual", "56.6%<small>per year").replace("37,3%<small>anual", "37.3%<small>per year").replace(">Mantener<", ">Buy &amp; hold<")
         .replace("Costos incluidos", "Costs included").replace("Fuera de muestra", "Out of sample").replace("Histórico + real", "Historical + live"),
-    a_cta="See results", a_lim="Past results do not guarantee future results.",
+    a_cta="See results", a_lim="One asset (BTC) and one period: of 20+ ideas tested, 1 survived. Past results do not guarantee future results.",
     b_chip="Expert Advisor · available",
     b_que="Automatic risk management for MetaTrader 5: it keeps the BTC position while the trend holds and closes it when the trend breaks.",
     b_prob="not staying long through a long crash, with a clear rule and no impulsive decisions.",
     b_evid=ES["b_evid"].replace("Regla: cierre &gt; media 100", "Rule: close &gt; 100-day average").replace("Decide con vela cerrada", "Decides on the closed candle")
         .replace("Solo comprado, sin apalancamiento propio", "Long only, no leverage of its own").replace("Panel de estado en el gráfico", "Status panel on the chart")
         .replace("Caída máx. Shield", "Max drawdown Shield").replace("Caída máx. mantener", "Max drawdown buy &amp; hold")
-        .replace("Prueba con costos reales de un broker, 2022-2026. Los swaps redujeron un tercio de la ventaja.", "Test with a real broker's costs, 2022-2026. Swaps cut the edge by a third."),
+        .replace("Prueba con costos reales de un broker, 2022-2026: 33 operaciones, solo 21 % ganadoras. Los swaps redujeron un tercio de la ventaja.", "Test with a real broker's costs, 2022-2026: 33 trades, only 21% winners. Swaps cut the edge by a third."),
     b_href="shield/", b_cta="Free demo and plans", b_lim="Does not guarantee profits.",
     c_t="Data and automation", c_chip="Services",
     c_que="Bots, audits and dashboards built with the same methodology as the lab.",
