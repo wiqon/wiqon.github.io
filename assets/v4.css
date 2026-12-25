@@ -889,3 +889,10 @@ h2.t, .snap .intro h2, .radar-cab h2, .registro h2 { letter-spacing: -.03em; }
 .fr-i .fr-g svg { width: 100%; height: 100%; display: block; }
 .franja:not(.lista) .fr-in::before { content: ""; flex: 1; margin: 18px 0; border-radius: 6px; background: linear-gradient(90deg, var(--sup), var(--borde), var(--sup)); opacity: .5; }
 @media (max-width: 680px) { .fr-i { min-width: 138px; padding: 7px 10px; } .franja .fr-in { padding: 0 8px; } }
+
+/* secciones largas recortadas con «Ver más» (assets/v4.js) */
+.colapsa { position: relative; max-height: var(--max, 640px); overflow: hidden; }
+.colapsa::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 120px; pointer-events: none; background: linear-gradient(to bottom, transparent, var(--fondo, #060b14)); }
+.colapsa.abierto { max-height: none; overflow: visible; }
+.colapsa.abierto::after { display: none; }
+.colapsa-btn { display: block; margin: 18px auto 0; }
