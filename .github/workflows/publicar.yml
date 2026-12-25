@@ -71,6 +71,8 @@ jobs:
       - name: llms.txt y precios.md para asistentes de IA (se leen de las páginas)
         run: python scripts/construir_llms.py
         continue-on-error: true
+      - name: Migas de pan y botón de volver en las páginas internas
+        run: python scripts/navegacion_web.py
       - name: Política de seguridad (CSP) en todas las páginas, después de los generadores
         run: python scripts/seguridad_web.py
       - uses: actions/configure-pages@v6

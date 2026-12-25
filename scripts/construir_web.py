@@ -105,8 +105,9 @@ PLANTILLA = """<!doctype html>
       <h1 id="h1">{{h1a}}</h1>
       <p class="sub">{{sub}}</p>
       <div class="acc">
-        <a class="btn p" href="{{escaneo_href}}">{{cta_escaneo}}</a>
-        <a class="btn" href="#servicios">{{cta_serv}}</a>
+        <a class="btn p" href="#laboratorio">{{cta_lab}}</a>
+        <a class="btn" href="#mercado">{{cta_mercado}}</a>
+        <a class="enl hero-otro" href="{{escaneo_href}}">{{cta_escaneo}} →</a>
       </div>
       <div class="rio-lectura" aria-live="polite">
         <div class="rio-dato"><b id="rio-precio">—</b><span>{{rio_precio}}</span></div>
@@ -711,7 +712,7 @@ ES = dict(ICONOS,
     c_t="Datos y automatización", c_chip="Servicios",
     c_que="Bots, auditorías y paneles hechos con la misma metodología del laboratorio.",
     c_prob="automatizar y medir tu operativa sin depender de promesas.",
-    servicios_sec=que_hacemos("es", ""), escaneo_href="escaneo/", cta_escaneo="Escaneá tu web gratis", cta_serv="Ver servicios",
+    servicios_sec=que_hacemos("es", ""), escaneo_href="escaneo/", cta_escaneo="¿Tenés un sitio? Escanealo gratis", cta_serv="Ver servicios", cta_lab="Ver el laboratorio", cta_mercado="Mercado en vivo",
     c_lista="".join([serv("lupa", '<a href="auditoria-bots/">Auditoría de estrategias y bots</a>', "Disponible", "ok"), serv("bot", "Bots para Binance", "Disponible", "ok"),
                      serv("panel", "Dashboards y capacitación", "Disponible", "ok"), serv("codigo", '<a href="laboratorio/vale-agm/">Tokenización de vales y garantías para comercios</a>', "Disponible", "ok"),
                      serv("muestra", '<a href="colaboraciones/">Colaboraciones con marcas (pruebas reales)</a>', "Disponible", "ok"),
@@ -868,7 +869,7 @@ BR = dict(ICONOS,
     c_t="Dados e automação", c_chip="Serviços",
     c_que="Robôs, auditorias e painéis feitos com a mesma metodologia do laboratório.",
     c_prob="automatizar e medir a sua operação sem depender de promessas.",
-    servicios_sec=que_hacemos("pt", "../"), escaneo_href="escaneo/", cta_escaneo="Escaneie o seu site grátis", cta_serv="Ver serviços",
+    servicios_sec=que_hacemos("pt", "../"), escaneo_href="escaneo/", cta_escaneo="Tem um site? Escaneie grátis", cta_serv="Ver serviços", cta_lab="Ver o laboratório", cta_mercado="Mercado ao vivo",
     c_lista="".join([serv("lupa", '<a href="auditoria-robos/">Auditoria de estratégias e robôs</a>', "Disponível", "ok"), serv("bot", "Robôs para Binance", "Disponível", "ok"),
                      serv("panel", "Dashboards e capacitação", "Disponível", "ok"), serv("codigo", '<a href="../laboratorio/vale-agm/">Tokenização de vales e garantias para comércios</a>', "Disponível", "ok"),
                      serv("muestra", '<a href="parcerias/">Parcerias com marcas (testes reais)</a>', "Disponível", "ok"),
@@ -1032,7 +1033,7 @@ EN = dict(ES,
     c_t="Data and automation", c_chip="Services",
     c_que="Bots, audits and dashboards built with the same methodology as the lab.",
     c_prob="automating and measuring your trading without relying on promises.",
-    servicios_sec=que_hacemos("en", "../"), escaneo_href="../escaneo/", cta_escaneo="Scan your website for free", cta_serv="See services",
+    servicios_sec=que_hacemos("en", "../"), escaneo_href="../escaneo/", cta_escaneo="Have a website? Scan it for free", cta_serv="See services", cta_lab="See the lab", cta_mercado="Live market",
     c_lista="".join([serv("lupa", '<a href="bot-audit/">Strategy and bot audits</a>', "Available", "ok"), serv("bot", "Binance bots", "Available", "ok"),
                      serv("panel", "Dashboards and training", "Available", "ok"), serv("codigo", '<a href="../laboratorio/vale-agm/">Tokenized vouchers and warranties for stores</a>', "Available", "ok"),
                      serv("muestra", '<a href="partnerships/">Brand partnerships (real tests)</a>', "Available", "ok"),

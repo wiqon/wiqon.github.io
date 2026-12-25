@@ -871,3 +871,7 @@ h2.t, .snap .intro h2, .radar-cab h2, .registro h2 { letter-spacing: -.03em; }
 
 /* gráfico pasivo hasta el primer clic: la página sigue desplazándose con la rueda */
 .panel-m .widget.pasivo::after { content: ""; position: absolute; inset: 0; z-index: 2; cursor: pointer; }
+
+/* portada: tercera acción discreta (escaneo) para que el botón principal sea coherente con el título */
+.hero .hero-otro { align-self: center; font-size: .92rem; color: var(--suave); text-decoration: none; padding: 8px 4px; }
+.hero .hero-otro:hover { color: var(--texto); text-decoration: underline; }
