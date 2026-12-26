@@ -87,11 +87,12 @@ COTIZ = [
                  faq=[("¿Qué es la PTAX?", "La tasa de cambio de referencia del Banco Central do Brasil, calculada con las operaciones del mercado interbancario."),
                       ("¿De dónde sale este valor?", "De la API pública Olinda del Banco Central do Brasil."),
                       ("¿Es el precio de la tarjeta de crédito?", "No. Es una referencia; tarjetas y bancos aplican su propio tipo de cambio y comisiones.")]),
-         pt=dict(h1="Dólar hoje: cotação PTAX do Banco Central do Brasil", kw="dólar PTAX hoje, cotação do dólar",
+         pt=dict(h1="Dólar PTAX hoje: cotação do Banco Central do Brasil", kw="dólar PTAX hoje, cotação do dólar",
                  corto="USD/BRL", que="quantos reais vale um dólar segundo a PTAX, a taxa de referência do Banco Central do Brasil (BCB)",
                  explica=["A <strong>PTAX</strong> é a cotação de referência calculada pelo Banco Central do Brasil com as operações do mercado interbancário. É usada em contratos, na liquidação de derivativos e como referência contábil.",
                           "Mostramos a PTAX de fechamento (ou a última publicada no dia). Cartões, bancos e casas de câmbio aplicam o próprio preço."],
-                 faq=[("O que é a PTAX?", "A taxa de câmbio de referência do Banco Central do Brasil, calculada com as operações do mercado interbancário."),
+                 faq=[("O que é a PTAX?", "A taxa de câmbio de referência do Banco Central do Brasil (Bacen), calculada com as operações do mercado interbancário."),
+                      ("PTAX e dólar comercial são a mesma coisa?", "Não. O dólar comercial muda a cada negócio durante o dia; a PTAX é uma média que o Banco Central calcula com consultas ao mercado e publica nos dias úteis."),
                       ("De onde vem este valor?", "Da API pública Olinda do Banco Central do Brasil."),
                       ("É o dólar do cartão de crédito?", "Não. É uma referência; cartões e bancos aplicam o próprio câmbio e taxas.")])),
     dict(slug="dolar-peso-argentino", fuente="bcra", moneda="USD", dec=2, pre="AR$ ",
@@ -113,9 +114,9 @@ COTIZ = [
 
 # Conversión rápida y textos que dependen de la moneda (símbolo y nombre de cada lado)
 CONV = {
-    "dolar-guarani": dict(base="US$ ", ida=[1, 10, 100, 1000], vuelta=[100000, 500000, 1000000],
+    "dolar-guarani": dict(base="US$ ", ida=[1, 10, 50, 100, 200, 500, 1000], vuelta=[100000, 500000, 1000000],
                           es=("dólares", "guaraníes", "el dólar"), pt=("dólares", "guaranis", "o dólar")),
-    "real-guarani": dict(base="R$ ", ida=[1, 10, 100, 1000], vuelta=[100000, 500000, 1000000],
+    "real-guarani": dict(base="R$ ", ida=[1, 10, 50, 100, 200, 500, 1000], vuelta=[100000, 500000, 1000000],
                          es=("reales", "guaraníes", "el real"), pt=("reais", "guaranis", "o real")),
     "dolar-real": dict(base="US$ ", ida=[1, 10, 100, 1000], vuelta=[100, 1000, 5000],
                        es=("dólares", "reales", "el dólar"), pt=("dólares", "reais", "o dólar")),
@@ -311,7 +312,7 @@ NORMAS = [
                       ("Vale para quem mora no Brasil?", "Não. É uma lei paraguaia; no Brasil, o tema é da CVM.")])),
     dict(slug="bcb-519-520-521-activos-virtuales",
          es=dict(h1="Resoluciones BCB 519, 520 y 521: las nuevas reglas de cripto en Brasil",
-                 desc="Qué cambian las Resoluciones BCB 519, 520 y 521 para las prestadoras de servicios de activos virtuales en Brasil, vigentes desde el 1 de octubre de 2026.",
+                 desc="Resoluciones BCB 519, 520 y 521 en claro: qué regula cada una, a qué exchanges alcanzan, desde cuándo rigen y qué cambia si usás cripto en Brasil.",
                  cuerpo=f"""<p>El <strong>Banco Central do Brasil</strong> reguló a las <strong>prestadoras de servicios de activos virtuales (PSAV)</strong>, es decir, exchanges y empresas que custodian o intermedian criptoactivos para clientes en Brasil.</p>
 <h2>Qué dice cada resolución</h2>
 <ul><li><a href="{BCB_RES.format(n=519)}" target="_blank" rel="noopener"><strong>Resolución BCB 519</strong></a> y <a href="{BCB_RES.format(n=520)}" target="_blank" rel="noopener"><strong>520</strong></a>: el proceso de autorización, la gobernanza y el funcionamiento de las prestadoras.</li>
@@ -326,7 +327,7 @@ NORMAS = [
                       ("¿A quién alcanzan?", "A las prestadoras de servicios de activos virtuales que atienden clientes en Brasil."),
                       ("¿Qué es una billetera de autocustodia?", "Una billetera en la que vos controlás las claves, sin un exchange de por medio.")]),
          pt=dict(h1="Resoluções BCB 519, 520 e 521: as novas regras de cripto no Brasil",
-                 desc="O que mudam as Resoluções BCB 519, 520 e 521 para as prestadoras de serviços de ativos virtuais, em vigor desde 1º de outubro de 2026.",
+                 desc="Resoluções BCB 519, 520 e 521 em linguagem clara: o que cada uma regula, quais exchanges (SPSAV) alcançam, desde quando valem e o que muda para você.",
                  cuerpo=f"""<p>O <strong>Banco Central do Brasil</strong> regulou as <strong>prestadoras de serviços de ativos virtuais (PSAV)</strong>: exchanges e empresas que custodiam ou intermediam criptoativos para clientes no Brasil.</p>
 <h2>O que diz cada resolução</h2>
 <ul><li><a href="{BCB_RES.format(n=519)}" target="_blank" rel="noopener"><strong>Resolução BCB 519</strong></a> e <a href="{BCB_RES.format(n=520)}" target="_blank" rel="noopener"><strong>520</strong></a>: processo de autorização, governança e funcionamento das prestadoras.</li>
@@ -426,12 +427,13 @@ PAGINA = """<!doctype html>
 # El H1 de la página no cambia; el <title> (lo que muestra Google) se acorta para que no lo corte (~60 caracteres).
 TITULOS_CORTOS = {
     "Dólar oficial en Argentina hoy: tipo de cambio de referencia del BCRA": "Dólar oficial en Argentina hoy: referencia del BCRA",
-    "Dólar hoy en Brasil: cotización PTAX del Banco Central do Brasil": "Dólar hoy en Brasil: cotización PTAX del Banco Central",
-    "Real hoy en Paraguay: cotización del real brasileño en guaraníes": "Real hoy en Paraguay: cotización en guaraníes | WIQON",
-    "Resoluciones BCB 519, 520 y 521: las nuevas reglas de cripto en Brasil": "BCB 519, 520 y 521: las nuevas reglas cripto de Brasil",
+    "Dólar hoy en Brasil: cotización PTAX del Banco Central do Brasil": "Dólar PTAX hoy en Brasil: cotización del Banco Central",
+    "Dólar PTAX hoje: cotação do Banco Central do Brasil": "PTAX hoje: cotação do dólar no Banco Central | WIQON",
+    "Real hoy en Paraguay: cotización del real brasileño en guaraníes": "Real a guaraní hoy: cotización en Paraguay | WIQON",
+    "Resoluciones BCB 519, 520 y 521: las nuevas reglas de cripto en Brasil": "Resoluciones BCB 519, 520 y 521: qué cambia en cripto",
     "RG DNIT N.º 47/2026: qué hay que declarar de criptoactivos en Paraguay": "RG DNIT 47/2026: qué declarar de criptoactivos en Paraguay",
     "Dólar oficial na Argentina hoje: câmbio de referência do BCRA": "Dólar oficial na Argentina hoje: referência do BCRA",
-    "Resoluções BCB 519, 520 e 521: as novas regras de cripto no Brasil": "BCB 519, 520 e 521: as novas regras cripto do Brasil",
+    "Resoluções BCB 519, 520 e 521: as novas regras de cripto no Brasil": "Resolução BCB 519, 520 e 521: o que muda em cripto",
     "RG DNIT nº 47/2026: o que declarar de criptoativos no Paraguai": "RG DNIT 47/2026: o que declarar de criptoativos no Paraguai",
 }
 
@@ -441,6 +443,26 @@ def titulo_de(h1):
         return TITULOS_CORTOS[h1]
     t = f"{h1} | WIQON"
     return t if len(t) <= 60 else h1
+
+
+# Descripción para Google con el valor y la fecha del día: quien busca «ptax hoje» ve la respuesta en el resultado.
+DESC_VIVA = {
+    ("dolar-guarani", "es"): "Dólar en Paraguay: {v} al {f}, cotización oficial del BCP. Tabla de 1 a 1.000 dólares en guaraníes, gráfico de 30 días y promedios por mes.",
+    ("dolar-guarani", "pt"): "Dólar no Paraguai: {v} em {f}, cotação oficial do BCP. Tabela de 1 a 1.000 dólares em guaranis, gráfico de 30 dias e médias por mês.",
+    ("real-guarani", "es"): "1 real = {v} al {f}, cotización oficial del BCP. Cuánto son 50, 100, 200 y 500 reales en guaraníes, gráfico de 30 días y promedios.",
+    ("real-guarani", "pt"): "1 real = {v} em {f}, cotação oficial do BCP. Quanto são 50, 100, 200 e 500 reais em guaranis, gráfico de 30 dias e médias.",
+    ("dolar-real", "es"): "Dólar PTAX: {v} al {f}, según el Banco Central do Brasil. Últimas cotizaciones, gráfico de 30 días, promedio por mes y conversión.",
+    ("dolar-real", "pt"): "PTAX: {v} em {f}, segundo o Banco Central do Brasil. Últimas cotações, gráfico de 30 dias, média de cada mês e conversão rápida.",
+    ("dolar-peso-argentino", "es"): "Dólar oficial en Argentina: {v} al {f}, tipo de cambio de referencia del BCRA. Últimas cotizaciones, gráfico y promedios por mes.",
+    ("dolar-peso-argentino", "pt"): "Dólar oficial na Argentina: {v} em {f}, câmbio de referência do BCRA. Últimas cotações, gráfico de 30 dias e médias por mês.",
+}
+
+
+def desc_cotiz(c, idioma, v, f):
+    x = c[idioma]
+    if v and f and f.get("fecha"):
+        return DESC_VIVA[(c["slug"], idioma)].format(v=f'{c["pre"]}{num(v, c["dec"])}', f=fecha(f["fecha"]))
+    return f'{x["h1"]}. {x["que"][0].upper() + x["que"][1:]}.'
 
 
 def faq_bloques(items):
@@ -506,7 +528,7 @@ def main():
                       + c["fuente"] + '");const v=f&&f.valores.find(x=>x.moneda==="' + c["moneda"] + '");if(!v)return;'
                       'document.getElementById("valor").textContent="' + c["pre"] + '"+v.valor.toLocaleString("' + ("pt-BR" if idioma == "pt" else "es-PY") + '",{minimumFractionDigits:' + str(c["dec"]) + ',maximumFractionDigits:' + str(c["dec"]) + '});'
                       'const[a,m,dd]=f.fecha.split("-");document.getElementById("fecha").textContent=dd+"/"+m+"/"+a;}).catch(()=>{});</script>')
-            pag = PAGINA.format(lang=t["lang"], titulo=titulo_de(x["h1"]), desc=html.escape(f'{x["h1"]}. {x["que"][0].upper() + x["que"][1:]}.'), url=url, url_otro=url_otro,
+            pag = PAGINA.format(lang=t["lang"], titulo=titulo_de(x["h1"]), desc=html.escape(desc_cotiz(c, idioma, v, f)), url=url, url_otro=url_otro,
                                 hl=t["hreflang"], hl_otro=t["otro"], sitio=SITIO, r=r, r_home=r_home, volver=t["volver"], crear=t["crear"], inicio=t["inicio"],
                                 seccion=x["corto"], h1=x["h1"], cuerpo=cuerpo, cuenta_txt=t["cuenta_txt"], lab=t["lab"], faq_t=t["faq"], faq_html=fh, faq_json=fj,
                                 fuentes_t=t["fuentes"], fuentes_html=f'<li><a href="{(f or {}).get("url", "#")}" target="_blank" rel="noopener">{inst}</a></li>',

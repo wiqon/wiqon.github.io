@@ -116,7 +116,8 @@ def grid(lang):
     L = lang
     T = {
         "es": dict(
-            titulo="¿Funcionan los grid bots? 64 configuraciones probadas",
+            titulo="¿Son confiables los grid bots? Probamos 64 en datos reales", fechas=(PUBLICADO, "2026-12-26"), publicado="Publicado el 18 de octubre de 2026 · Actualizado el 26 de diciembre de 2026",
+            legit=("¿Son una estafa los grid bots?", ['La estrategia en sí no es una estafa: Binance, Pionex y otras plataformas conocidas la ofrecen, y las órdenes son reales. Lo engañoso suele ser la expectativa: el panel muestra la «ganancia del grid» y no lo que perdió el BTC comprado en las bajas.', 'Distinto es un sitio o una app que usa ese nombre para pedirte dinero. No evaluamos ninguna empresa llamada «Gridbot» o «Gridbots», así que no podemos decirte si una en particular es seria. Antes de depositar, revisá esto:'], ['Promete una ganancia fija o garantizada: ningún grid puede asegurarla.', 'Te pide enviar cripto a una billetera suya en vez de conectar tu propia cuenta de exchange.', 'Pide una clave API con permiso de retiro: un bot solo necesita leer y operar.', 'No dice qué empresa está detrás ni muestra resultados de la cuenta completa.', 'Pone trabas o cobra un «impuesto» para retirar: es una señal clásica de fraude.']),
             desc="Grid bot de spot en BTC/USDT con velas de 5 minutos de 2018 a 2026: ninguna de 64 configuraciones superó a comprar y mantener, y la «ganancia del grid» del panel no es el resultado de la cuenta.",
             miga="Grid bots", h1="¿Los grid bots funcionan? Probamos 64 configuraciones con datos reales",
             lead="Un grid bot compra cada vez que el precio baja un escalón y vende cuando sube al siguiente. Lo ofrecen Binance, Pionex, Bitsgap y Cryptohopper, y su panel casi siempre muestra ganancias. Lo probamos con datos reales de BTC/USDT, de 2018 a 2026, con las comisiones de Binance.",
@@ -146,7 +147,8 @@ def grid(lang):
                  ("¿Cuál fue la mejor configuración?", "Rango de ±30 %, 10 niveles y reinicio semanal: +12,4 % por año con una caída máxima de −48 %. Aun así quedó por debajo de comprar y mantener (+23,3 %)."),
                  ("¿Esto vale para Pionex, Bitsgap o Binance?", "La lógica es la misma en todas: probamos el grid geométrico de spot que usan. Cada plataforma tiene detalles propios (comisiones, reinicios automáticos); si querés medir el tuyo, lo auditamos con tus datos.")]),
         "pt-BR": dict(
-            titulo="Robôs de grid funcionam? 64 configurações testadas",
+            titulo="Robô de grid é confiável? Testamos 64 com dados reais", fechas=(PUBLICADO, "2026-12-26"), publicado="Publicado em 18 de outubro de 2026 · Atualizado em 26 de dezembro de 2026",
+            legit=("Robô de grid é golpe?", ['A estratégia em si não é golpe: Binance, Pionex e outras plataformas conhecidas a oferecem, e as ordens são reais. O que costuma enganar é a expectativa: o painel mostra o «lucro do grid» e não o que o BTC comprado nas quedas perdeu.', 'Outra coisa é um site ou app que usa esse nome para pedir dinheiro. Não avaliamos nenhuma empresa chamada «Gridbot» ou «Gridbots», então não podemos dizer se uma em particular é séria. Antes de depositar, confira:'], ['Promete lucro fixo ou garantido: nenhum grid pode assegurar isso.', 'Pede que você envie cripto para uma carteira deles em vez de conectar a sua própria conta na exchange.', 'Pede uma chave de API com permissão de saque: um robô só precisa ler e operar.', 'Não diz qual empresa está por trás nem mostra o resultado da conta inteira.', 'Dificulta o saque ou cobra um «imposto» para liberar: é um sinal clássico de fraude.']),
             desc="Robô de grid em spot no BTC/USDT com candles de 5 minutos de 2018 a 2026: nenhuma de 64 configurações superou comprar e segurar, e o «lucro do grid» do painel não é o resultado da conta.",
             miga="Robôs de grid", h1="Robôs de grid funcionam? Testamos 64 configurações com dados reais",
             lead="Um robô de grid compra toda vez que o preço cai um degrau e vende quando sobe para o seguinte. Binance, Pionex, Bitsgap e Cryptohopper oferecem, e o painel quase sempre mostra lucro. Testamos com dados reais de BTC/USDT, de 2018 a 2026, com as taxas da Binance.",
@@ -176,7 +178,8 @@ def grid(lang):
                  ("Qual foi a melhor configuração?", "Faixa de ±30%, 10 níveis e reinício semanal: +12,4% ao ano com queda máxima de −48%. Mesmo assim ficou abaixo de comprar e segurar (+23,3%)."),
                  ("Isso vale para Pionex, Bitsgap ou Binance?", "A lógica é a mesma em todas: testamos o grid geométrico em spot que elas usam. Cada plataforma tem detalhes próprios (taxas, reinícios automáticos); se quiser medir o seu, auditamos com os seus dados.")]),
         "en": dict(
-            titulo="Do grid bots work? We tested 64 settings on real data | WIQON",
+            titulo="Are grid bots legit? We tested 64 settings on real data", fechas=(PUBLICADO, "2026-12-26"), publicado="Published October 18, 2026 · Updated December 26, 2026",
+            legit=("Are grid bots legit?", ['The strategy itself is legitimate: Binance, Pionex and other well-known platforms offer it, and the orders are real. What misleads is the expectation: the dashboard shows «grid profit», not what the BTC bought on the way down lost.', "A website or app that uses the name to ask for your money is another matter. We have not reviewed any company called «Gridbot» or «Gridbots», so we can't tell you whether a particular one is trustworthy. Before you deposit, check for these warning signs:"], ['It promises a fixed or guaranteed return: no grid can assure that.', 'It asks you to send crypto to its wallet instead of connecting your own exchange account.', 'It wants an API key with withdrawal permission: a bot only needs to read and trade.', "It doesn't say which company is behind it or show full-account results.", 'It blocks withdrawals or charges a «tax» to release them: a classic sign of fraud.']),
             desc="Spot grid bot on BTC/USDT with 5-minute candles from 2018 to 2026: none of 64 settings beat buy and hold, and the dashboard's «grid profit» is not the account's result.",
             miga="Grid bots", h1="Do grid bots work? We tested 64 settings on real data",
             lead="A grid bot buys every time the price drops one step and sells when it rises to the next. Binance, Pionex, Bitsgap and Cryptohopper offer them, and the dashboard almost always shows profits. We tested it on real BTC/USDT data, from 2018 to 2026, with Binance fees.",
@@ -746,6 +749,15 @@ CSS = """
 """
 
 
+def bloque_legit(t):
+    """Sección opcional «¿son confiables?»: (título, párrafos, señales de alerta)."""
+    if "legit" not in t:
+        return ""
+    h, parrafos, senales = t["legit"]
+    return (f'<section class="lb-s"><h2>{h}</h2>' + "".join(f'<p style="margin-bottom:14px">{x}</p>' for x in parrafos)
+            + '<ul class="pun">' + "".join(f"<li>{x}</li>" for x in senales) + "</ul></section>\n")
+
+
 def raiz_rel(ruta):
     return "../" * ruta.count("/")
 
@@ -788,7 +800,7 @@ def pagina(lang, clave, contenido):
 <div class="corta"><b>{C["corta"]}</b><p>{t["corta"]}</p></div>
 {t["grafico"]}<p class="g-nota">{t["g_nota"]}</p>
 <ul class="cifras">{"".join(f"<li><b>{a}</b><span>{b}</span></li>" for a, b in t["cifras"])}</ul>
-<section class="lb-s"><h2>{t["metodo_t"]}</h2><ol>{"".join(f"<li>{x}</li>" for x in t["metodo"])}</ol></section>
+{bloque_legit(t)}<section class="lb-s"><h2>{t["metodo_t"]}</h2><ol>{"".join(f"<li>{x}</li>" for x in t["metodo"])}</ol></section>
 <section class="lb-s"><h2>{t["res_t"]}</h2>{t["res_html"]}</section>
 <section class="lb-s"><h2>{t["porque_t"]}</h2><ul class="pun">{"".join(f"<li>{x}</li>" for x in t["porque"])}</ul></section>
 <section class="lb-s"><h2>{t["anual_t"]}</h2>{t["anual_html"]}<p class="nota-t">{t["anual_n"]}</p></section>
