@@ -377,7 +377,9 @@
     if (!vs.length) return;
     const titulo = (t) => esc(t.replace(/#shorts/ig, "").replace(/^\s*t[íi]tulo:\s*/i, "").trim());
     const boton = (v, cal) => `<button class="vid" type="button" data-id="${esc(v.id)}" aria-label="${T.play}: ${titulo(v.titulo)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/${cal}.jpg" alt="" loading="lazy"><span class="play"></span></button>`;
-    const [p, ...r] = vs;
+    // cada portada muestra primero los videos en su idioma (el canal en español también publica en inglés)
+    const enIngles = (t) => (t.toLowerCase().match(/\b(the|one|it|your|fell|cut|how|what|why|is|of|and|to|we|with)\b/g) || []).length >= 2;
+    const [p, ...r] = [...vs.filter((v) => enIngles(v.titulo) === EN), ...vs.filter((v) => enIngles(v.titulo) !== EN)];
     $("#vid-principal").innerHTML = `${boton(p, "hqdefault")}<p class="vid-t">${titulo(p.titulo)}</p>`;
     $("#vid-lista").innerHTML = r.slice(0, 2).map((v) => `<li>${boton(v, "mqdefault")}<p>${titulo(v.titulo)}</p></li>`).join("");
     $$(".vid", vbox).forEach((b) => b.addEventListener("click", () => {
@@ -433,7 +435,7 @@
   // secciones largas: se muestran recortadas con «Ver más» para acortar la portada (sin JS se ven completas).
   // `un` = recorta ese elemento solo; si no, recorta lo que sigue a la cabecera de la sección. `movil` = solo en pantallas angostas.
   const movil = matchMedia("(max-width: 680px)").matches;
-  [{ sel: "#defi > .c", max: 620 }, { sel: "#productos > .c", max: 700 },
+  [{ sel: "#defi > .c", max: 620 },
    { sel: "#laboratorio .metodo", max: 440, movil: true, un: true },
    { sel: "#nosotros > .c", max: 800, movil: true }].forEach((cfg, i) => {
     if (cfg.movil && !movil) return;
