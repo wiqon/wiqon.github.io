@@ -36,3 +36,16 @@ def test_paginas_publicadas_no_cargan_scripts_de_cdn():
     for p in W.paginas():
         for src in re.findall(r'<script[^>]+src="(https?://[^"]+)"', p.read_text(encoding="utf-8")):
             assert src.startswith("https://static.cloudflareinsights.com/"), f"{p}: {src}"
+
+
+def test_versionar_es_idempotente_y_respeta_externos():
+    t = '<link rel="stylesheet" href="../assets/v4.css"><script src="https://otro.com/assets/v4.js"></script>'
+    v = W.versionar(t)
+    assert "../assets/v4.css?v=" in v and "https://otro.com/assets/v4.js\"" in v
+    assert W.versionar(v) == v
+
+
+def test_correos_visibles_es_idempotente():
+    t = "<html><body><p>a@b.com</p></body></html>"
+    v = W.correos_visibles(t)
+    assert v.count("<!--email_off-->") == 1 and W.correos_visibles(v) == v
