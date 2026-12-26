@@ -523,7 +523,7 @@ QUE_HACEMOS = {
         ("automatizacion", "Automação e dados", "Robôs, painéis e fluxos que trabalham sozinhos e podem ser medidos.", "Orçamento grátis", "automacao/", ""),
         ("auditoria", "Auditoria de robôs", "Antes de pagar um robô, medimos se ele ganha de verdade.", "A partir de US$ 80", "auditoria-robos/", ""),
         ("tokenizacion", "Tokenização", "Vales, garantias e pontos do seu comércio em blockchain.", "Orçamento grátis", "../laboratorio/vale-agm/", ""),
-        ("shield", "WIQON Shield", "Corta o risco automaticamente no MetaTrader 5.", "Em breve no Brasil · lista de espera", "shield/", ""),
+        ("shield", "WIQON Shield", "Corta o risco automaticamente no MetaTrader 5.", "Demo grátis · conta real em breve", "shield/", ""),
         ("laboratorio", "Laboratório", "Mais de 20 estratégias testadas com custos reais e resultados abertos.", "Grátis e sem cadastro", "#laboratorio", ""),
         ("libro", "Livro", "«Vantagem ou sorte?»: como distinguir uma estratégia real de uma sequência de sorte.", "US$ 9,99", "livro/", "")]),
     "en": ("What we do", "Security, automation and measured finance. Every service with its price in plain sight: we document, we don't promise.", "Learn more", [
@@ -923,7 +923,7 @@ BR = dict(ICONOS,
             '<div class="comp" style="margin-top:12px;font-family:var(--sans)"><div><span class="lbl">Queda máx. Shield</span><div class="num" style="font-size:1.15rem">39%</div><div class="barra-c"><i style="width:58%;background:var(--sube)"></i></div></div>'
             '<div><span class="lbl">Queda máx. segurar</span><div class="num" style="font-size:1.15rem">67%</div><div class="barra-c"><i style="width:100%;background:var(--baja)"></i></div></div></div>'
             '<p class="limite" style="margin-top:8px;font-family:var(--sans)">Teste com custos reais de uma corretora, 2022-2026: 33 operações, só 21 % vencedoras. Os swaps reduziram um terço da vantagem.</p>'),
-    b_href=f"{WA}?text=Ol%C3%A1%20WIQON%2C%20quero%20entrar%20na%20lista%20do%20WIQON%20Shield.", b_cta="Entrar na lista", b_lim='Não garante lucro. <a href="shield/">Ver a evidência →</a>',
+    b_href="shield/#demo", b_cta="Demo grátis", b_lim='Não garante lucro. <a href="shield/">Ver a evidência →</a>',
     c_t="Dados e automação", c_chip="Serviços",
     c_que="Robôs, auditorias e painéis feitos com a mesma metodologia do laboratório.",
     c_prob="automatizar e medir a sua operação sem depender de promessas.",
