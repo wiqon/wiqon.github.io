@@ -58,6 +58,15 @@ def aplicar(texto):
     return texto[:m.end()] + "\n" + BLOQUE + texto[m.end():]
 
 
+def correos_visibles(texto):
+    """Cloudflare reemplaza los correos por un texto cifrado; estos comentarios se lo piden no hacer (se ven también sin JS)."""
+    if "<!--email_off-->" in texto:
+        return texto
+    texto = re.sub(r"(<body[^>]*>)", r"\1<!--email_off-->", texto, count=1)
+    i = texto.rfind("</body>")
+    return texto[:i] + "<!--/email_off-->" + texto[i:] if i >= 0 else texto
+
+
 def main():
     cambiadas, sin_charset = 0, []
     for p in paginas():
@@ -65,7 +74,9 @@ def main():
         nuevo = aplicar(t)
         if nuevo is None:
             sin_charset.append(str(p.relative_to(RAIZ)))
-        elif nuevo != t:
+        else:
+            nuevo = correos_visibles(nuevo)
+        if nuevo is not None and nuevo != t:
             p.write_text(nuevo, encoding="utf-8", newline="")
             cambiadas += 1
     print(f"seguridad_web: {cambiadas} páginas actualizadas")

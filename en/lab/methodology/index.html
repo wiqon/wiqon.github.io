@@ -60,7 +60,7 @@
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://wiqonlab.com/en/"}, {"@type": "ListItem", "position": 2, "name": "Lab", "item": "https://wiqonlab.com/en/lab/"}, {"@type": "ListItem", "position": 3, "name": "Methodology", "item": "https://wiqonlab.com/en/lab/methodology/"}]}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How we test trading strategies: the WIQON method", "description": "The WIQON lab method: Binance public data (2018–2026), real fees, comparison with buy and hold, robustness and random-control tests, and real money. Open code and data.", "inLanguage": "en", "url": "https://wiqonlab.com/en/lab/methodology/", "datePublished": "2026-12-13", "dateModified": "2026-12-13", "image": "https://wiqonlab.com/assets/og.png", "author": {"@type": "Person", "name": "Avelino González"}, "publisher": {"@type": "Organization", "@id": "https://wiqonlab.com/#org", "name": "WIQON", "logo": {"@type": "ImageObject", "url": "https://wiqonlab.com/assets/logo.png"}}, "isBasedOn": "https://github.com/wiqon/wiqon-lab"}</script><script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "What data do you test strategies with?", "acceptedAnswer": {"@type": "Answer", "text": "With 5-minute BTC/USDT spot candles from Binance's public archive, January 2018 to September 2026 (more than 900,000 candles), with the SHA-256 fingerprint published so they can be verified."}}, {"@type": "Question", "name": "Do you include fees?", "acceptedAnswer": {"@type": "Answer", "text": "Yes: 0.1% per order, Binance spot with no discounts, and in the robustness tests scenarios of up to 0.5% fees, 0.25% slippage and 3 days of delay."}}, {"@type": "Question", "name": "How do you know whether a strategy has an edge or got lucky?", "acceptedAnswer": {"@type": "Answer", "text": "We compare it with 200 random draws that have the same market exposure. If many draws tie it, there is no edge: it was simply long while the market rose."}}, {"@type": "Question", "name": "Can I repeat the experiments?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The code and data for every experiment are on GitHub (github.com/wiqon/wiqon-lab)."}}]}</script>
 </head>
-<body>
+<body><!--email_off-->
 <div class="lb">
   <header class="lb-barra">
     <a class="marca" href="../../../en/"><span class="corona s"><img src="../../../assets/logo.png" alt="" width="34" height="34"></span><span>WIQON</span></a>
@@ -93,5 +93,5 @@
 </script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c394b4ca4e5144b19a861d3203511d84"}'></script>
 <script src="../../../assets/asistente.js" defer></script>
-</body>
+<!--/email_off--></body>
 </html>
