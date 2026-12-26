@@ -93,5 +93,5 @@ if __name__ == "__main__":
         p = pie(lang).replace('href="../', 'href="../../')
         destino.write_text(BASE.format(lang={"es": "es", "pt": "pt-BR", "en": "en"}[lang], titulo=titulo, desc=desc, ruta=ruta + "/", r=r,
                                        inicio="../../", volver={"es": "Volver a WIQON", "pt": "Voltar para a WIQON", "en": "Back to WIQON"}[lang],
-                                       cuerpo=cuerpo, pie=p), encoding="utf-8")
+                                       cuerpo=f"<h1>{titulo}</h1>\n{cuerpo}", pie=p), encoding="utf-8")
         print("ok", destino.relative_to(RAIZ))
