@@ -997,3 +997,11 @@ h2.t { font-size: clamp(1.85rem, 3.4vw, 3rem); line-height: 1.06; }
 .lab-g.sola { grid-template-columns: 1fr; }
 @media (max-width: 860px) { .demo-g { grid-template-columns: 1fr; gap: 40px; } .s.demo { padding-bottom: 48px; } .demo .vivo { padding: 18px; } }
 .s.qh + .s.demo { border-top: 0 !important; box-shadow: none; }
+
+/* cuadro de resultados de Shield (texto y barras, antes era una imagen solo en español) */
+.sh-cuadro { background: var(--sup); border: 1px solid var(--borde2); border-radius: 16px; padding: 28px 28px 24px; }
+.sh-cuadro h2 { font: 600 1.55rem/1.15 var(--titulos); letter-spacing: -.022em; text-wrap: balance; margin: 0 0 20px; }
+.sh-cuadro h3 { font: 500 .92rem/1.4 var(--sans); color: var(--suave); margin: 0 0 8px; } .sh-cuadro dl + h3 { margin-top: 22px; }
+.sh-cuadro dl { margin: 0; display: grid; gap: 12px; }
+.sf-f { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 5px 12px; } .sf-f dt { font-size: .98rem; } .sf-f dd { margin: 0; font: 600 1.25rem/1.2 var(--titulos); font-variant-numeric: tabular-nums; }
+.sf-f i { grid-column: 1 / -1; height: 10px; border-radius: 3px; background: linear-gradient(90deg, var(--c) var(--w), var(--borde) 0); } .sf-f .a { --c: var(--cian); } .sf-f .b { --c: var(--gris2); }
