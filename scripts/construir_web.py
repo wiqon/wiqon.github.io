@@ -129,6 +129,33 @@ PLANTILLA = """<!doctype html>
 
 {{prueba_sec}}
 {{servicios_sec}}
+<section class="s demo" id="productos" aria-labelledby="demo-t">
+  <div class="c">
+    <h3 id="demo-t">{{demo_t}}</h3>
+    <div class="demo-g">
+      <article class="vivo term" aria-label="{{vivo_aria}}">
+        <div class="term-p" id="terminal"><div><span>{{demo_btc}}</span><b id="t-precio">—</b></div><div><span>{{demo_24}}</span><b id="t-cambio">—</b></div></div>
+        <div class="term-g" id="t-graf" role="img" aria-label="{{demo_graf}}"></div>
+        <div class="et"><span><span class="tipo real">REAL</span> {{vivo_nombre}}</span><span id="vela">—</span></div>
+        <div class="senal" id="senal">{{cargando}}</div>
+        <div class="meta" id="desde"></div>
+        <div class="datos-v"><div><b id="cierre">—</b><span>{{d_cierre}}</span></div><div><b id="sma">—</b><span>{{d_media}}</span></div><div><b id="dist">—</b><span>{{d_dist}}</span></div></div>
+        <p class="actualizado" id="actualizado"></p>
+        <p class="est-l"><span data-salud="estrategia"></span></p>
+        <p class="nota">{{vivo_nota}}</p>
+        <p class="nota">{{demo_cierre}} <b id="t-reloj">—</b></p>
+      </article>
+      <article class="demo-sh" id="shield">
+        <img src="{{r}}assets/productos/shield.webp" width="1200" height="675" alt="{{img_b_alt}}" loading="lazy" decoding="async">
+        <p class="nota">{{img_b}}</p>
+        <h4>WIQON Shield</h4>
+        <p>{{b_que}}</p>
+        <p class="nota">{{demo_sh}}</p>
+        <div class="pie-p"><a class="btn p ch" href="{{b_href}}">{{b_cta}}</a><span class="limite">{{b_lim}}</span></div>
+      </article>
+    </div>
+  </div>
+</section>
 
 <section class="s" id="mercado" aria-labelledby="mv-t" style="padding-top:44px">
   <div class="c">
@@ -227,44 +254,12 @@ PLANTILLA = """<!doctype html>
   </div>
 </div>
 
-<section class="s" id="productos" aria-labelledby="prod-t">
-  <div class="c">
-    <div class="cab"><div><span class="vol">{{prod_vol}}</span><h2 class="t" id="prod-t">{{prod_h2}}</h2></div><p class="der">{{prod_p}}</p></div>
-    <div class="pilares">
-      <article class="pilar ap">
-        <figure class="p-img"><a href="{{r}}assets/productos/{{img_a_src}}.webp" target="_blank" rel="noopener"><img src="{{r}}assets/productos/{{img_a_src}}.webp" width="1200" height="675" alt="{{img_a_alt}}" loading="lazy" decoding="async"></a><figcaption>{{img_a}}</figcaption></figure>
-        <div class="p-cab"><span class="p-ic">{{ic_matraz}}</span><h3>{{a_t}}</h3><span class="chip-e ok">{{a_chip}}</span></div>
-        <p class="que">{{a_que}}</p>
-        <p class="problema"><b>{{problema}}</b> {{a_prob}}</p>
-        <div class="evid">{{a_evid}}</div>
-        <div class="pie-p"><a class="enl" href="#laboratorio">{{a_cta}} {{ic_flecha}}</a><span class="limite">{{a_lim}}</span></div>
-      </article>
-      <article class="pilar dest ap" id="shield">
-        <figure class="p-img"><a href="{{r}}assets/productos/shield.webp" target="_blank" rel="noopener"><img src="{{r}}assets/productos/shield.webp" width="1200" height="675" alt="{{img_b_alt}}" loading="lazy" decoding="async"></a><figcaption>{{img_b}}</figcaption></figure>
-        <div class="p-cab"><span class="p-ic">{{ic_escudo}}</span><h3>WIQON Shield</h3><span class="chip-e {{b_chip_cls}}">{{b_chip}}</span></div>
-        <p class="que">{{b_que}}</p>
-        <p class="problema"><b>{{problema}}</b> {{b_prob}}</p>
-        <div class="evid mt5">{{b_evid}}</div>
-        <div class="pie-p"><a class="btn p ch" href="{{b_href}}">{{b_cta}}</a><span class="limite">{{b_lim}}</span></div>
-      </article>
-      <article class="pilar ap" id="automatizacion">
-        <figure class="p-img"><a href="{{r}}assets/productos/datos_{{img_idi}}.webp" target="_blank" rel="noopener"><img src="{{r}}assets/productos/datos_{{img_idi}}.webp" width="1200" height="675" alt="{{img_c_alt}}" loading="lazy" decoding="async"></a><figcaption>{{img_c}}</figcaption></figure>
-        <div class="p-cab"><span class="p-ic">{{ic_datos}}</span><h3>{{c_t}}</h3><span class="chip-e ok">{{c_chip}}</span></div>
-        <p class="que">{{c_que}}</p>
-        <p class="problema"><b>{{problema}}</b> {{c_prob}}</p>
-        <ul class="servs">{{c_lista}}</ul>
-        <div class="pie-p"><a class="btn wa ch" href="{{c_href}}" target="_blank" rel="noopener">{{c_cta}}</a><a class="enl" href="mailto:contacto@wiqonlab.com">contacto@wiqonlab.com</a></div>
-      </article>
-    </div>
-  </div>
-</section>
-
 <section class="s" id="laboratorio" aria-labelledby="met-t">
   <div class="c">
     <div class="cab"><div><span class="vol">{{met_vol}}</span><h2 class="t" id="met-t">{{met_h2}}</h2></div><p class="der">{{met_p}}</p></div>
     <ol class="metodo">{{pasos}}</ol>
     <div class="principios">{{principios}}</div>
-    <div class="lab-g">
+    <div class="lab-g sola">
       <div class="ap">
         <table class="tabla">
           <caption class="oculto">{{tabla_cap}}</caption>
@@ -273,15 +268,6 @@ PLANTILLA = """<!doctype html>
         </table>
         <p class="nota">{{lab_ley}}</p>
       </div>
-      <aside class="vivo ap" aria-label="{{vivo_aria}}">
-        <div class="et"><span><span class="tipo real">REAL</span> {{vivo_nombre}}</span><span id="vela">—</span></div>
-        <div class="senal" id="senal">{{cargando}}</div>
-        <div class="meta" id="desde"></div>
-        <div class="datos-v"><div><b id="cierre">—</b><span>{{d_cierre}}</span></div><div><b id="sma">—</b><span>{{d_media}}</span></div><div><b id="dist">—</b><span>{{d_dist}}</span></div></div>
-        <p class="actualizado" id="actualizado"></p>
-        <p class="est-l"><span data-salud="estrategia"></span></p>
-        <p class="nota">{{vivo_nota}}</p>
-      </aside>
     </div>
   </div>
 </section>
@@ -426,6 +412,7 @@ PLANTILLA = """<!doctype html>
 <script src="{{r}}assets/rio.js"></script>
 <script src="{{r}}assets/franja.js"></script>
 <script src="{{r}}assets/carrera.js" defer></script>
+<script src="{{r}}assets/terminal.js" defer></script>
 <script src="{{r}}assets/defi.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c394b4ca4e5144b19a861d3203511d84"}'></script>
 <script src="{{r}}assets/asistente.js" defer></script>
@@ -808,6 +795,7 @@ ES = dict(ICONOS,
         exp("Funding carry", "hist", "HISTÓRICO", "7-10% anual, casi todo de 2021; 2-3% en 2025-26", "No", "no", f"{LAB}#5-arbitraje-de-funding-cash-and-carry"),
     ]),
     lab_ley="HISTÓRICO: simulado con datos pasados · MEDICIÓN: observado en vivo, sin operar · REAL: operado con dinero.",
+    demo_t="Miralo funcionando", demo_btc="Bitcoin ahora", demo_24="Últimas 24 horas", demo_graf="Precio de Bitcoin en las últimas 24 horas", demo_cierre="La próxima vela diaria cierra en", demo_sh="En la prueba (2022-2026, costos reales de broker) la caída máxima fue de 39 % contra 67 % de mantener. Son 33 operaciones, 21 % ganadoras.",
     vivo_aria="Estrategia en vivo", vivo_nombre="Filtro de tendencia en BTC", cargando="Cargando…",
     d_cierre="Cierre", d_media="Media 100", d_dist="Distancia",
     vivo_nota="Se recalcula una vez por día, después del cierre de la vela diaria (21:00 de Paraguay); el servidor automático puede demorarlo unas horas. La hora real está arriba. No es una recomendación.",
@@ -965,6 +953,7 @@ BR = dict(ICONOS,
         exp("Funding carry", "hist", "HISTÓRICO", "7-10% ao ano, quase tudo de 2021; 2-3% em 2025-26", "Não", "no", f"{LAB}#5-arbitraje-de-funding-cash-and-carry"),
     ]),
     lab_ley="HISTÓRICO: simulado com dados passados · MEDIÇÃO: observado ao vivo, sem operar · REAL: operado com dinheiro.",
+    demo_t="Veja funcionando", demo_btc="Bitcoin agora", demo_24="Últimas 24 horas", demo_graf="Preço do Bitcoin nas últimas 24 horas", demo_cierre="O próximo candle diário fecha em", demo_sh="No teste (2022-2026, custos reais de corretora) a queda máxima foi de 39 % contra 67 % de segurar. São 33 operações, 21 % vencedoras.",
     vivo_aria="Estratégia ao vivo", vivo_nombre="Filtro de tendência no BTC", cargando="Carregando…",
     d_cierre="Fechamento", d_media="Média 100", d_dist="Distância",
     vivo_nota="Recalculada uma vez por dia, depois do fechamento do candle diário (21h de Brasília); o servidor automático pode atrasar algumas horas. O horário real está acima. Não é recomendação de investimento.",
@@ -1128,6 +1117,7 @@ EN = dict(ES,
         exp("Funding carry", "hist", "HISTORICAL", "7-10% per year, almost all from 2021; 2-3% in 2025-26", "No", "no", f"{LAB}#5-arbitraje-de-funding-cash-and-carry"),
     ]),
     lab_ley="HISTORICAL: simulated on past data · MEASURED: observed live, without trading · LIVE: traded with real money.",
+    demo_t="See it working", demo_btc="Bitcoin now", demo_24="Last 24 hours", demo_graf="Bitcoin price over the last 24 hours", demo_cierre="The next daily candle closes in", demo_sh="In the test (2022-2026, real broker costs) the maximum drawdown was 39% against 67% for buy and hold. It is 33 trades, 21% winners.",
     vivo_aria="Live strategy", vivo_nombre="BTC trend filter", cargando="Loading…",
     d_cierre="Close", d_media="100-day avg", d_dist="Distance",
     vivo_nota="Recalculated once a day, after the daily candle closes (00:00 UTC); the automated server can delay it a few hours. The actual time is shown above. Not a recommendation.",

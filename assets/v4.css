@@ -977,3 +977,23 @@ h2.t { font-size: clamp(1.85rem, 3.4vw, 3rem); line-height: 1.06; }
 :root:not(.logueado) .ilus { display: none; }   /* el visitante ya ve el puente en el cierre */
 @media (max-width: 860px) { #registro { padding-top: 64px; } }
 .senal, #nosotros blockquote { font-family: var(--titulos); font-weight: 600; letter-spacing: -.022em; }
+
+/* «Miralo funcionando»: panel en vivo + Shield, debajo de los servicios (assets/terminal.js) */
+.s.demo { background: var(--fondo2); padding: 0 0 72px; border-top: 0; }
+:root:not([data-tema="claro"]) .s.demo { background: #071026; }
+.s.qh { padding-bottom: 44px !important; }
+.demo h3 { font: 600 1.3rem/1.25 var(--titulos); letter-spacing: -.02em; margin-bottom: 18px; }
+.demo-g { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+.demo .vivo { padding: 22px; background: var(--fondo); }
+.term-p { display: flex; justify-content: space-between; gap: 20px; } .term-p div + div { text-align: right; }
+.term-p span { display: block; color: var(--suave); font-size: .86rem; }
+.term-p b { font: 600 1.7rem/1.25 var(--titulos); letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.term-g { height: 130px; margin: 12px 0 18px; color: var(--cian); } .term-g.sube, .term-p .sube { color: var(--sube); } .term-g.baja, .term-p .baja { color: var(--baja); }
+.term-g svg { width: 100%; height: 100%; display: block; }
+.term #t-reloj { color: var(--texto); font-weight: 600; font-variant-numeric: tabular-nums; }
+.demo-sh img { width: 100%; height: auto; border-radius: 12px; border: 1px solid var(--borde2); display: block; }
+.demo-sh h4 { font: 600 1.25rem/1.3 var(--titulos); letter-spacing: -.02em; margin: 18px 0 6px; } .demo-sh > p { color: var(--suave); } .demo-sh .nota { margin-top: 8px; }
+.demo-sh .pie-p { margin-top: 18px; display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+.lab-g.sola { grid-template-columns: 1fr; }
+@media (max-width: 860px) { .demo-g { grid-template-columns: 1fr; gap: 40px; } .s.demo { padding-bottom: 48px; } .demo .vivo { padding: 18px; } }
+.s.qh + .s.demo { border-top: 0 !important; box-shadow: none; }
