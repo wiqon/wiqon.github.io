@@ -9,6 +9,7 @@ todos los generadores, justo antes de publicar.  Uso:  python scripts/seguridad_
 Si una página nueva necesita otro origen (un widget, una API), se agrega acá y en ningún otro
 lado. Los orígenes salen de lo que el sitio usa de verdad (assets/*.js y las páginas).
 """
+import hashlib
 import re
 from pathlib import Path
 
@@ -67,6 +68,19 @@ def correos_visibles(texto):
     return texto[:i] + "<!--/email_off-->" + texto[i:] if i >= 0 else texto
 
 
+RECURSO = re.compile(r'((?:href|src)="(?:\.\./)*/?assets/)([\w./-]+\.(?:css|js))(?:\?v=[0-9a-f]+)?"')
+
+
+def versionar(texto):
+    """Agrega ?v=<huella> a cada CSS y JS propio: Cloudflare y el navegador los guardan horas, y así un cambio se ve al instante."""
+    def con_version(m):
+        archivo = RAIZ / "assets" / m[2]
+        if not archivo.exists():
+            return m[0]
+        return f'{m[1]}{m[2]}?v={hashlib.sha256(archivo.read_bytes()).hexdigest()[:8]}"'
+    return RECURSO.sub(con_version, texto)
+
+
 def main():
     cambiadas, sin_charset = 0, []
     for p in paginas():
@@ -75,7 +89,7 @@ def main():
         if nuevo is None:
             sin_charset.append(str(p.relative_to(RAIZ)))
         else:
-            nuevo = correos_visibles(nuevo)
+            nuevo = versionar(correos_visibles(nuevo))
         if nuevo is not None and nuevo != t:
             p.write_text(nuevo, encoding="utf-8", newline="")
             cambiadas += 1
