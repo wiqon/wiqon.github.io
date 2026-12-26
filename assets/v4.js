@@ -434,7 +434,7 @@
   // `un` = recorta ese elemento solo; si no, recorta lo que sigue a la cabecera de la sección. `movil` = solo en pantallas angostas.
   const movil = matchMedia("(max-width: 680px)").matches;
   [{ sel: "#defi > .c", max: 620 }, { sel: "#productos > .c", max: 700 },
-   { sel: "#servicios > .c", max: 760, movil: true }, { sel: "#laboratorio .metodo", max: 440, movil: true, un: true },
+   { sel: "#laboratorio .metodo", max: 440, movil: true, un: true },
    { sel: "#nosotros > .c", max: 800, movil: true }].forEach((cfg, i) => {
     if (cfg.movil && !movil) return;
     const c = $(cfg.sel); if (!c) return;
