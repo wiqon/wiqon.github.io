@@ -905,7 +905,7 @@ BR = dict(ICONOS,
             '<div class="comp" style="margin-top:12px;font-family:var(--sans)"><div><span class="lbl">Queda máx. Shield</span><div class="num" style="font-size:1.15rem">39%</div><div class="barra-c"><i style="width:58%;background:var(--sube)"></i></div></div>'
             '<div><span class="lbl">Queda máx. segurar</span><div class="num" style="font-size:1.15rem">67%</div><div class="barra-c"><i style="width:100%;background:var(--baja)"></i></div></div></div>'
             '<p class="limite" style="margin-top:8px;font-family:var(--sans)">Teste com custos reais de uma corretora, 2022-2026: 33 operações, só 21 % vencedoras. Os swaps reduziram um terço da vantagem.</p>'),
-    b_href=f"{WA}?text=Ol%C3%A1%20WIQON%2C%20quero%20entrar%20na%20lista%20do%20WIQON%20Shield.", b_cta="Entrar na lista", b_lim="Não garante lucro.",
+    b_href=f"{WA}?text=Ol%C3%A1%20WIQON%2C%20quero%20entrar%20na%20lista%20do%20WIQON%20Shield.", b_cta="Entrar na lista", b_lim='Não garante lucro. <a href="shield/">Ver a evidência →</a>',
     c_t="Dados e automação", c_chip="Serviços",
     c_que="Robôs, auditorias e painéis feitos com a mesma metodologia do laboratório.",
     c_prob="automatizar e medir a sua operação sem depender de promessas.",
