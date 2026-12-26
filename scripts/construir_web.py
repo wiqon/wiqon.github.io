@@ -8,6 +8,7 @@ Datos dinámicos (los completa el navegador con assets/v4.js y assets/vivo.js):
 noticias.json, cambio.json, videos.json, estado.json. Fotos: assets/fotos/creditos.json.
 """
 import json
+import math
 import re
 from pathlib import Path
 
@@ -427,6 +428,7 @@ PLANTILLA = """<!doctype html>
 <script src="{{r}}assets/mercados.js"></script>
 <script src="{{r}}assets/rio.js"></script>
 <script src="{{r}}assets/franja.js"></script>
+<script src="{{r}}assets/carrera.js" defer></script>
 <script src="{{r}}assets/defi.js"></script>
 <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c394b4ca4e5144b19a861d3203511d84"}'></script>
 <script src="{{r}}assets/asistente.js" defer></script>
@@ -526,29 +528,29 @@ QUE_HACEMOS = {
         ("ciberseguridad", "Ciberseguridad", "Vemos tu sitio como lo ve un atacante, antes que él.", "Escaneo gratis · revisión US$ 120 · vigilancia US$ 30/mes", "escaneo/", ""),
         ("postcuantico", "Cifrado postcuántico", "Lo que hoy cifrás sigue secreto cuando lleguen las computadoras cuánticas (ML-KEM, NIST).", "US$ 190 por servidor o sitio", "postcuantico/", "Nuevo"),
         ("automatizacion", "Automatización y datos", "Bots, paneles y flujos que trabajan solos y se pueden medir.", "Presupuesto gratis", "automatizacion/", ""),
-        ("auditoria", "Auditoría de bots", "Antes de pagarle a un bot, medimos si de verdad gana.", "Desde USD 80", "auditoria-bots/", ""),
+        ("auditoria", "Auditoría de bots", "Antes de pagarle a un bot, medimos si de verdad gana.", "Desde US$ 80", "auditoria-bots/", ""),
         ("tokenizacion", "Tokenización", "Vales, garantías y puntos de tu comercio en blockchain (Ley 7572).", "Presupuesto gratis", "laboratorio/vale-agm/", ""),
-        ("shield", "WIQON Shield", "Corta el riesgo de forma automática en MetaTrader 5.", "Demo gratis · licencia desde USD 59/año", "shield/", ""),
+        ("shield", "WIQON Shield", "Corta el riesgo de forma automática en MetaTrader 5.", "Demo gratis · licencia desde US$ 59/año", "shield/", ""),
         ("laboratorio", "Laboratorio", "Más de 20 estrategias probadas con costos reales y resultados abiertos.", "Gratis con tu cuenta", "#laboratorio", ""),
-        ("libro", "Libro", "«¿Ventaja o suerte?»: cómo distinguir una estrategia real de una racha.", "USD 9,99", "libro/", "")]),
+        ("libro", "Libro", "«¿Ventaja o suerte?»: cómo distinguir una estrategia real de una racha.", "US$ 9,99", "libro/", "")]),
     "pt": ("O que fazemos", "Segurança, automação e finanças medidas. Cada serviço com o preço à vista: documentamos, não prometemos.", "Ver mais", [
         ("ciberseguridad", "Cibersegurança", "Vemos o seu site como um atacante vê, antes dele.", "Escaneamento grátis · revisão US$ 120 · vigilância US$ 30/mês", "escaneo/", ""),
         ("postcuantico", "Criptografia pós-quântica", "O que você cifra hoje continua secreto quando chegarem os computadores quânticos (ML-KEM, NIST).", "US$ 190 por servidor ou site", "pos-quantico/", "Novo"),
         ("automatizacion", "Automação e dados", "Robôs, painéis e fluxos que trabalham sozinhos e podem ser medidos.", "Orçamento sem custo", "automacao/", ""),
-        ("auditoria", "Auditoria de robôs", "Antes de pagar um robô, medimos se ele ganha de verdade.", "A partir de USD 80", "auditoria-robos/", ""),
+        ("auditoria", "Auditoria de robôs", "Antes de pagar um robô, medimos se ele ganha de verdade.", "A partir de US$ 80", "auditoria-robos/", ""),
         ("tokenizacion", "Tokenização", "Vales, garantias e pontos do seu comércio em blockchain.", "Orçamento sem custo", "../laboratorio/vale-agm/", ""),
-        ("shield", "WIQON Shield", "Corta o risco automaticamente no MetaTrader 5.", "Demo grátis · licença a partir de USD 59/ano", "#shield", ""),
+        ("shield", "WIQON Shield", "Corta o risco automaticamente no MetaTrader 5.", "Demo grátis · licença a partir de US$ 59/ano", "#shield", ""),
         ("laboratorio", "Laboratório", "Mais de 20 estratégias testadas com custos reais e resultados abertos.", "Grátis com a sua conta", "#laboratorio", ""),
-        ("libro", "Livro", "«Vantagem ou sorte?»: como distinguir uma estratégia real de uma sequência de sorte.", "USD 9,99", "livro/", "")]),
+        ("libro", "Livro", "«Vantagem ou sorte?»: como distinguir uma estratégia real de uma sequência de sorte.", "US$ 9,99", "livro/", "")]),
     "en": ("What we do", "Security, automation and measured finance. Every service with its price in plain sight: we document, we don't promise.", "Learn more", [
         ("ciberseguridad", "Cybersecurity", "We look at your website the way an attacker does, before they do.", "Free scan · review US$ 120 · monitoring US$ 30/month", "../escaneo/", ""),
         ("postcuantico", "Post-quantum encryption", "What you encrypt today stays secret when quantum computers arrive (ML-KEM, NIST).", "US$ 190 per server or site", "post-quantum/", "New"),
         ("automatizacion", "Automation and data", "Bots, dashboards and workflows that run on their own and can be measured.", "Free quote", "automation/", ""),
-        ("auditoria", "Bot audit", "Before you pay for a bot, we measure whether it really wins.", "From USD 80", "bot-audit/", ""),
+        ("auditoria", "Bot audit", "Before you pay for a bot, we measure whether it really wins.", "From US$ 80", "bot-audit/", ""),
         ("tokenizacion", "Tokenization", "Vouchers, warranties and loyalty points for your business on blockchain.", "Free quote", "../laboratorio/vale-agm/", ""),
-        ("shield", "WIQON Shield", "Cuts risk automatically in MetaTrader 5.", "Free demo · license from USD 59/year", "shield/", ""),
+        ("shield", "WIQON Shield", "Cuts risk automatically in MetaTrader 5.", "Free demo · license from US$ 59/year", "shield/", ""),
         ("laboratorio", "Laboratory", "20+ strategies tested with real costs and open results.", "Free with your account", "#laboratorio", ""),
-        ("libro", "Book", "“Edge or luck?”: how to tell a real strategy from a lucky streak.", "USD 9.99", "book/", "")]),
+        ("libro", "Book", "“Edge or luck?”: how to tell a real strategy from a lucky streak.", "US$ 9.99", "book/", "")]),
 }
 ACENTOS.update({"postcuantico": "#5eead4", "automatizacion": "#f472b6"})
 QH_CSS = ("<style>.qh{padding:56px 0 40px}.qh .cab p{max-width:620px}"
@@ -566,40 +568,78 @@ QH_CSS = ("<style>.qh{padding:56px 0 40px}.qh .cab p{max-width:620px}"
           "@media (prefers-reduced-motion:reduce){.qh-t{transition:none}}</style>")
 
 
-PL_CSS = ("<style>.pl,.s.pl{padding:34px 0 0}.pl+.qh,.pl+.s.qh{padding-top:12px}.pl-g{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;list-style:none;margin:0;padding:0}"
-          ".pl-t{display:flex;flex-direction:column;gap:6px;height:100%;padding:18px 18px 16px;border:1px solid var(--borde);border-radius:16px;background:var(--sup);text-decoration:none;color:inherit;transition:border-color .2s,transform .2s}"
-          ".pl-t:hover{border-color:var(--cian);transform:translateY(-2px)}"
-          ".pl-n{font:600 clamp(1.7rem,3vw,2.3rem)/1.1 var(--display,var(--sans));color:var(--texto);letter-spacing:-.01em}"
-          ".pl-n small{font-size:.5em;color:var(--suave);font-weight:500;margin-left:4px}"
-          ".pl-e{font-size:.92rem;line-height:1.4;color:var(--suave)}"
-          ".pl-nota{margin:14px 2px 0;font-size:.8rem;line-height:1.5;color:var(--suave)}.pl-nota a{color:var(--cian)}"
-          "@media (max-width:900px){.pl-g{grid-template-columns:repeat(2,1fr)}}@media (max-width:420px){.pl-g{grid-template-columns:1fr}}"
-          "@media (prefers-reduced-motion:reduce){.pl-t{transition:none}}</style>")
-PRUEBA_LAB = {
-    "es": ("Lo que el laboratorio ya midió", [("20+", "", "ideas de trading probadas con costos reales de exchange y de broker", "#laboratorio"),
-            ("1", "de 8", "publicadas sobrevive a la prueba completa; otra queda con reservas", "#laboratorio"),
-            ("2018–2026", "", "años de datos reales de Binance, con 0,1 % de comisión por orden", "#laboratorio"),
-            ("Abierto", "", "el código y los datos están en GitHub: podés repetir cada prueba", LAB)],
-           "Resultados históricos, simulados con datos pasados: no garantizan ganancias futuras ni son una recomendación. Publicamos también lo que no funciona.", "Ver la tabla completa"),
-    "pt": ("O que o laboratório já mediu", [("20+", "", "ideias de trading testadas com custos reais de exchange e de corretora", "#laboratorio"),
-            ("1", "de 8", "publicadas sobrevive ao teste completo; outra fica com ressalvas", "#laboratorio"),
-            ("2018–2026", "", "anos de dados reais da Binance, com 0,1 % de comissão por ordem", "#laboratorio"),
-            ("Aberto", "", "o código e os dados estão no GitHub: você pode repetir cada teste", LAB)],
-           "Resultados históricos, simulados com dados passados: não garantem ganhos futuros nem são recomendação. Publicamos também o que não funciona.", "Ver a tabela completa"),
-    "en": ("What the lab has already measured", [("20+", "", "trading ideas tested with real exchange and broker costs", "#laboratorio"),
-            ("1", "of 8", "published ideas survives the full test; another one holds with caveats", "#laboratorio"),
-            ("2018–2026", "", "years of real Binance data, with a 0.1% fee per order", "#laboratorio"),
-            ("Open", "", "the code and data are on GitHub: you can repeat every test", LAB)],
-           "Historical results, simulated on past data: they do not guarantee future gains and are not a recommendation. We publish what does not work too.", "See the full table"),
+# ---------- la carrera: cuatro estrategias con la misma largada ----------
+# Curvas de scripts/datos_lab/comparador_serie.json (laboratorio/comparador) y dinero real de
+# wiqon-lab/resultados/bot_real.json. Los textos citan solo cifras de esos dos archivos y de robustez.
+CARRERA = {
+    "es": dict(
+        h2="Cuatro estrategias salieron con US$\u00a010.000. Mirá dónde terminó cada una.",
+        sub="Mismo día de salida, mismos precios de Binance, misma comisión. Movete por el gráfico para ver cualquier fecha.",
+        nombres=dict(tendencia="Filtro de tendencia", hold="Comprar y mantener BTC", dca_bot="Bot DCA típico", grid="Grid bot típico"),
+        caida="peor caída", fecha="Fecha", aria="Evolución de US$ 10.000 en cuatro estrategias entre 2018 y 2026, escala logarítmica",
+        nota="Simulación con datos pasados de un solo activo (BTC), con 0,1 % de comisión por orden y sin intereses sobre los USDT. No garantiza ganancias futuras. "
+             "En otra prueba, con intereses y otra fecha de salida, el mismo filtro dio 56,6 % anual; acá da 42,7 %.",
+        ver="Ver la comparación completa", ver_h="laboratorio/comparador/",
+        hechos=[("Con dinero real perdió 9,84 %", "Es el único ciclo cerrado del bot (26/09 al 05/11/2026). La simulación daba −10,06 %: el bot hizo lo que el método decía, también en la pérdida.", "Ver la operación", "laboratorio/robustez/"),
+                ("Antes descartamos 84 variantes", "Eran 22 familias de ideas para un bot de corto plazo. Las que tuvieron miles de operaciones perdieron todas.", "Ver los experimentos", "laboratorio/"),
+                ("Todavía no la damos por probada", "Son 56 operaciones en casi 9 años, y desde 2025 la ventaja frente al azar no es concluyente. Lo publicamos igual.", "Ver las pruebas", "laboratorio/robustez/")]),
+    "pt": dict(
+        h2="Quatro estratégias saíram com US$\u00a010.000. Veja onde cada uma terminou.",
+        sub="Mesmo dia de saída, mesmos preços da Binance, mesma comissão. Mova-se pelo gráfico para ver qualquer data.",
+        nombres=dict(tendencia="Filtro de tendência", hold="Comprar e segurar BTC", dca_bot="Robô DCA típico", grid="Robô de grid típico"),
+        caida="pior queda", fecha="Data", aria="Evolução de US$ 10.000 em quatro estratégias entre 2018 e 2026, escala logarítmica",
+        nota="Simulação com dados passados de um só ativo (BTC), com 0,1 % de comissão por ordem e sem juros sobre os USDT. Não garante ganhos futuros. "
+             "Em outro teste, com juros e outra data de saída, o mesmo filtro deu 56,6 % ao ano; aqui dá 42,7 %.",
+        ver="Ver a comparação completa", ver_h="laboratorio/comparador/",
+        hechos=[("Com dinheiro real perdeu 9,84 %", "É o único ciclo fechado do robô (26/09 a 05/11/2026). A simulação dava −10,06 %: o robô fez o que o método dizia, também na perda.", "Ver a operação", "laboratorio/robustez/"),
+                ("Antes descartamos 84 variantes", "Eram 22 famílias de ideias para um robô de curto prazo. As que tiveram milhares de operações perderam todas.", "Ver os experimentos", "laboratorio/"),
+                ("Ainda não a damos por provada", "São 56 operações em quase 9 anos, e desde 2025 a vantagem sobre o acaso não é conclusiva. Publicamos mesmo assim.", "Ver os testes", "laboratorio/robustez/")]),
+    "en": dict(
+        h2="Four strategies started with US$\u00a010,000. See where each one ended.",
+        sub="Same starting day, same Binance prices, same fee. Move across the chart to see any date.",
+        nombres=dict(tendencia="Trend filter", hold="Buy and hold BTC", dca_bot="Typical DCA bot", grid="Typical grid bot"),
+        caida="worst drop", fecha="Date", aria="Growth of US$ 10,000 in four strategies from 2018 to 2026, log scale",
+        nota="Simulation on past data for a single asset (BTC), with a 0.1% fee per order and no interest on USDT. It does not guarantee future gains. "
+             "In another test, with interest and a different start date, the same filter returned 56.6% a year; here it returns 42.7%.",
+        ver="See the full comparison", ver_h="lab/compare/",
+        hechos=[("With real money it lost 9.84%", "That is the bot's only closed cycle (26 Sep to 5 Nov 2026). The simulation gave −10.06%: the bot did what the method said, losses included.", "See the trade", "lab/robustness/"),
+                ("We discarded 84 variants first", "They were 22 families of ideas for a short-term bot. Every one with thousands of trades lost money.", "See the experiments", "lab/"),
+                ("We do not call it proven yet", "It is 56 trades in almost 9 years, and since 2025 the edge over chance is not conclusive. We publish that too.", "See the tests", "lab/robustness/")]),
 }
+CARRERA_ORDEN = ("tendencia", "hold", "dca_bot", "grid")
 
 
 def prueba_lab(lang):
-    titulo, tiles, nota, ver = PRUEBA_LAB[lang]
-    lis = "".join(f'<li><a class="pl-t" href="{h}"{" target=_blank rel=noopener" if h.startswith("http") else ""}>'
-                  f'<span class="pl-n">{n}{f"<small>{sm}</small>" if sm else ""}</span><span class="pl-e">{e}</span></a></li>' for n, sm, e, h in tiles)
-    return (f'{PL_CSS}<section class="s pl" aria-labelledby="pl-t"><div class="c"><h2 class="t" id="pl-t" style="margin-bottom:18px">{titulo}</h2>'
-            f'<ul class="pl-g">{lis}</ul><p class="pl-nota">{nota} <a href="#laboratorio">{ver} →</a></p></div></section>')
+    """Gráfico de la carrera: SVG armado en el build (se ve sin JS); assets/carrera.js agrega el recorrido por fecha."""
+    t = CARRERA[lang]
+    lab = Path(__file__).resolve().parent / "datos_lab"
+    serie = json.loads((lab / "comparador_serie.json").read_text(encoding="utf-8"))
+    met = json.loads((lab / "comparador.json").read_text(encoding="utf-8"))["estrategias"]
+    fechas = serie["fechas"]
+    datos = {k: [round(v * 100) for v in serie["base100"][k]] for k in CARRERA_ORDEN}   # base 100 -> US$ 10.000
+    lo, hi = math.log10(1000), math.log10(max(max(v) for v in datos.values()) * 1.25)
+    y = lambda v: round((1 - (math.log10(max(v, 1000)) - lo) / (hi - lo)) * 100, 2)
+    n = len(fechas) - 1
+    sep = "," if lang == "en" else "."
+    dinero = lambda v: "US$ " + f"{v:,}".replace(",", sep)
+    dec = lambda v: f"{v:.1f}".replace(".", "." if lang == "en" else ",")
+    lineas = "".join(f'<polyline class="ca-l ca-{k}" vector-effect="non-scaling-stroke" points="{" ".join(f"{i / n * 1000:.1f},{y(v) * 4:.1f}" for i, v in enumerate(datos[k]))}"/>'
+                     for k in reversed(CARRERA_ORDEN))
+    marcas = "".join(f'<span class="ca-y" style="top:{y(v)}%"><b>{dinero(v)[4:]}</b></span>' for v in (1000, 10000, 100000))
+    anios = "".join(f'<span class="ca-x" style="left:{next(i for i, f in enumerate(fechas) if f.startswith(str(a))) / n * 100:.2f}%">{a}</span>' for a in range(2018, 2027, 2))
+    filas = "".join(f'<li class="ca-{k}"><i aria-hidden="true"></i><span>{t["nombres"][k]}</span><b data-k="{k}">{dinero(datos[k][-1])}</b>'
+                    f'<small>{t["caida"]} −{dec(abs(met[k]["metricas"]["completo"]["max_drawdown_pct"]))} %</small></li>' for k in CARRERA_ORDEN)
+    if lang == "en":
+        filas = filas.replace(" %</small>", "%</small>")
+    hechos = "".join(f'<li><h3>{h}</h3><p>{p}</p><a href="{u}">{a}</a></li>' for h, p, a, u in t["hechos"])
+    f0 = fechas[-1] if lang == "en" else "/".join(reversed(fechas[-1].split("-")))
+    crudo = json.dumps({"f": fechas, "s": datos, "min": lo, "max": hi}, separators=(",", ":"))
+    return (f'<section class="s carrera" id="evidencia" aria-labelledby="ca-t"><div class="c"><h2 class="t" id="ca-t">{t["h2"]}</h2><p class="ca-sub">{t["sub"]}</p>'
+            f'<div class="ca-cuerpo"><div class="ca-graf" id="carrera"><div class="ca-lienzo">{marcas}<svg viewBox="0 0 1000 400" preserveAspectRatio="none" role="img" aria-label="{t["aria"]}">{lineas}</svg>'
+            f'<div class="ca-cursor" hidden></div><input class="ca-rango" type="range" min="0" max="{n}" value="{n}" aria-label="{t["fecha"]}" aria-valuetext="{f0}"></div><div class="ca-ejex">{anios}</div></div>'
+            f'<div class="ca-lado"><p class="ca-fecha" id="ca-fecha">{f0}</p><ul class="ca-filas">{filas}</ul></div></div>'
+            f'<p class="ca-nota">{t["nota"]} <a href="{t["ver_h"]}">{t["ver"]}</a></p><ul class="ca-hechos">{hechos}</ul></div>'
+            f'<script type="application/json" id="carrera-datos">{crudo}</script></section>')
 
 
 def que_hacemos(lang, r=""):
@@ -673,7 +713,7 @@ ES = dict(ICONOS,
     reg_vol="Cuenta gratuita", reg_h2="Creá tu cuenta y <span>mirá todo el laboratorio</span>",
     reg_p="Solo tu email: te enviamos un enlace para entrar, sin contraseñas. Gratis y sin compromiso.",
     reg_informes='<img src="{{r}}assets/informes/20-ideas-probadas.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img src="{{r}}assets/informes/informe-swaps.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img src="{{r}}assets/informes/guia-dnit-47-2026.webp" width="640" height="400" alt="" loading="lazy" decoding="async">',
-    reg_lista="<li>Resultados completos del laboratorio y la estrategia en vivo</li><li>Radar de noticias de la región, cada 30 minutos</li><li>Tipo de cambio oficial (BCP, BCB, BCRA, TRM)</li><li>Mapa de inflación mundial y calendario económico</li><li>3 informes en PDF: 20+ ideas probadas, costo de los swaps y guía DNIT 47/2026</li><li class=\"pronto\">Próximamente: alertas por email y lista de seguimiento</li>",
+    reg_lista="<li>Resultados completos del laboratorio y la estrategia en vivo</li><li>Radar de noticias de la región, cada 30 minutos</li><li>Tipo de cambio oficial (BCP, BCB, BCRA, TRM)</li><li>Mapa de inflación mundial y calendario económico</li><li>3 informes en PDF: 20+ ideas probadas, costo de los swaps y guía DNIT 47/2026</li><li>Alertas de precio por email y monedas favoritas</li>",
     acc_t="Entrá a WIQON", acc_p="Escribí tu email y te mandamos un enlace para entrar. No usamos contraseñas.", acc_ph="tu@email.com",
     acc_priv='Acepto la <a href="privacidad/" target="_blank">política de privacidad</a>.', acc_nov="Quiero recibir novedades de WIQON (opcional, me puedo dar de baja cuando quiera).",
     acc_btn="Enviar enlace de acceso", acc_pie="Si ya tenés cuenta, el mismo enlace te hace entrar.", priv_url="privacidad/", priv_txt="Política de privacidad", cont_url="contacto/", cont_txt="Formulario de contacto", colab_url="colaboraciones/", colab_txt="Colaboraciones con marcas", term_url="terminos/", term_txt="Términos y condiciones", dev_url="devoluciones/", dev_txt="Entregas y devoluciones",
@@ -830,7 +870,7 @@ BR = dict(ICONOS,
     reg_vol="Conta gratuita", reg_h2="Crie a sua conta e <span>veja todo o laboratório</span>",
     reg_p="Só o seu e-mail: enviamos um link para entrar, sem senha. Grátis e sem compromisso.",
     reg_informes='<img src="{{r}}assets/informes/20-ideias-testadas.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img src="{{r}}assets/informes/relatorio-swaps.webp" width="640" height="400" alt="" loading="lazy" decoding="async"><img src="{{r}}assets/informes/guia-bcb-519-520-521.webp" width="640" height="400" alt="" loading="lazy" decoding="async">',
-    reg_lista="<li>Resultados completos do laboratório e a estratégia ao vivo</li><li>Radar de notícias da região, a cada 30 minutos</li><li>Câmbio oficial (BCB, BCP, BCRA, TRM)</li><li>Mapa da inflação mundial e calendário econômico</li><li>3 relatórios em PDF: 20+ ideias testadas, custo dos swaps e guia BCB 519-521</li><li class=\"pronto\">Em breve: alertas por e-mail e lista de acompanhamento</li>",
+    reg_lista="<li>Resultados completos do laboratório e a estratégia ao vivo</li><li>Radar de notícias da região, a cada 30 minutos</li><li>Câmbio oficial (BCB, BCP, BCRA, TRM)</li><li>Mapa da inflação mundial e calendário econômico</li><li>3 relatórios em PDF: 20+ ideias testadas, custo dos swaps e guia BCB 519-521</li><li>Alertas de preço por e-mail e moedas favoritas</li>",
     acc_t="Entre na WIQON", acc_p="Digite o seu e-mail e enviamos um link para entrar. Não usamos senha.", acc_ph="voce@email.com",
     acc_priv='Aceito a <a href="privacidade/" target="_blank">política de privacidade</a>.', acc_nov="Quero receber novidades da WIQON (opcional, posso cancelar quando quiser).",
     acc_btn="Enviar link de acesso", acc_pie="Se você já tem conta, o mesmo link faz você entrar.", priv_url="privacidade/", priv_txt="Política de privacidade", cont_url="contato/", cont_txt="Formulário de contato", colab_url="parcerias/", colab_txt="Parcerias com marcas", term_url="termos/", term_txt="Termos e condições", dev_url="devolucoes/", dev_txt="Entregas e devoluções",
@@ -987,7 +1027,7 @@ EN = dict(ES,
     bl_eco_t="Inflation map and economic calendar", bl_eco="Inflation in every country (IMF data) and upcoming indicators, with your free account.",
     reg_vol="Free account", reg_h2="Create your account and <span>see the whole lab</span>",
     reg_p="Just your email: we send you a link to sign in, no passwords. Free, no strings attached.",
-    reg_lista="<li>Full lab results and the live strategy</li><li>Regional news radar, every 30 minutes</li><li>Official exchange rates (BCP, BCB, BCRA, TRM)</li><li>World inflation map and economic calendar</li><li>3 PDF reports (in Spanish): 20+ tested ideas, the cost of swaps and the DNIT 47/2026 guide</li><li class=\"pronto\">Coming soon: email alerts and watchlist</li>",
+    reg_lista="<li>Full lab results and the live strategy</li><li>Regional news radar, every 30 minutes</li><li>Official exchange rates (BCP, BCB, BCRA, TRM)</li><li>World inflation map and economic calendar</li><li>3 PDF reports (in Spanish): 20+ tested ideas, the cost of swaps and the DNIT 47/2026 guide</li><li>Price alerts by email and favorite coins</li>",
     acc_t="Sign in to WIQON", acc_p="Enter your email and we will send you a link to sign in. We don't use passwords.", acc_ph="you@email.com",
     acc_priv='I accept the <a href="privacy/" target="_blank">privacy policy</a>.', acc_nov="I want to receive WIQON news (optional, I can unsubscribe anytime).",
     acc_btn="Send sign-in link", acc_pie="If you already have an account, the same link signs you in.", priv_url="privacy/", priv_txt="Privacy policy",

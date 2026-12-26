@@ -375,7 +375,7 @@
   if (vbox) json("videos.json").then((d) => {
     const vs = ((d.canales[vbox.dataset.canal] || {}).videos || []);
     if (!vs.length) return;
-    const titulo = (t) => esc(t.replace(/#shorts/ig, "").trim());
+    const titulo = (t) => esc(t.replace(/#shorts/ig, "").replace(/^\s*t[íi]tulo:\s*/i, "").trim());
     const boton = (v, cal) => `<button class="vid" type="button" data-id="${esc(v.id)}" aria-label="${T.play}: ${titulo(v.titulo)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/${cal}.jpg" alt="" loading="lazy"><span class="play"></span></button>`;
     const [p, ...r] = vs;
     $("#vid-principal").innerHTML = `${boton(p, "hqdefault")}<p class="vid-t">${titulo(p.titulo)}</p>`;

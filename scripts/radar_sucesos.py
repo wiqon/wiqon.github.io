@@ -61,6 +61,7 @@ CSS = """<style>
 @keyframes r-entra{from{opacity:0;transform:translateY(8px)}}
 .radar-s .fuente{grid-column:1/-1;margin:0;font-size:.78rem !important;color:var(--r-sv) !important}
 .radar-s .fuente a{color:#8aebff}
+.r-lista li.r-vacio{display:block}
 @media (max-width:760px){.radar-s{grid-template-columns:1fr;padding:18px}.radar{max-width:300px;margin:0 auto}.r-cifra b{font-size:1.4rem}}
 @media (prefers-reduced-motion:reduce){.radar .barrido,.radar .blip,.r-lista li{animation:none}.radar .blip{opacity:.9}}
 .legal-p .tit.plan{position:relative;padding-right:120px;background-repeat:no-repeat;background-position:right 16px top 16px;background-size:92px}
@@ -148,7 +149,7 @@ def radar(lang):
     var por = {{rw: [], kev: [], hibp: []}}, ev = [];
     (d.eventos || []).forEach(function (e) {{ if (por[e.t]) por[e.t].push(e); }});
     for (var k = 0; ev.length < (d.eventos || []).length && k < 80; k++) ['rw', 'kev', 'hibp'].forEach(function (t) {{ if (por[t][k]) ev.push(por[t][k]); }});
-    if (!ev.length) {{ lista.innerHTML = ''; lista.appendChild(el('li', '', T.sin)); return; }}
+    if (!ev.length) {{ lista.innerHTML = ''; lista.appendChild(el('li', 'r-vacio', T.sin)); return; }}
     var tt = d.totales || {{}}, ph = d.phishing || {{}};
     cifra(nf.format(tt.rw || 0), T.c_rw, C.rw); cifra(nf.format(tt.kev || 0), T.c_kev, C.kev);
     cifra(grande(tt.hibp_cuentas || 0), T.c_hibp, C.hibp); if (ph.py_sitios != null) cifra(nf.format(ph.py_sitios), T.c_ph, C.ph);
@@ -168,6 +169,6 @@ def radar(lang):
     }}, 3200);
     var a = (d.actualizado || '').replace('T', ' ');
     document.getElementById('r-fuente').textContent = T.fuente + a + '.';
-  }}).catch(function () {{ lista.innerHTML = ''; lista.appendChild(el('li', '', T.sin)); }});
+  }}).catch(function () {{ lista.innerHTML = ''; lista.appendChild(el('li', 'r-vacio', T.sin)); }});
 }})();
 </script>"""
