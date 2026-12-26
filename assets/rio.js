@@ -156,7 +156,7 @@
 
   fetch((document.body.dataset.estado || "estado.json") + "?t=" + Date.now()).then((r) => r.json()).then((e) => { sma = e.sma100; }).catch(() => {});
   (async () => {
-    for (const base of ["https://api.binance.com", "https://data-api.binance.vision"]) {
+    for (const base of ["https://data-api.binance.vision", "https://api.binance.com"]) {
       try {
         const d = await (await fetch(`${base}/api/v3/aggTrades?symbol=BTCUSDT&limit=1000`)).json();
         if (!Array.isArray(d) || !d.length) continue;
