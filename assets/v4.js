@@ -375,7 +375,7 @@
   if (vbox) json("videos.json").then((d) => {
     const vs = ((d.canales[vbox.dataset.canal] || {}).videos || []);
     if (!vs.length) return;
-    const titulo = (t) => esc(t.replace(/#shorts/ig, "").trim());
+    const titulo = (t) => esc(t.replace(/#shorts/ig, "").replace(/^\s*t[íi]tulo:\s*/i, "").trim());
     const boton = (v, cal) => `<button class="vid" type="button" data-id="${esc(v.id)}" aria-label="${T.play}: ${titulo(v.titulo)}"><img src="https://i.ytimg.com/vi/${esc(v.id)}/${cal}.jpg" alt="" loading="lazy"><span class="play"></span></button>`;
     const [p, ...r] = vs;
     $("#vid-principal").innerHTML = `${boton(p, "hqdefault")}<p class="vid-t">${titulo(p.titulo)}</p>`;
@@ -430,21 +430,28 @@
     pintarEst(); setInterval(pintarEst, 5000);
   }
 
-  // secciones largas: se muestran recortadas con «Ver más» para acortar la portada (sin JS se ven completas)
-  [["#defi", 620], ["#productos", 700]].forEach(([sel, max]) => {
-    const c = $(sel + " > .c"); if (!c) return;
-    const resto = [...c.children].filter((e) => !e.classList.contains("cab")); if (!resto.length) return;
-    const cuerpo = document.createElement("div"); cuerpo.className = "colapsa"; cuerpo.style.setProperty("--max", max + "px");
-    cuerpo.id = "colapsa-" + sel.slice(1);
-    resto.forEach((e) => cuerpo.appendChild(e)); c.appendChild(cuerpo);
+  // secciones largas: se muestran recortadas con «Ver más» para acortar la portada (sin JS se ven completas).
+  // `un` = recorta ese elemento solo; si no, recorta lo que sigue a la cabecera de la sección. `movil` = solo en pantallas angostas.
+  const movil = matchMedia("(max-width: 680px)").matches;
+  [{ sel: "#defi > .c", max: 620 }, { sel: "#productos > .c", max: 700 },
+   { sel: "#laboratorio .metodo", max: 440, movil: true, un: true },
+   { sel: "#nosotros > .c", max: 800, movil: true }].forEach((cfg, i) => {
+    if (cfg.movil && !movil) return;
+    const c = $(cfg.sel); if (!c) return;
+    const resto = cfg.un ? [c] : [...c.children].filter((e) => !e.classList.contains("cab")); if (!resto.length) return;
+    const cuerpo = document.createElement("div"); cuerpo.className = "colapsa"; cuerpo.style.setProperty("--max", cfg.max + "px");
+    cuerpo.id = "colapsa-" + i;
+    const ancla = cfg.un ? c.parentElement : c;
+    if (cfg.un) c.parentElement.insertBefore(cuerpo, c);
+    resto.forEach((e) => cuerpo.appendChild(e)); if (!cfg.un) c.appendChild(cuerpo);
     const b = document.createElement("button"); b.type = "button"; b.className = "btn colapsa-btn";
     b.setAttribute("aria-controls", cuerpo.id); b.setAttribute("aria-expanded", "false");
     const txt = { mas: PT ? "Ver mais" : EN ? "Show more" : "Ver más", menos: PT ? "Ver menos" : EN ? "Show less" : "Ver menos" };
     b.textContent = txt.mas;
     const abrir = (v) => { cuerpo.classList.toggle("abierto", v); b.setAttribute("aria-expanded", String(v)); b.textContent = v ? txt.menos : txt.mas; };
-    b.addEventListener("click", () => { const v = !cuerpo.classList.contains("abierto"); abrir(v); if (!v) c.parentElement.scrollIntoView({ block: "start" }); });
+    b.addEventListener("click", () => { const v = !cuerpo.classList.contains("abierto"); abrir(v); if (!v) cuerpo.parentElement.closest("section").scrollIntoView({ block: "start" }); });
     cuerpo.addEventListener("focusin", () => abrir(true));   // el teclado nunca queda dentro de una zona recortada
-    c.appendChild(b);
+    cuerpo.after(b);
   });
 
   // gráficos de TradingView: la rueda del mouse no los captura hasta que el visitante hace clic (evita atrapar el scroll de la página)

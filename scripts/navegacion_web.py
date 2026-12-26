@@ -25,6 +25,12 @@ CSS = ("<style>.wq-migas{max-width:1180px;margin:0 auto;padding:12px 20px 0;font
        ".wq-migas li:nth-child(2)::before{content:none}</style>")
 
 
+# Páginas con diseño propio (el libro): no cargan v4.css, así que las migas llevan su propio fondo y color.
+CSS_PROPIA = "<style>.wq-migas{max-width:none;background:#101c2c;color:#c9d4e2;margin:0}.wq-migas a{color:#f2f5f9}.wq-migas [aria-current]{color:#c9d4e2}</style>"
+FUENTE_VIEJA = re.compile(r'https://fonts\.googleapis\.com/css2\?family=Inter:[^"]*')
+FUENTE = "https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+
+
 def titulo(texto, defecto):
     m = re.search(r"<title>(.*?)</title>", texto, re.S)
     t = html.unescape(m.group(1)).strip() if m else defecto
@@ -62,11 +68,14 @@ def migas(ruta, texto):
     lis = [f'<li><a class="atras" href="{atras_href}" aria-label="{volver} {html.escape(atras_txt)}">←</a></li>']
     for h, t in items:
         lis.append(f'<li><a href="{h}">{html.escape(t)}</a></li>' if h else f'<li><span aria-current="page">{html.escape(t)}</span></li>')
-    return f'{INICIO}\n{CSS}<nav class="wq-migas" aria-label="{ETQ[lang]}"><ol>{"".join(lis)}</ol></nav>\n{FIN}\n'
+    propia = '' if 'assets/v4.css' in texto else CSS_PROPIA
+    return f'{INICIO}\n{CSS}{propia}<nav class="wq-migas" aria-label="{ETQ[lang]}"><ol>{"".join(lis)}</ol></nav>\n{FIN}\n'
 
 
 def aplicar(ruta, texto):
     limpio = VIEJO.sub("", texto)
+    if "assets/v4.css" in limpio:   # v4.css usa Unbounded y Geist; algunas páginas cargaban Inter y caían a la fuente del sistema
+        limpio = FUENTE_VIEJA.sub(FUENTE, limpio)
     bloque = migas(ruta, limpio)
     if bloque is None:
         return limpio

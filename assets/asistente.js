@@ -53,7 +53,7 @@
               "Demo gratis · licencia desde USD 59/año · pago automático con USDT", [["Comprar con USDT", "shieldc"], ["Ver resultados y demo gratis", "shield"]]],
         bot: ["Antes de pagarle a un bot, medimos si de verdad gana: con costos reales y contra comprar y mantener.",
               "Auditoría desde USD 80", [["Ver la auditoría", "audit"], ["Ver el laboratorio", "lab"]]],
-        aprender: ["En el laboratorio ves más de 20 estrategias probadas con costos reales, gratis con tu cuenta. El libro explica cómo distinguir una estrategia real de una racha.",
+        aprender: ["En el laboratorio ves más de 20 estrategias probadas con costos reales, gratis y sin registro. El libro explica cómo distinguir una estrategia real de una racha.",
                    "Laboratorio gratis · libro USD 9,99", [["Ver el laboratorio", "lab"], ["Ver el libro", "libro"]]],
         mercado: ["Mirá en vivo el precio de Bitcoin y otras criptos, acciones, divisas y el flujo de compras y ventas en Binance, sin crear cuenta.",
                   "Datos gratis, en vivo", [["Ver el mercado en vivo", "mercado"]]],

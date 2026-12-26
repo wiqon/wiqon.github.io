@@ -12,7 +12,7 @@
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://wiqonlab.com/ciberseguridad/">
 <link rel="icon" href="../assets/favicon.png">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../assets/v4.css">
 <script>try{var t=localStorage.getItem("wiqon-tema");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
 <style>
@@ -41,24 +41,6 @@
   .pie-l { max-width: 780px; margin: 0 auto; padding: 0 20px 50px; font-size: .85rem; color: var(--gris); }
   .pie-l a { color: var(--gris); margin-right: 14px; }
 </style>
-<!-- seo:hreflang:inicio -->
-<link rel="alternate" hreflang="es" href="https://wiqonlab.com/ciberseguridad/">
-<link rel="alternate" hreflang="pt-BR" href="https://wiqonlab.com/br/ciberseguranca/">
-<link rel="alternate" hreflang="x-default" href="https://wiqonlab.com/ciberseguridad/">
-<!-- seo:hreflang:fin -->
-<!-- seo:social:inicio -->
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="WIQON">
-<meta property="og:locale" content="es_PY">
-<meta property="og:title" content="Ciberseguridad para pymes — WIQON">
-<meta property="og:description" content="Revisión de seguridad para sitios web y plataformas de comercios y pymes: revisión externa, auditoría con autorización y vigilancia mensual.">
-<meta property="og:url" content="https://wiqonlab.com/ciberseguridad/">
-<meta property="og:image" content="https://wiqonlab.com/assets/og.png">
-<meta name="twitter:card" content="summary_large_image">
-<!-- seo:social:fin -->
-<!-- seo:servicio:inicio -->
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "Ciberseguridad para pymes", "serviceType": "Ciberseguridad para pymes", "description": "Revisión de seguridad para sitios web y plataformas de comercios y pymes: revisión externa, auditoría con autorización y vigilancia mensual.", "url": "https://wiqonlab.com/ciberseguridad/", "provider": {"@type": "Organization", "name": "WIQON", "url": "https://wiqonlab.com/"}, "areaServed": [{"@type": "Country", "name": "Paraguay"}, {"@type": "Country", "name": "Brasil"}, {"@type": "Country", "name": "Argentina"}], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Ciberseguridad para pymes", "itemListElement": [{"@type": "Offer", "name": "Vigilancia del sitio web", "price": "30", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "30", "priceCurrency": "USD", "unitCode": "MON"}}, {"@type": "Offer", "name": "Vigilancia pyme", "price": "45", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "priceSpecification": {"@type": "UnitPriceSpecification", "price": "45", "priceCurrency": "USD", "unitCode": "MON"}}, {"@type": "Offer", "name": "Revisión externa", "price": "120", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Puesta a punto postcuántica", "price": "190", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "name": "Auditoría con autorización", "price": "550", "priceCurrency": "USD", "availability": "https://schema.org/InStock"}]}}</script>
-<!-- seo:servicio:fin -->
 </head>
 <body>
 <header class="nav"><div class="c"><a class="marca" href="../"><span class="corona s"><img src="../assets/logo.png" alt="" width="34" height="34"></span><span>WIQON</span></a>
@@ -98,6 +80,7 @@
 @keyframes r-entra{from{opacity:0;transform:translateY(8px)}}
 .radar-s .fuente{grid-column:1/-1;margin:0;font-size:.78rem !important;color:var(--r-sv) !important}
 .radar-s .fuente a{color:#8aebff}
+.r-lista li.r-vacio{display:block}
 @media (max-width:760px){.radar-s{grid-template-columns:1fr;padding:18px}.radar{max-width:300px;margin:0 auto}.r-cifra b{font-size:1.4rem}}
 @media (prefers-reduced-motion:reduce){.radar .barrido,.radar .blip,.r-lista li{animation:none}.radar .blip{opacity:.9}}
 .legal-p .tit.plan{position:relative;padding-right:120px;background-repeat:no-repeat;background-position:right 16px top 16px;background-size:92px}
@@ -141,7 +124,7 @@
     var por = {rw: [], kev: [], hibp: []}, ev = [];
     (d.eventos || []).forEach(function (e) { if (por[e.t]) por[e.t].push(e); });
     for (var k = 0; ev.length < (d.eventos || []).length && k < 80; k++) ['rw', 'kev', 'hibp'].forEach(function (t) { if (por[t][k]) ev.push(por[t][k]); });
-    if (!ev.length) { lista.innerHTML = ''; lista.appendChild(el('li', '', T.sin)); return; }
+    if (!ev.length) { lista.innerHTML = ''; lista.appendChild(el('li', 'r-vacio', T.sin)); return; }
     var tt = d.totales || {}, ph = d.phishing || {};
     cifra(nf.format(tt.rw || 0), T.c_rw, C.rw); cifra(nf.format(tt.kev || 0), T.c_kev, C.kev);
     cifra(grande(tt.hibp_cuentas || 0), T.c_hibp, C.hibp); if (ph.py_sitios != null) cifra(nf.format(ph.py_sitios), T.c_ph, C.ph);
@@ -161,7 +144,7 @@
     }, 3200);
     var a = (d.actualizado || '').replace('T', ' ');
     document.getElementById('r-fuente').textContent = T.fuente + a + '.';
-  }).catch(function () { lista.innerHTML = ''; lista.appendChild(el('li', '', T.sin)); });
+  }).catch(function () { lista.innerHTML = ''; lista.appendChild(el('li', 'r-vacio', T.sin)); });
 })();
 </script>
 <p>¿Por qué ahora? En noviembre de 2026 relevamos <strong>63 sitios de empresas paraguayas (.com.py)</strong> que aparecen en listas públicas de phishing: les entraron por un WordPress o un plugin desactualizado y los usaron para alojar estafas. Casi siempre, el dueño no se había enterado.</p>
@@ -311,7 +294,6 @@
 <li>Reunión de 30 minutos para explicar el informe.</li>
 <li>Segunda verificación sin costo después de que corrijas.</li>
 </ul></div>
-
 
 <h2>¿Qué plan me conviene?</h2>
 <table>

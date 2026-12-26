@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<!-- seguridad:inicio -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://static.cloudflareinsights.com https://s3.tradingview.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' https:; connect-src 'self' https://data-api.binance.vision https://api.binance.com wss://data-stream.binance.vision https://ffswzcjcrxokoefhykvv.supabase.co wss://ffswzcjcrxokoefhykvv.supabase.co https://n8n.wiqonlab.com https://cloudflareinsights.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com https://*.tradingview.com https://*.tradingview-widget.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<!-- seguridad:fin -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WIQON Shield — EA de gestão de risco para MetaTrader 5</title>
+<meta name="description" content="WIQON Shield: EA para MetaTrader 5 que mantém o BTC na tendência e sai quando ela quebra. Testado com custos reais de corretora: queda máxima de 39% contra 67% de segurar. Em breve no Brasil.">
+<meta property="og:title" content="WIQON Shield — gestão de risco para o seu Bitcoin">
+<meta property="og:description" content="Mesmo ganho de segurar BTC, com quase metade da queda (custos reais de corretora, 2022-2026). Em breve no Brasil.">
+<meta property="og:image" content="https://wiqonlab.com/assets/shield.png">
+<meta property="og:url" content="https://wiqonlab.com/br/shield/">
+<meta property="og:type" content="product">
+<meta property="og:locale" content="pt_BR">
+<meta name="theme-color" content="#060b14">
+<link rel="canonical" href="https://wiqonlab.com/br/shield/">
+<link rel="alternate" hreflang="es" href="https://wiqonlab.com/shield/">
+<link rel="alternate" hreflang="pt-BR" href="https://wiqonlab.com/br/shield/">
+<link rel="alternate" hreflang="en" href="https://wiqonlab.com/en/shield/">
+<link rel="icon" href="../../assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../assets/v4.css">
+<script>try{var t=localStorage.getItem("wiqon-tema");if(t)document.documentElement.dataset.tema=t;}catch(e){}</script>
+<style>
+  .sh { max-width: 1080px; margin: 0 auto; padding: 40px 24px 70px; }
+  .sh-hero { display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; }
+  .sh-hero h1 { font-size: clamp(2rem, 4vw, 3rem); font-weight: 800; letter-spacing: -.02em; line-height: 1.1; margin: 14px 0; }
+  .sh-hero h1 span { color: var(--cian); }
+  .sh-hero p { color: var(--suave); font-size: 1.05rem; }
+  .sh-hero img { width: 100%; max-width: 380px; margin: 0 auto; border-radius: 16px; border: 1px solid var(--borde2); }
+  .bloque { margin-top: 56px; }
+  .bloque h2 { font-size: 1.6rem; font-weight: 800; letter-spacing: -.01em; margin-bottom: 14px; }
+  .caja-s { background: var(--sup); border: 1px solid var(--borde); border-radius: 14px; padding: 22px; }
+  .comp { width: 100%; border-collapse: collapse; font-size: .95rem; }
+  .comp th { text-align: left; font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--gris2); padding: 10px; border-bottom: 1px solid var(--borde2); }
+  .comp td { padding: 13px 10px; border-bottom: 1px solid var(--borde); color: var(--suave); }
+  .comp td.n { font-family: var(--mono); color: var(--texto); }
+  .comp tr.dest td { background: rgba(34,195,238,.06); color: var(--texto); font-weight: 600; }
+  .dos-s { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+  .lista-s { list-style: none; } .lista-s li { padding: 7px 0 7px 26px; position: relative; color: var(--suave); }
+  .lista-s.si li::before { content: "✓"; position: absolute; left: 0; color: var(--sube); font-weight: 800; }
+  .lista-s.no li::before { content: "!"; position: absolute; left: 4px; color: var(--aviso); font-weight: 800; }
+  .ruta { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .ruta .caja-s b { display: block; margin: 8px 0 4px; }
+  .ruta .caja-s p { color: var(--gris); font-size: .9rem; }
+  /* compra */
+  .paso { display: flex; align-items: center; gap: 10px; margin: 26px 0 12px; }
+  .sh .paso::after { content: none; } .sh .paso { padding: 0; }
+  .paso b { width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; flex: none; border: 1.5px solid var(--cian); color: var(--cian); font-size: .9rem; }
+  .paso h3 { margin: 0; font-size: 1.05rem; }
+  .opcion_xes { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .opcion_x { display: block; cursor: pointer; }
+  .opcion_x input { position: absolute; opacity: 0; pointer-events: none; }
+  .opcion_x .tarjeta { display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--sup); border: 1px solid var(--borde); border-radius: 12px; padding: 16px; height: 100%; transition: border-color .15s; }
+  .opcion_x input:checked + .tarjeta { border-color: var(--cian); box-shadow: 0 0 0 1px var(--cian) inset; }
+  .opcion_x input:focus-visible + .tarjeta { outline: 2px solid var(--cian); outline-offset: 2px; }
+  .opcion_x.inactiva { cursor: not-allowed; opacity: .5; }
+  .opcion_x strong { display: block; } .opcion_x small { color: var(--gris); font-size: .8rem; display: block; }
+  .precio { text-align: right; white-space: nowrap; font-weight: 800; font-size: 1.2rem; color: var(--cian); font-family: var(--mono); }
+  .precio s { color: var(--gris); font-weight: 400; font-size: .82rem; display: block; }
+  .precio.gratis { color: var(--sube); }
+  .medios .tarjeta { flex-direction: column; align-items: flex-start; gap: 2px; }
+  .resumen { margin-top: 16px; color: var(--gris); } .resumen b { color: var(--texto); }
+  .pasos-lista { margin: 12px 0 0 18px; color: var(--gris); font-size: .9rem; } .pasos-lista li { margin-bottom: 4px; } .pasos-lista strong { color: var(--texto); }
+  .auto { margin-top: 6px; display: grid; gap: 14px; max-width: 560px; }
+  .campo label { display: block; font-weight: 600; font-size: .92rem; margin-bottom: 5px; }
+  .campo input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--borde2); background: var(--sup); color: var(--texto); font: inherit; }
+  .campo input:focus-visible { outline: 2px solid var(--cian); outline-offset: 1px; border-color: var(--cian); }
+  .campo input[aria-invalid="true"] { border-color: var(--baja); }
+  .campo small { display: block; color: var(--gris); font-size: .8rem; margin-top: 4px; }
+  .chk { display: flex; gap: 10px; align-items: center; color: var(--suave); font-size: .92rem; cursor: pointer; }
+  .chk input { width: 18px; height: 18px; accent-color: var(--cian); }
+  .trampa { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+  .err { color: var(--baja); font-size: .9rem; min-height: 1.3em; margin: 0; }
+  #pagar[disabled] { opacity: .6; cursor: wait; }
+  .aviso-ok { border: 1px solid var(--sube); background: rgba(47,196,127,.08); padding: 14px 16px; border-radius: 12px; margin: 0 0 18px; color: var(--texto); }
+  .faq details { border-bottom: 1px solid var(--borde); padding: 12px 0; }
+  .faq summary { cursor: pointer; font-weight: 600; }
+  .faq p { color: var(--gris); margin-top: 6px; } .faq a { color: var(--cian); }
+  @media (max-width: 820px) { .sh-hero, .dos-s, .ruta, .opcion_xes { grid-template-columns: 1fr; } .sh { padding: 26px 16px 60px; } }
+</style>
+<!-- seo:hreflang:inicio -->
+<link rel="alternate" hreflang="x-default" href="https://wiqonlab.com/shield/">
+<!-- seo:hreflang:fin -->
+</head>
+<body>
+<header class="nav"><div class="c">
+  <a class="marca" href="../"><span class="corona s"><img src="../../assets/logo.png" alt="" width="34" height="34"></span><span>WIQON</span></a>
+  <div class="nav-d"><a class="btn ch" href="../">← wiqonlab.com</a><a class="btn ch" href="../../shield/" lang="es">ES</a><a class="btn ch" href="../../en/shield/" lang="en">EN</a><a class="btn p ch" href="#lista">Lista de espera</a></div>
+</div></header>
+
+<!-- migas:inicio -->
+<style>.wq-migas{max-width:1180px;margin:0 auto;padding:12px 20px 0;font:500 .86rem var(--sans,system-ui);color:var(--suave,#9fb0cc)}.wq-migas ol{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;list-style:none;margin:0;padding:0}.wq-migas li+li::before{content:'/';margin-right:8px;opacity:.5}.wq-migas a{color:var(--cian,#2ad4ff);text-decoration:none;padding:6px 0;display:inline-block}.wq-migas a:hover{text-decoration:underline}.wq-migas [aria-current]{color:var(--texto,#eaf3ff)}.wq-migas .atras{font-weight:700;font-size:1.1rem;padding:6px 10px;border:1px solid var(--borde2,#1e3260);border-radius:8px}.wq-migas li:nth-child(2)::before{content:none}</style><nav class="wq-migas" aria-label="Caminho de navegação"><ol><li><a class="atras" href="/br/" aria-label="Voltar para Início">←</a></li><li><a href="/br/">Início</a></li><li><span aria-current="page">WIQON Shield</span></li></ol></nav>
+<!-- migas:fin -->
+<main class="sh">
+  <section class="sh-hero">
+    <div>
+      <span class="kicker">Produto · gestão de risco · MetaTrader 5</span>
+      <h1>WIQON Shield: <span>não fique comprado durante uma queda longa.</span></h1>
+      <p>Um EA que mantém a sua posição em BTC enquanto a tendência continua e a fecha quando ela quebra. Uma regra, sem decisões impulsivas, testada com os custos reais de uma corretora.</p>
+      <div class="acc" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+        <a class="btn p" href="#lista">Entrar na lista de espera</a>
+        <a class="btn" href="https://github.com/wiqon/wiqon-lab/tree/main/resultados/mt5" target="_blank" rel="noopener">Ver o relatório do teste</a>
+      </div>
+    </div>
+    <div class="sh-fig">
+      <picture><source srcset="../../assets/shield_resultados.avif" type="image/avif"><source srcset="../../assets/shield_resultados.webp" type="image/webp"><img src="../../assets/shield_resultados.png" alt="WIQON Shield contra comprar e segurar: x2,02 contra x1,96 e queda máxima de 39% contra 67%" width="1080" height="1350" loading="lazy" decoding="async"></picture>
+      <p class="nota" style="margin-top:10px">Testador de Estratégias do MetaTrader 5, BTCUSD, 2022-2026: <strong>33 operações, 21 % vencedoras</strong>. Os swaps levaram cerca de um terço do ganho. <a href="#leitura" style="color:var(--cian)">Como ler estes números →</a></p>
+    </div>
+  </section>
+
+  <section class="bloque" aria-labelledby="t-evid">
+    <h2 id="t-evid">A evidência</h2>
+    <div class="caja-s">
+      <table class="comp">
+        <thead><tr><th>Mesma janela: 23/03/2022 → 25/09/2026 · 10.000 USD</th><th>Resultado</th><th>Queda máxima</th></tr></thead>
+        <tbody>
+          <tr class="dest"><td>WIQON Shield em CFD (spread e swaps reais, Exness demo)</td><td class="n">x2,02</td><td class="n">39%</td></tr>
+          <tr><td>Comprar e segurar BTC</td><td class="n">x1,96</td><td class="n">67%</td></tr>
+          <tr><td>A mesma regra em BTC à vista (Binance, com taxas)</td><td class="n">x2,67</td><td class="n">37%</td></tr>
+        </tbody>
+      </table>
+      <p class="nota">Testador de Estratégias do MetaTrader 5, 33 operações. Fonte: <a href="https://github.com/wiqon/wiqon-lab/tree/main/resultados/mt5" target="_blank" rel="noopener" style="color:var(--cian)">WIQON Lab, relatório MT5</a> (outubro de 2026). Resultados passados não garantem rendimentos futuros.</p>
+      <div class="caja-s" id="leitura" style="margin-top:14px"><b>Como ler estes números</b><ul class="lista-s no" style="margin-top:8px"><li>É um único teste, sobre um único ativo (BTC) e um único período (2022-2026).</li><li>São 33 operações: poucas para tirar conclusões firmes, e só 21 % foram vencedoras.</li><li>Vem de uma simulação com dados passados: não é dinheiro real nem garante resultados futuros.</li><li>O acompanhamento ao vivo (conta demo) começou em 10/10/2026: é um histórico ainda curto.</li></ul></div>
+      <p class="nota" style="margin-top:6px"><span class="tipo real">AO VIVO</span> Desde 10/10/2026 o Shield opera 24 horas em uma conta demo da Exness, com acompanhamento independente e verificado no <a href="https://www.myfxbook.com/portfolio/480331211/12251521" target="_blank" rel="noopener" style="color:var(--cian)">Myfxbook</a>.</p>
+    </div>
+  </section>
+
+  <section class="bloque dos-s" aria-label="O que faz e limitações">
+    <div class="caja-s"><h2 style="font-size:1.2rem">O que faz</h2>
+      <ul class="lista-s si">
+        <li>Decide uma vez por dia, com o candle diário fechado</li>
+        <li>Compra se o fechamento está acima da média de 100 períodos e sai se cai abaixo</li>
+        <li>Opera só comprado, sem alavancagem própria</li>
+        <li>Mostra o seu estado em um painel no gráfico</li>
+        <li>Não envia seus dados à WIQON: usa só os preços da sua corretora</li>
+      </ul></div>
+    <div class="caja-s"><h2 style="font-size:1.2rem">Limitações honestas</h2>
+      <ul class="lista-s no">
+        <li><strong>Não garante lucro.</strong> O objetivo é limitar as quedas grandes.</li>
+        <li><strong>Rende menos que segurar</strong> em mercados que só sobem.</li>
+        <li><strong>Em CFD, os swaps reduzem a vantagem:</strong> no teste levaram cerca de um terço do ganho.</li>
+        <li>Não reage a quedas dentro do dia.</li>
+        <li>Perde na maioria das operações (21% vencedoras): ganha com poucas altas grandes.</li>
+      </ul></div>
+  </section>
+
+  <section class="bloque" aria-labelledby="t-rota">
+    <h2 id="t-rota">O que vem</h2>
+    <div class="ruta">
+      <div class="caja-s"><span class="chip-e pronto">Em breve</span><b>Shield no Brasil</b><p>Estamos preparando a versão para o Brasil. Entre na lista de espera e avisamos quando abrir.</p></div>
+      <div class="caja-s"><span class="chip-e pronto">Em breve</span><b>Versão Binance à vista</b><p>A mesma regra à vista, sem swaps: no teste deu x2,67 contra x2,02 em CFD.</p></div>
+      <div class="caja-s"><span class="chip-e ok">Disponível</span><b>Acompanhamento verificado</b><p>O Shield roda ao vivo em uma conta demo da Exness, auditada pelo Myfxbook (histórico verificado). <a href="https://www.myfxbook.com/portfolio/480331211/12251521" target="_blank" rel="noopener" style="color:var(--cian)">Ver a conta no Myfxbook →</a></p></div>
+    </div>
+  </section>
+
+  <section class="bloque" id="lista" aria-labelledby="t-lista">
+    <h2 id="t-lista">Lista de espera</h2>
+    <div class="caja-s">
+      <p style="color:var(--suave)">A venda do Shield para o Brasil ainda não abriu. Para entrar na lista, é só nos escrever pelo WhatsApp.</p>
+      <a class="btn wa" style="margin-top:8px" href="https://wa.me/595987685651?text=Ol%C3%A1%20WIQON%2C%20quero%20entrar%20na%20lista%20do%20WIQON%20Shield." target="_blank" rel="noopener">Entrar na lista pelo WhatsApp</a>
+      <p class="nota" style="margin-top:10px">Entrar na lista não é uma compra nem gera nenhuma obrigação.</p>
+    </div>
+  </section>
+
+  <section class="bloque" aria-labelledby="t-faq">
+    <h2 id="t-faq">Perguntas frequentes</h2>
+    <div class="faq">
+      <details><summary>O que preciso para usar?</summary>
+        <p>MetaTrader 5 (grátis) e uma conta em uma corretora que ofereça BTCUSD. Para operar todos os dias convém um PC ligado ou uma VPS. Teste antes em demo com os custos (swaps) da sua corretora.</p></details>
+      <details><summary>Garante lucro?</summary>
+        <p>Não. Nenhum software pode garantir. O objetivo é limitar as quedas grandes; em mercados que só sobem rende menos que segurar. Publicamos os resultados bons e ruins no <a href="https://github.com/wiqon/wiqon-lab/tree/main/resultados/mt5" target="_blank" rel="noopener">relatório</a>.</p></details>
+      <details><summary>Quando abre no Brasil?</summary>
+        <p>Ainda não temos data. Quem estiver na lista de espera é avisado primeiro.</p></details>
+    </div>
+  </section>
+
+  <p class="nota" style="margin-top:34px">O WIQON Shield é software educativo e de pesquisa. Não é consultoria financeira nem garante resultados. Resultados passados não garantem rendimentos futuros. Operar CFD com alavancagem pode gerar perdas maiores que o valor investido. © 2026 WIQON · Avelino González Melgarejo · Paraguai · <a href="../termos/" style="color:var(--gris)">Termos</a> · <a href="../devolucoes/" style="color:var(--gris)">Entregas e devoluções</a> · <a href="../contato/" style="color:var(--gris)">Contato</a> · <a href="../privacidade/" style="color:var(--gris)">Política de privacidade</a></p>
+</main>
+<script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "c394b4ca4e5144b19a861d3203511d84"}'></script>
+<script src="../../assets/asistente.js" defer></script>
+</body>
+</html>
