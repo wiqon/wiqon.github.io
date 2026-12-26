@@ -27,8 +27,8 @@ CSS = ("<style>.wq-migas{max-width:1180px;margin:0 auto;padding:12px 20px 0;font
 
 # Páginas con diseño propio (el libro): no cargan v4.css, así que las migas llevan su propio fondo y color.
 CSS_PROPIA = "<style>.wq-migas{max-width:none;background:#101c2c;color:#c9d4e2;margin:0}.wq-migas a{color:#f2f5f9}.wq-migas [aria-current]{color:#c9d4e2}</style>"
-FUENTE_VIEJA = re.compile(r'https://fonts\.googleapis\.com/css2\?family=Inter:[^"]*')
-FUENTE = "https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+FUENTE_VIEJA = re.compile(r'https://fonts\.googleapis\.com/css2\?family=(?:Inter|Unbounded):[^"]*')
+FUENTE = "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
 
 
 def titulo(texto, defecto):
@@ -74,7 +74,7 @@ def migas(ruta, texto):
 
 def aplicar(ruta, texto):
     limpio = VIEJO.sub("", texto)
-    if "assets/v4.css" in limpio:   # v4.css usa Unbounded y Geist; algunas páginas cargaban Inter y caían a la fuente del sistema
+    if "assets/v4.css" in limpio:   # v4.css usa Archivo (títulos) y Geist (textos y cifras); algunas páginas cargaban Inter y caían a la fuente del sistema
         limpio = FUENTE_VIEJA.sub(FUENTE, limpio)
     bloque = migas(ruta, limpio)
     if bloque is None:

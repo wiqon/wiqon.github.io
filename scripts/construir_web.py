@@ -64,7 +64,7 @@ PLANTILLA = """<!doctype html>
 <meta property="og:locale" content="{{og_locale}}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://wiqonlab.com/assets/og.png">
-<meta name="theme-color" content="#060b14">
+<meta name="theme-color" content="#050a16">
 <link rel="canonical" href="{{url}}">
 <link rel="alternate" hreflang="es" href="https://wiqonlab.com/">
 <link rel="alternate" hreflang="pt-BR" href="https://wiqonlab.com/br/">
@@ -73,7 +73,7 @@ PLANTILLA = """<!doctype html>
 <link rel="icon" href="{{r}}assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;500;600&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,600&family=Geist:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="{{r}}assets/v4.css">
 <script>try{var t=localStorage.getItem("wiqon-tema");if(t)document.documentElement.dataset.tema=t;if(localStorage.getItem("wiqon-sesion")==="1")document.documentElement.classList.add("logueado");}catch(e){}</script>
 {{ficha_marca}}
@@ -224,7 +224,6 @@ PLANTILLA = """<!doctype html>
     <div class="pr">{{ic_costos}}<div><b>{{p2}}</b><span>{{p2s}}</span></div></div>
     <div class="pr">{{ic_muestra}}<div><b>{{p3}}</b><span>{{p3s}}</span></div></div>
     <div class="pr">{{ic_codigo}}<div><b>{{p4}}</b><span>{{p4s}}</span></div></div>
-    <div class="region-foto"><img src="{{r}}assets/frontera.svg" alt="{{foto_alt}}" width="1600" height="560" loading="lazy"><span>{{ciudades}}</span></div>
   </div>
 </div>
 
@@ -378,7 +377,6 @@ PLANTILLA = """<!doctype html>
     <div><span class="vol">{{reg_vol}}</span><h2 id="reg-t">{{reg_h2}}</h2><p>{{reg_p}}</p>
       <div class="acc" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:22px"><button class="btn p" type="button" data-acceso>{{crear_cuenta}} {{ic_flecha}}</button></div></div>
     <ul>{{reg_lista}}</ul>
-    <div class="reg-informes" aria-hidden="true">{{reg_informes}}</div>
   </div></div>
 </section>
 </main>
